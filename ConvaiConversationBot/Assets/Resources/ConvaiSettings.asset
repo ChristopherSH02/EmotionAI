@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ee72f77f95ef470ca9bda1cee186ec1, type: 3}
   m_Name: ConvaiSettings
   m_EditorClassIdentifier: Convai.Runtime::Convai.Runtime.ConvaiSettings
-  _apiKeyObfuscated: 
+  _apiKeyObfuscated: cnv1:IFZeQldeGjYEFhBeCgYXGCMWW3gBQB4rVAVHRlNWQFk=
   _apiKey: 
   _authMode: 0
   _authTokenEndpointUrl: 
@@ -21,7 +21,7 @@ MonoBehaviour:
   _authTokenHeaders: []
   _apiEnvironment: 0
   _apiMode: 1
-  _characterWorkspaceId: 
+  _characterWorkspaceId: 79c1ec02-b6ce-4257-a6be-01831c739a6d
   _customCharacterApiBaseUrl: 
   _serverUrl: https://live.convai.com
   _customRestBaseUrl: 
