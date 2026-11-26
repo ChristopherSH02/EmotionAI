@@ -55,8 +55,8 @@ Goal: both Python servers run on this PC. The PC has no Python yet. Mostly **[hu
 
 Why Python 3.12 specifically: the FER server needs TensorFlow 2.16–2.17, which does not support Python 3.13 or newer. Use 3.12 for both servers.
 
-- [ ] Install **Python 3.12 (64-bit)** from python.org. Tick "Add python.exe to PATH" and keep the default options (the "tcl/tk" option must stay on, because the SER server opens a tkinter mic-picker window). **[human]**
-- [ ] Check in a new terminal: `py -3.12 --version` prints 3.12.x. **[human]**
+- [x] Install **Python 3.12 (64-bit)** from python.org. Done 2026-11-26: 3.12.7, 64-bit, tkinter 8.6 present, per-user install in `%LOCALAPPDATA%\Programs\Python\Python312`. `python.exe` is not on PATH, but the `py` launcher is, which is all the commands below need.
+- [x] Check in a new terminal: `py -3.12 --version` prints 3.12.x. (Verified by Claude with the full path; open a **new** terminal for `py` to be found.)
 - [x] FER requirements files are in the project (`requirements-py312.txt`, plus `requirements.txt` for Python 3.10). Still needed: `python/ser/requirements.txt` (see Milestone 0).
 - [ ] The Python 3.12 FER setup is marked "untested" in its own file header. If its install or first run fails, fall back: install **Python 3.10** next to 3.12 (`py -3.10`), recreate `python/fer/.venv` from `python/fer/requirements.txt`, and log the result. Keep the SER server on 3.12.
 - [ ] FER venv, from the project folder **[human]**:
@@ -128,7 +128,7 @@ Goal: zero compile errors. The five scripts were written without a Unity compile
 
 Goal: prove FER + SER → fusion works end to end, with no ConvAI interactions spent.
 
-- [ ] Claude gives the human a short, exact setup list: empty `EmotionSystem` GameObject, `FERReceiver`, `SERReceiver`, `EmotionContextBridge`, `EmotionDebugPanel`, wired together; bridge **Character** field empty.
+- [x] `EmotionSystem` GameObject in `Convai.unity` with `FERReceiver` (5555), `SERReceiver` (5556), `EmotionContextBridge` and `EmotionDebugPanel`, wired together; bridge **Character** empty. Created by Claude through the Editor on 2026-11-26. Play Mode check without servers: no errors, panel data shows FER/SER not connected, face label falls back to "unknown (camera not available)", nothing sent to ConvAI.
 - [ ] Python side: Milestone P must be done (both servers run from their own venv). **[human]** starts both servers.
 - [ ] Before Unity runs, check packets with `python/udp_monitor.py`, then **close it** (it binds the same ports 5555/5556).
 - [ ] Walk through the checklist below and record results.
@@ -204,6 +204,7 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-26 — Milestone 3 — Unity side set up (`EmotionSystem` object in `Convai.unity`, test mode). Milestone P: Python 3.12.7 confirmed installed; venvs not created yet. Next: FER and SER venvs + smoke tests ([human]). — Claude
 - 2026-11-26 — Milestone 2 — **Done.** Convai API calls match SDK 4.6.1; no fixes needed there. Cheap architecture cleanups applied (private serialized fields, no per-frame allocation in the bridge). 0 compile errors, 0 warnings from our scripts. Note: field names changed (`fer` → `_fer` etc.); safe because no scene or prefab uses these components yet. Unity also added the scripting define `APP_UI_EDITOR_ONLY` to ProjectSettings (probably from the Pipeline package); left uncommitted, ask before committing. — Claude
 - 2026-11-26 — Milestone 1 — **Done.** Spoken test with push-to-talk (T): 2 turns, Dolfus answered both (2 interactions used). 0 errors. Only warning: `RtcAudioSource#N stop requested with 1 pending capture callbacks` on each T release (harmless, SDK-internal). Also seen: Convai idle warning ("disconnected in 450 seconds") after ~2 min without speech. — Christopher + Claude
 - 2026-11-26 — Milestone 1 — **Likely fixed.** Baseline Play Mode run (20 s, no speech): `direct capture requires 10ms frames: got 256 frames, expected 480` on frames 1–7, right after "Microphone published". Turned on Echo Cancellation (`Convai Manager` → ConvaiRoomManager → turn-taking → Microphone, `Convai.unity`, 1-line diff). Same run again: **0 errors**, mic published, Dolfus ready. Remaining: one spoken sentence to confirm Dolfus hears the player ([human], 1 interaction). — Claude
