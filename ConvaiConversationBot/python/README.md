@@ -69,4 +69,11 @@ Tips:
 2. Open `Assets/Scenes/Convai.unity` and enter Play Mode. The `EmotionSystem` object receives both streams; the on-screen debug panel shows `FER server: CONNECTED` and `SER server: CONNECTED`.
 3. The first 3 sentences in each Play Mode session set your personal voice baseline.
 
-`python/udp_monitor.py` (prints packets without Unity) is not in the repo yet. If you use it, close it before entering Play Mode: it binds the same ports.
+## 5. Check the servers without Unity: `udp_monitor.py`
+
+```
+python\fer\.venv\Scripts\python.exe python\udp_monitor.py
+```
+Shows what both servers send, as plain text: FER changes in the dominant emotion, SER speech start/end and each result, plus a status line every 5 s with packet counts (`receiving` / `NO DATA`). Uses only the Python standard library, so any Python 3 works.
+
+**Close it (Ctrl+C) before entering Play Mode**: it listens on the same ports as Unity (5555, 5556), and only one program can do that at a time.

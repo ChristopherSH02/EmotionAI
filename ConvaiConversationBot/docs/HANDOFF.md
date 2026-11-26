@@ -36,7 +36,7 @@ Fusion rule, implemented in `EmotionContextBridge`:
 | `python/fer/requirements.txt` | Fallback | Python 3.10 version. |
 | `python/ser/SpeechEmotionServer.py` | Runs | sounddevice mic input at 16 kHz → Silero VAD → `audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim`. Opens a tkinter mic-picker window at startup. Sends `speech_start`, `speech_end`, `speech_emotion` and `keepalive` packets. |
 | `python/ser/requirements.txt` | Used | torch, transformers, sounddevice, silero-vad, numpy. Python 3.12. |
-| `python/udp_monitor.py` | Tool | Prints packets from both ports without Unity. It must be closed before Unity runs, because both bind the same ports. |
+| `python/udp_monitor.py` | Tool | Prints packets from both ports without Unity. It must be closed before Unity runs, because both bind the same ports. Marcus's original was never received; rewritten by Claude on 2026-11-26 (standard library only, tested with fake packets). |
 | `Assets/_Project/Scripts/EmotionSystem/UdpJsonListener.cs` | Unverified | Background-thread UDP receiver feeding a `ConcurrentQueue`. |
 | `Assets/_Project/Scripts/EmotionSystem/FERReceiver.cs` | Unverified | Port 5555; exposes `Latest` and `Connected`. |
 | `Assets/_Project/Scripts/EmotionSystem/SERReceiver.cs` | Unverified | Port 5556; raises a `PacketReceived` event for every packet. |
