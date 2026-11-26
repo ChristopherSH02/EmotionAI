@@ -577,7 +577,7 @@ MonoBehaviour:
     <InitialServerStt>k__BackingField: 0
     <LocalAudioPolicy>k__BackingField:
       <StartMutedInPushToTalk>k__BackingField: 1
-      <EnableAcousticEchoCancellation>k__BackingField: 0
+      <EnableAcousticEchoCancellation>k__BackingField: 1
       <PushToTalkStartupMode>k__BackingField: 0
     <PushToTalkPolicy>k__BackingField:
       <ReleaseMode>k__BackingField: 0
