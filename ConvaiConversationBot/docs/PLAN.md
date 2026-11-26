@@ -73,8 +73,8 @@ Why Python 3.12 specifically: the FER server needs TensorFlow 2.16–2.17, which
   ```
   Expect large downloads (torch, TensorFlow). The SER model (`audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim`) downloads on first run, so the first start needs internet and takes a while.
 - [x] Windows may need long paths enabled or the Microsoft Visual C++ Redistributable if a TensorFlow or torch install fails. Not needed on this PC.
-- [ ] Smoke test FER: `python\fer\.venv\Scripts\python.exe python\fer\EmotionServer.py`. Needs a free webcam; a preview window opens, press Q to quit. **[human]**
-- [ ] Smoke test SER: run `SpeechEmotionServer.py` the same way. Pick the microphone by name in the tkinter picker (not the Meta Quest Link virtual mic). Use headphones. **[human]**
+- [x] Smoke test FER: `python\fer\.venv\Scripts\python.exe python\fer\EmotionServer.py`. Needs a free webcam; a preview window opens, press Q to quit. **[human]**
+- [x] Smoke test SER: run `SpeechEmotionServer.py` the same way. Pick the microphone by name in the tkinter picker (not the Meta Quest Link virtual mic). Use headphones. **[human]**
 - [ ] Packet check without Unity: run `python\udp_monitor.py` (while the servers run) and confirm packets arrive on ports 5555 and 5556. Close it again before Unity runs (same ports).
 - [ ] Write `python/README.md` with the exact commands that worked, so teammates can repeat them.
 - [ ] Confirm `.gitignore` covers `python/**/.venv/` (Milestone 0).
@@ -134,12 +134,12 @@ Goal: prove FER + SER → fusion works end to end, with no ConvAI interactions s
 - [ ] Walk through the checklist below and record results.
 
 Checklist **[human]**, each reported as text:
-- [ ] Debug panel shows FER: CONNECTED and SER: CONNECTED.
-- [ ] Face label updates while the player is listening, only after being stable for 1.5 s.
-- [ ] Face label freezes while the player is speaking.
-- [ ] Voice description updates after each utterance.
-- [ ] Baseline reaches 3/3, then descriptions become relative ("a bit more energetic than usual").
-- [ ] Keep-alive: stopping a server makes the panel show it as disconnected within a few seconds.
+- [x] Debug panel shows FER: CONNECTED and SER: CONNECTED.
+- [x] Face label updates while the player is listening, only after being stable for 1.5 s (e.g. "unknown" -> "neutral, calm" -> "clearly sad").
+- [x] Face label freezes while the player is speaking ("face frozen" log on every `speech_start`).
+- [x] Voice description updates after each utterance (analysis 260–930 ms after speech end).
+- [x] Baseline reaches 3/3, then descriptions become relative ("a bit more energetic than usual, a bit more positive than usual").
+- [x] Keep-alive: stopping the FER server showed it as disconnected within ~1–2 s; face label fell back to "unknown (camera not available)".
 
 Optional, only if the fusion logic can be separated without a big rewrite: Edit Mode tests for the stability gate, baseline and arousal/valence → text mapping (pure logic, per `docs/ARCHITECTURE.md` section 8). If it needs a rewrite, defer to Milestone 6.
 
@@ -204,6 +204,8 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-26 — Milestone 3 — **Done.** Both servers running from their venvs (SER mic: Jabra Elite 7 Active), Play Mode in `Convai.unity` with Character empty (0 ConvAI interactions). All six checklist items passed; 0 errors, 0 warnings. Skipped the `udp_monitor.py` pre-check (file still missing from Marcus). Notes for Milestone 5 tuning: (1) many very short `speech_start`/`speech_end` pairs (< `MIN_UTTERANCE_S`, no result) right after a result, so the face is frozen often; (2) voice descriptions swing a lot between neighbouring utterances ("much more negative" then "much warmer"), and the baseline of 3 utterances may be too small. — Christopher + Claude
+- 2026-11-26 — Milestone P — Smoke tests passed: FER preview shows labelled emotions (user: fine for now, maybe adjust later); SER picker works, prints a result per sentence. — Christopher + Claude
 - 2026-11-26 — Milestone P — Both venvs created and headless self-tests passed. Two version pins added: FER `setuptools<81` (pkg_resources), SER `transformers<5` (custom model class). The FER `mtcnn=True` detector takes ~37 s to build on first use. Microphones seen by SER: Intel array, Steam Streaming, **Jabra Elite 7 Active headset** (use it: headphones keep Dolfus's voice out of SER). Hugging Face cache works without symlinks (harmless warning). Remaining: live smoke tests with webcam and mic ([human]). — Claude
 - 2026-11-26 — Milestone 3 — Unity side set up (`EmotionSystem` object in `Convai.unity`, test mode). Milestone P: Python 3.12.7 confirmed installed; venvs not created yet. Next: FER and SER venvs + smoke tests ([human]). — Claude
 - 2026-11-26 — Milestone 2 — **Done.** Convai API calls match SDK 4.6.1; no fixes needed there. Cheap architecture cleanups applied (private serialized fields, no per-frame allocation in the bridge). 0 compile errors, 0 warnings from our scripts. Note: field names changed (`fer` → `_fer` etc.); safe because no scene or prefab uses these components yet. Unity also added the scripting define `APP_UI_EDITOR_ONLY` to ProjectSettings (probably from the Pipeline package); left uncommitted, ask before committing. — Claude
