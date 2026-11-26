@@ -43,6 +43,12 @@ MIN_UTTERANCE_S = 0.6        # shorter utterances are ignored ("mm", coughs)
 MAX_UTTERANCE_S = 15.0       # force-cut very long utterances
 KEEPALIVE_INTERVAL = 1.0
 PRINT_RESULTS = True
+
+# Push-to-talk gating (Unity's PushToTalkSignal.cs sends {"type": "ptt", "down": true/false} here).
+# While Unity sends these, only speech recorded while T is held is analysed, and the result is sent
+# right when T is released. Without them (Unity not running, hands-free mode), the VAD above is used.
+CONTROL_PORT = 5557
+PTT_TIMEOUT_S = 3.0          # no PTT message (Unity heartbeat is 1 s) for this long = fall back to VAD
 # ====================================
 
 SR = 16000
@@ -135,6 +141,15 @@ class SpeechEmotionServer:
         self.silent_chunks = 0
         self.last_send = 0.0
 
+        # Push-to-talk control channel from Unity (non-blocking, polled in run()).
+        self.ctrl = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.ctrl.bind((UNITY_IP, CONTROL_PORT))
+        self.ctrl.setblocking(False)
+        self.last_ptt_msg = 0.0
+        self.ptt_down = False
+        self.first_speech = None     # buffer index of the first / last chunk the VAD marked as speech
+        self.last_speech = None
+
         # Warm-up so the first real utterance isn't slow
         self.analyze(np.zeros(SR, dtype=np.float32))
         print(f"SER ready on {self.device}")
@@ -161,7 +176,9 @@ class SpeechEmotionServer:
         self.speaking, self.buffer, self.silent_chunks = False, [], 0
         self.vad.reset_states()
         self.send({"type": "speech_end"})
+        self.analyze_and_send(audio)
 
+    def analyze_and_send(self, audio):
         duration = len(audio) / SR
         if duration < MIN_UTTERANCE_S:
             return
@@ -202,15 +219,88 @@ class SpeechEmotionServer:
         if self.speaking and len(self.buffer) * CHUNK / SR >= MAX_UTTERANCE_S:
             self.end_utterance()
 
+    # ---------- Push-to-talk gating ----------
+
+    def ptt_active(self):
+        return time.time() - self.last_ptt_msg < PTT_TIMEOUT_S
+
+    def poll_control(self):
+        while True:
+            try:
+                data, _ = self.ctrl.recvfrom(256)
+            except (BlockingIOError, OSError):
+                return
+            try:
+                msg = json.loads(data)
+            except ValueError:
+                continue
+            if msg.get("type") != "ptt":
+                continue
+
+            if not self.ptt_active():
+                print("Push-to-talk signal from Unity: analysing only while T is held")
+                if self.speaking:   # drop a half-finished VAD utterance
+                    self.speaking, self.buffer, self.silent_chunks = False, [], 0
+                    self.send({"type": "speech_end"})
+            self.last_ptt_msg = time.time()
+
+            down = bool(msg.get("down"))
+            if down and not self.ptt_down:
+                self.ptt_press()
+            elif not down and self.ptt_down:
+                self.ptt_release()
+
+    def ptt_press(self):
+        self.ptt_down = self.speaking = True
+        self.buffer, self.first_speech, self.last_speech = [], None, None
+        self.vad.reset_states()
+        self.send({"type": "speech_start"})
+        if PRINT_RESULTS:
+            print("... T held")
+
+    def ptt_release(self):
+        self.ptt_down = self.speaking = False
+        self.send({"type": "speech_end"})
+        if self.first_speech is None:
+            if PRINT_RESULTS:
+                print("(T released, no speech detected)")
+            return
+        # Keep only the part where the VAD heard speech, plus one chunk of margin on each side.
+        start = max(0, self.first_speech - 1)
+        end = min(len(self.buffer), self.last_speech + 2)
+        self.analyze_and_send(np.concatenate(self.buffer[start:end]))
+
+    def process_chunk_ptt(self, chunk):
+        if not self.ptt_down:
+            return
+        if len(self.buffer) * CHUNK / SR >= MAX_UTTERANCE_S:
+            return   # analyse at most the first MAX_UTTERANCE_S of a very long hold
+        self.buffer.append(chunk)
+        if self.vad(torch.from_numpy(chunk), SR).item() > VAD_THRESHOLD:
+            index = len(self.buffer) - 1
+            if self.first_speech is None:
+                self.first_speech = index
+            self.last_speech = index
+
     def run(self):
-        print(f"Sending to {UNITY_IP}:{UNITY_PORT}. Ctrl+C to quit.\n")
+        print(f"Sending to {UNITY_IP}:{UNITY_PORT}. Push-to-talk control on port {CONTROL_PORT}. "
+              f"Ctrl+C to quit.\n")
         with sd.InputStream(samplerate=SR, channels=1, dtype="float32",
                             blocksize=CHUNK, device=self.input_device, callback=self.on_audio):
             while True:
+                self.poll_control()
+                if self.ptt_down and not self.ptt_active():
+                    print("Push-to-talk signal lost: back to voice detection")
+                    self.ptt_down = self.speaking = False
+                    self.buffer = []
+                    self.send({"type": "speech_end"})
                 try:
                     chunk = self.audio_q.get(timeout=0.1)
                     if len(chunk) == CHUNK:
-                        self.process_chunk(chunk)
+                        if self.ptt_active():
+                            self.process_chunk_ptt(chunk)
+                        else:
+                            self.process_chunk(chunk)
                 except queue.Empty:
                     pass
                 if time.time() - self.last_send >= KEEPALIVE_INTERVAL:
