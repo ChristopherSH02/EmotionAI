@@ -35,7 +35,11 @@ Times in ms, measured from the moment T was released ("Microphone mute state cha
    - The voice baseline can be calibrated on the wrong speaker.
 2. **ConvAI rejected turn 3 by moderation.** Dolfus's reply text was: "Your message was rejected because it contained content that is not allowed: harassment_threatening, hate_threatening…". The flagged content was in the turn's input, probably the spoken sentence. Worth knowing for pilot tests where players act out irritation.
 
-## Options (decision needed, nothing changed yet)
+## Decision (2026-11-26)
+
+**Option D chosen and implemented.** `PushToTalkSignal` (Unity) sends the T state to SER on UDP 5557; SER analyses only speech recorded while T is held (trimmed to the detected speech) and sends the result straight after release. Logic test and Unity heartbeat check passed. **Not yet re-measured live**: the next session should repeat the timing run in a quiet room and check that no `WARNING SER heard speech WHILE the character is speaking` lines appear. Expected gain: the 0.4 s `END_SILENCE_S` wait disappears, so the result should arrive ~0.3–1.0 s after release (analysis time only). Whether that is early enough for the current turn is still open; A vs. B is still to be decided with Marcus.
+
+## Options
 
 | | Option | Effort | Effect |
 |---|---|---|---|

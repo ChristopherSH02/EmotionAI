@@ -57,8 +57,10 @@ A window lists the microphones. Pick your **headset** by name (not "Microsoft So
 ```
 Stop it with Ctrl+C.
 
+**Push-to-talk mode:** while Unity is in Play Mode with push-to-talk, it sends the T key state to SER on UDP port **5557** (`PushToTalkSignal` component). SER then prints `Push-to-talk signal from Unity: analysing only while T is held` and analyses only what you say while holding T, sending the result as soon as T is released. Without that signal (Unity not running, or hands-free mode), SER listens all the time and detects sentences by itself.
+
 Tips:
-- Wear headphones and use a quiet room. SER listens all the time, so speakers, other people talking and room noise all count as "speech".
+- Wear headphones and use a quiet room. Without the push-to-talk signal, SER listens all the time, so speakers, other people talking and room noise all count as "speech".
 - Harmless warnings you can ignore: Hugging Face "symlinks" / "HF_TOKEN" warnings, TensorFlow deprecation warnings, `torch.jit.load is deprecated`.
 
 ## 4. Use them with Unity

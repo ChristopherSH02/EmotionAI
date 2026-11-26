@@ -19,6 +19,8 @@ Mic ──┬─► python/ser/SpeechEmotionServer.py ──UDP :5556───�
       └─► ConvAI SDK (LiveKit audio → STT → LLM → TTS) ─► Dolfus speaks
 ```
 
+Push-to-talk gating (added 2026-11-26, option D in `docs/M4_TIMING.md`): Unity's `PushToTalkSignal` sends the T key state to the SER server on UDP **5557**. While those messages arrive, SER only analyses speech recorded while T is held, sends `speech_start` on press and `speech_end` + `speech_emotion` right after release. Without them it falls back to its own voice detection.
+
 Fusion rule, implemented in `EmotionContextBridge`:
 - **While the player is listening:** the FER label is sent as state `PlayerFacialExpression` with `SetState`, which is Silent by default. A label must be stable for 1.5 s before it's sent.
 - **While the player is speaking:** FER is frozen, because mouth movement corrupts it.
