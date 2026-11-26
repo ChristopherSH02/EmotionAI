@@ -6,4 +6,4 @@ tf-keras>=2.16,<2.18   # must match the installed TensorFlow minor version
 opencv-python
 moviepy<2.0            # fer imports moviepy.editor, removed in moviepy 2
 numpy<2.0
-setuptools             # not included in 3.12 venvs by default
+setuptools<81          # not included in 3.12 venvs by default; fer imports pkg_resources, removed in setuptools 81

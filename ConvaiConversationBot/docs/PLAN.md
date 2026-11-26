@@ -59,20 +59,20 @@ Why Python 3.12 specifically: the FER server needs TensorFlow 2.16–2.17, which
 - [x] Check in a new terminal: `py -3.12 --version` prints 3.12.x. (Verified by Claude with the full path; open a **new** terminal for `py` to be found.)
 - [x] FER requirements files are in the project (`requirements-py312.txt`, plus `requirements.txt` for Python 3.10). Still needed: `python/ser/requirements.txt` (see Milestone 0).
 - [ ] The Python 3.12 FER setup is marked "untested" in its own file header. If its install or first run fails, fall back: install **Python 3.10** next to 3.12 (`py -3.10`), recreate `python/fer/.venv` from `python/fer/requirements.txt`, and log the result. Keep the SER server on 3.12.
-- [ ] FER venv, from the project folder **[human]**:
+- [x] FER venv, from the project folder (done by Claude 2026-11-26; TensorFlow 2.17.1 + tf-keras 2.17.0, numpy 1.26. Needed `setuptools<81` because `fer` imports `pkg_resources`. Headless self-test: both FER detectors load, webcam 0 opens):
   ```
   py -3.12 -m venv python\fer\.venv
   python\fer\.venv\Scripts\python.exe -m pip install --upgrade pip
   python\fer\.venv\Scripts\python.exe -m pip install -r python\fer\requirements-py312.txt
   ```
-- [ ] SER venv (separate, because TensorFlow and PyTorch conflict) **[human]**:
+- [x] SER venv (separate, because TensorFlow and PyTorch conflict). Done by Claude 2026-11-26; torch 2.15 CPU. Needed `transformers<5`: 5.x breaks the custom `EmotionModel` class. Headless self-test: model downloaded and loaded, one 2 s analysis takes about 1.3 s on CPU, Silero VAD works:
   ```
   py -3.12 -m venv python\ser\.venv
   python\ser\.venv\Scripts\python.exe -m pip install --upgrade pip
   python\ser\.venv\Scripts\python.exe -m pip install -r python\ser\requirements.txt
   ```
   Expect large downloads (torch, TensorFlow). The SER model (`audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim`) downloads on first run, so the first start needs internet and takes a while.
-- [ ] Windows may need long paths enabled or the Microsoft Visual C++ Redistributable if a TensorFlow or torch install fails. Claude reads the error text before suggesting a fix.
+- [x] Windows may need long paths enabled or the Microsoft Visual C++ Redistributable if a TensorFlow or torch install fails. Not needed on this PC.
 - [ ] Smoke test FER: `python\fer\.venv\Scripts\python.exe python\fer\EmotionServer.py`. Needs a free webcam; a preview window opens, press Q to quit. **[human]**
 - [ ] Smoke test SER: run `SpeechEmotionServer.py` the same way. Pick the microphone by name in the tkinter picker (not the Meta Quest Link virtual mic). Use headphones. **[human]**
 - [ ] Packet check without Unity: run `python\udp_monitor.py` (while the servers run) and confirm packets arrive on ports 5555 and 5556. Close it again before Unity runs (same ports).
@@ -204,6 +204,7 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-26 — Milestone P — Both venvs created and headless self-tests passed. Two version pins added: FER `setuptools<81` (pkg_resources), SER `transformers<5` (custom model class). The FER `mtcnn=True` detector takes ~37 s to build on first use. Microphones seen by SER: Intel array, Steam Streaming, **Jabra Elite 7 Active headset** (use it: headphones keep Dolfus's voice out of SER). Hugging Face cache works without symlinks (harmless warning). Remaining: live smoke tests with webcam and mic ([human]). — Claude
 - 2026-11-26 — Milestone 3 — Unity side set up (`EmotionSystem` object in `Convai.unity`, test mode). Milestone P: Python 3.12.7 confirmed installed; venvs not created yet. Next: FER and SER venvs + smoke tests ([human]). — Claude
 - 2026-11-26 — Milestone 2 — **Done.** Convai API calls match SDK 4.6.1; no fixes needed there. Cheap architecture cleanups applied (private serialized fields, no per-frame allocation in the bridge). 0 compile errors, 0 warnings from our scripts. Note: field names changed (`fer` → `_fer` etc.); safe because no scene or prefab uses these components yet. Unity also added the scripting define `APP_UI_EDITOR_ONLY` to ProjectSettings (probably from the Pipeline package); left uncommitted, ask before committing. — Claude
 - 2026-11-26 — Milestone 1 — **Done.** Spoken test with push-to-talk (T): 2 turns, Dolfus answered both (2 interactions used). 0 errors. Only warning: `RtcAudioSource#N stop requested with 1 pending capture callbacks` on each T release (harmless, SDK-internal). Also seen: Convai idle warning ("disconnected in 450 seconds") after ~2 min without speech. — Christopher + Claude
