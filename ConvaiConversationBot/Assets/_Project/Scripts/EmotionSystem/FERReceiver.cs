@@ -28,33 +28,33 @@ public class FerPacket
 /// <summary>Receives facial-emotion packets from EmotionServer.py (default port 5555).</summary>
 public class FERReceiver : MonoBehaviour
 {
-    public int port = 5555;
+    [SerializeField] private int _port = 5555;
     [Tooltip("No packet for this long = server considered disconnected. Server keep-alive is 1 s.")]
-    public float timeoutSeconds = 2.5f;
+    [SerializeField] private float _timeoutSeconds = 2.5f;
 
     public FerPacket Latest { get; private set; }
     public float LastPacketTime { get; private set; } = -999f;
-    public bool Connected => Time.time - LastPacketTime < timeoutSeconds;
+    public bool Connected => Time.time - LastPacketTime < _timeoutSeconds;
 
-    UdpJsonListener listener;
+    private UdpJsonListener _listener;
 
-    void OnEnable()
+    private void OnEnable()
     {
         try
         {
-            listener = new UdpJsonListener(port);
+            _listener = new UdpJsonListener(_port);
         }
         catch (SocketException e)
         {
-            Debug.LogError($"[FER] Cannot listen on port {port} ({e.Message}). " +
+            Debug.LogError($"[FER] Cannot listen on port {_port} ({e.Message}). " +
                            "Is udp_monitor.py or another Unity instance running?");
         }
     }
 
-    void Update()
+    private void Update()
     {
-        if (listener == null) return;
-        while (listener.Messages.TryDequeue(out string json))
+        if (_listener == null) return;
+        while (_listener.Messages.TryDequeue(out string json))
         {
             try
             {
@@ -68,9 +68,9 @@ public class FERReceiver : MonoBehaviour
         }
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
-        listener?.Dispose();
-        listener = null;
+        _listener?.Dispose();
+        _listener = null;
     }
 }

@@ -15,36 +15,37 @@ public class SpeechPacket
 /// <summary>Receives speech-emotion packets from SpeechEmotionServer.py (default port 5556).</summary>
 public class SERReceiver : MonoBehaviour
 {
-    public int port = 5556;
-    public float timeoutSeconds = 2.5f;
+    [SerializeField] private int _port = 5556;
+    [Tooltip("No packet for this long = server considered disconnected. Server keep-alive is 1 s.")]
+    [SerializeField] private float _timeoutSeconds = 2.5f;
 
     /// <summary>Raised on the main thread for every packet, in arrival order.</summary>
     public event Action<SpeechPacket> PacketReceived;
 
     public SpeechPacket LastEmotion { get; private set; }
     public float LastPacketTime { get; private set; } = -999f;
-    public bool Connected => Time.time - LastPacketTime < timeoutSeconds;
+    public bool Connected => Time.time - LastPacketTime < _timeoutSeconds;
 
-    UdpJsonListener listener;
+    private UdpJsonListener _listener;
 
-    void OnEnable()
+    private void OnEnable()
     {
         try
         {
-            listener = new UdpJsonListener(port);
+            _listener = new UdpJsonListener(_port);
         }
         catch (SocketException e)
         {
-            Debug.LogError($"[SER] Cannot listen on port {port} ({e.Message}). " +
+            Debug.LogError($"[SER] Cannot listen on port {_port} ({e.Message}). " +
                            "Is udp_monitor.py or another Unity instance running?");
         }
     }
 
-    void Update()
+    private void Update()
     {
-        if (listener == null) return;
+        if (_listener == null) return;
         // Process every packet — start/end/result can arrive in the same frame.
-        while (listener.Messages.TryDequeue(out string json))
+        while (_listener.Messages.TryDequeue(out string json))
         {
             SpeechPacket p;
             try
@@ -63,9 +64,9 @@ public class SERReceiver : MonoBehaviour
         }
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
-        listener?.Dispose();
-        listener = null;
+        _listener?.Dispose();
+        _listener = null;
     }
 }
