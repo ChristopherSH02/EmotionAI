@@ -41,6 +41,23 @@ Times in ms, measured from the moment T was released ("Microphone mute state cha
 
 **Option A chosen as well (2026-11-26, Christopher):** the voice tone is allowed to shape the next reply. To make that consistent, the bridge now sends it as the state `PlayerVoiceTone` ("in their most recent sentence they sounded …") instead of an event ("…in what they just said…"). A state is replaced each time, so Dolfus always sees only the latest tone, and the wording is correct whether it arrives in time for the current reply or the next. Option B is not needed.
 
+## Live test 2: option D + A (2026-11-26, 14:16–14:18)
+
+Quiet room, Jabra headset, push-to-talk. 3 complete turns before the Editor froze in turn 4 (see below).
+
+| Turn | Held clip | `speech_end` after T release | Dolfus starts | SER result sent | Result vs. Dolfus start |
+|---|---|---|---|---|---|
+| 1 | 4.2 s | +9 ms | +1758 ms | +2303 ms (analysis 2293 ms) | 545 ms after |
+| 2 | 4.2 s | +22 ms | +1389 ms | +2273 ms (analysis 2251 ms) | 884 ms after |
+| 3 | 2.9 s | +7 ms | +1284 ms | +1568 ms (analysis 1565 ms) | 284 ms after |
+
+- **Option D works.** SER recorded only while T was held. During Dolfus's three replies (17 s, 26 s, 22 s) SER registered **nothing**, and no `WARNING SER heard speech WHILE the character is speaking` line appeared (test 1: 18 false utterances). The face label updated **while Dolfus was talking** (e.g. "clearly sad" → "neutral, calm"), as designed.
+- **`speech_end` now arrives at T release** (7–22 ms), so the 0.4 s silence wait is gone.
+- **The result is later than in test 1**, because whole held clips are analysed (2.9–4.2 s → 1.6–2.3 s analysis on CPU, roughly 0.5 s per second of speech). It always arrived after Dolfus started, so with option A it shapes the next reply, as intended. The voice state was sent every turn.
+- The happy/down comparison (turns 4–5) did not happen because of the freeze.
+
+**Editor freeze (turn 4, 14:18:43).** The Unity Editor stopped responding right after T was released. The last log line is inside the Convai SDK: `LiveKit.RtcAudioSource.StopAndDrainCaptureAsync()` after `stop requested with 1 pending capture callbacks`. The same warning appeared on every earlier release without problems, so this looks like an intermittent deadlock in the SDK's capture drain (echo cancellation path). Our code does not block there (`PushToTalkSignal` only sends a UDP packet). After the freeze SER lost the PTT heartbeat and correctly fell back to voice detection. Next steps: watch whether it happens again; if so, report to forum.convai.com with the stack and SDK 4.6.1, and try the push-to-talk Release Mode / echo cancellation settings.
+
 ## Options
 
 | | Option | Effort | Effect |
