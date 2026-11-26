@@ -6,7 +6,8 @@ using Convai.Runtime.Components;
 /// Combines face (FER) and voice (SER) and pushes them into the ConvAI character's Dynamic Context.
 ///  - While the player listens: face label -> state "PlayerFacialExpression" (silent).
 ///  - While the player speaks: face is frozen (talking corrupts FER).
-///  - After each utterance: voice tone -> event, flushed immediately so it reaches the current turn.
+///  - After each utterance: voice tone -> state "PlayerVoiceTone" (silent), flushed immediately.
+///    It usually arrives after ConvAI has started the current reply, so it shapes the next one (option A).
 /// Leave "Character" empty to test everything without ConvAI (watch the debug panel).
 /// </summary>
 public class EmotionContextBridge : MonoBehaviour
@@ -18,6 +19,9 @@ public class EmotionContextBridge : MonoBehaviour
     [Header("ConvAI (leave empty to test without ConvAI)")]
     [SerializeField] private ConvaiCharacter _character;
     [SerializeField] private string _faceStateName = "PlayerFacialExpression";
+    [Tooltip("State that always holds the latest voice-tone description. A state (not an event) because the " +
+             "SER result usually arrives after ConvAI has started the current reply, so it shapes the next one.")]
+    [SerializeField] private string _voiceStateName = "PlayerVoiceTone";
 
     [Header("Face")]
     [Tooltip("A new face label must be stable this long before it is sent.")]
@@ -160,9 +164,10 @@ public class EmotionContextBridge : MonoBehaviour
             $"{p.duration:F1}s, analysis {p.latency_ms:F0} ms)");
 
         if (_character == null) return;
-        _character.DynamicContext.AddEvent(
-            $"The player's voice in what they just said sounded {description}.",
-            ConvaiRespondMode.Silent);   // AddEvent defaults to Auto, so Silent must be explicit
+        // Option A (docs/M4_TIMING.md): accept that this usually reaches the NEXT reply. A state is
+        // replaced each time instead of piling up as events, so Dolfus always sees only the latest tone.
+        _character.DynamicContext.SetState(_voiceStateName,
+            $"in their most recent sentence they sounded {description}");   // Silent by default
         _character.DynamicContext.Flush();   // don't wait for the batch window
     }
 
