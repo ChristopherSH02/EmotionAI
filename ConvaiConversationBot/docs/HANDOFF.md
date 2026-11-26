@@ -41,7 +41,7 @@ Fusion rule, implemented in `EmotionContextBridge`:
 | `Assets/_Project/Scripts/EmotionSystem/EmotionContextBridge.cs` | Unverified | Fusion, gating, baseline and ConvAI calls. Leave **Character** empty to test without ConvAI. |
 | `Assets/_Project/Scripts/EmotionSystem/EmotionDebugPanel.cs` | Unverified | OnGUI text panel. Status is shown as text only, with no colour coding. |
 
-"Unverified" means the scripts were written without a Unity compiler available. Expect possible compile errors, most likely in the ConvAI API calls.
+"Unverified" means the scripts were written without a Unity compiler available. **Update 2026-11-26:** all five compile with 0 errors and 0 warnings, and the ConvAI calls were checked against SDK 4.6.1. Runtime behaviour is still untested (Milestone 3).
 
 Each Python server has its **own venv** (`python/fer/.venv`, `python/ser/.venv`), because TensorFlow and PyTorch conflict. `python/**/.venv/` should be in `.gitignore`.
 
