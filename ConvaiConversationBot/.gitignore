@@ -108,6 +108,11 @@ InitTestScene*.unity*
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
+# Convai settings contain the API key: each person keeps their own local copy.
+# If it is missing, the Convai SDK recreates it; enter your key under Convai > Settings.
+/Assets/Resources/ConvaiSettings.asset
+/Assets/Resources/ConvaiSettings.asset.meta
+
 # Python (FER/SER servers): per-server virtual environments and bytecode
 /python/**/.venv/
 __pycache__/
