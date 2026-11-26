@@ -40,7 +40,8 @@ Goal: a clean, safe base before any feature work. Small, mostly file moves.
   | `ProjectSettings/ShaderGraphSettings.asset` | Line-ending-only change reverted |
 - [x] `.claude/settings.json` moved from `Claude.claude/settings.json` to `.claude/settings.json` next to `CLAUDE.md`. Takes effect in the next Claude Code session.
 - [x] `.gitignore`: added `/python/**/.venv/`, `__pycache__/`, `*.pyc` (`.gitignore` sits in the Unity project folder, same level as `python/`).
-- [ ] **`Assets/Resources/ConvaiSettings.asset` is tracked by git and was pushed** (commits `9856792` "Added ConvAI" and `09bfdc5`, both on `origin/main` and `origin/Marcus`). Do not rewrite history. Proposed: rotate the API key in the Convai dashboard first, then ignore + untrack the file (`git rm --cached`), and tell the team.
+- [x] 2026-11-26: untracked and git-ignored (`c3d6666`, together with its `.meta`). Teammates: after pulling, the Convai SDK recreates a default `ConvaiSettings.asset`; enter your key under Convai > Settings. **Still open: rotate the key** (the old one stays in git history).
+- [ ] ~~**`Assets/Resources/ConvaiSettings.asset` is tracked by git and was pushed**~~ (commits `9856792` "Added ConvAI" and `09bfdc5`, both on `origin/main` and `origin/Marcus`). Do not rewrite history. Proposed: rotate the API key in the Convai dashboard first, then ignore + untrack the file (`git rm --cached`), and tell the team.
 - [x] Add `Assets/_Project/` (created in Unity, holds `Scripts/EmotionSystem/`).
 - [x] Convai SDK version confirmed: `com.convai.convai-sdk-for-unity` **4.6.1** is installed (`Library/PackageCache`), matches `manifest.json` and `CLAUDE.md`.
 - [x] Unity Pipeline package (`com.unity.pipeline` 1.0.1) installed so Claude can compile, read the Console and enter Play Mode through the `unity` CLI. Uncommitted change in `Packages/`.
