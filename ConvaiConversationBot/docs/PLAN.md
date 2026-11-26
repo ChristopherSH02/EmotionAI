@@ -76,8 +76,8 @@ Why Python 3.12 specifically: the FER server needs TensorFlow 2.16–2.17, which
 - [x] Smoke test FER: `python\fer\.venv\Scripts\python.exe python\fer\EmotionServer.py`. Needs a free webcam; a preview window opens, press Q to quit. **[human]**
 - [x] Smoke test SER: run `SpeechEmotionServer.py` the same way. Pick the microphone by name in the tkinter picker (not the Meta Quest Link virtual mic). Use headphones. **[human]**
 - [ ] Packet check without Unity: run `python\udp_monitor.py` (while the servers run) and confirm packets arrive on ports 5555 and 5556. Close it again before Unity runs (same ports).
-- [ ] Write `python/README.md` with the exact commands that worked, so teammates can repeat them.
-- [ ] Confirm `.gitignore` covers `python/**/.venv/` (Milestone 0).
+- [x] Write `python/README.md` with the exact commands that worked, so teammates can repeat them.
+- [x] Confirm `.gitignore` covers `python/**/.venv/` (Milestone 0). Verified with `git check-ignore`.
 
 **Done when [human]:** both servers start from their own venv, the FER preview shows labelled emotions, SER prints speech packets, and `udp_monitor.py` sees both ports.
 
@@ -205,6 +205,7 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-26 — Milestone 4 — Audio went to the Jabra earbuds, so speakers were not the cause of SER hearing Dolfus. Remaining suspects: earbud leakage into their own mics, the room being loud / other people talking, Bluetooth headset-mode mixing. **Pending test (needs a quiet room):** run SER only, play a talking video through the Jabra at normal volume, stay silent 30 s. If SER triggers, it is leakage, which points to option D. Postponed by the user. Milestone P: `python/README.md` written. — Christopher + Claude
 - 2026-11-26 — Milestone 4 — **Measured; stopped for a decision.** 3 PTT turns (3 interactions). SER result reaches ConvAI on average 713 ms after T release, Dolfus starts speaking 1394 ms after release (margin 548–938 ms), so it is probably too late for the current turn's LLM call. **New problem:** SER heard Dolfus (18 of 29 SER utterances during his speech), so his voice is sent as "player's voice" and the face is frozen while the player listens. Turn 3 was rejected by ConvAI moderation. Fixed a logger bug (an extra utterance reset the turn verdict) and added a warning line for SER speech during character speech. Write-up and options A–E: `docs/M4_TIMING.md`. Waiting for the user/Marcus to choose. — Christopher + Claude
 - 2026-11-26 — Milestone 3 — **Done.** Both servers running from their venvs (SER mic: Jabra Elite 7 Active), Play Mode in `Convai.unity` with Character empty (0 ConvAI interactions). All six checklist items passed; 0 errors, 0 warnings. Skipped the `udp_monitor.py` pre-check (file still missing from Marcus). Notes for Milestone 5 tuning: (1) many very short `speech_start`/`speech_end` pairs (< `MIN_UTTERANCE_S`, no result) right after a result, so the face is frozen often; (2) voice descriptions swing a lot between neighbouring utterances ("much more negative" then "much warmer"), and the baseline of 3 utterances may be too small. — Christopher + Claude
 - 2026-11-26 — Milestone P — Smoke tests passed: FER preview shows labelled emotions (user: fine for now, maybe adjust later); SER picker works, prints a result per sentence. — Christopher + Claude
