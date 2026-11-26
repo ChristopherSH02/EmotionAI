@@ -153,8 +153,9 @@ Goal: find out whether the SER result reaches the **current** turn or only the n
 
 Uses ConvAI interactions; plan the session so a few turns answer the question.
 
-- [ ] Assign the `Dolfus` object to the bridge's **Character** field.
-- [ ] Add timestamped logging for: `speech_end`, `speech_emotion` arrival, and the start of Dolfus's response. Plain-text log lines with a consistent prefix (for example `[EmotionTiming]`), no colour-only cues.
+- [x] Assign the `Dolfus` object to the bridge's **Character** field. (The GameObject is called `NPC` in `Convai.unity`; its ConvaiCharacter is "Dolfus Damp".) **From now on every Play Mode run sends face/voice context to ConvAI** (Silent, so Dolfus does not speak because of it).
+- [x] Add timestamped logging: new component `EmotionTimingLogger` on `EmotionSystem`. Lines start with `[EmotionTiming] [HH:mm:ss.fff]`, the same wall clock as the Convai SDK's own lines, so one Console log shows: PTT release ("Player stopped speaking") → SER `speech_end` → `speech_emotion` + flush → "Interaction created" → Dolfus starts speaking. On each Dolfus speech start it prints a TURN line saying whether the emotion arrived before it, with the margin in ms.
+- Expectation before measuring: the SER result arrives ~0.4 s (`END_SILENCE_S`) + 0.3–0.9 s (analysis) after the player stops talking; in Milestone 1, "Interaction created" came ~1.1 s after PTT release. So it is a close race. That is what the session should settle.
 - [ ] **[human]** runs a short scripted session (suggest 5–6 turns, with Marcus), and sends the log.
 - [ ] Claude summarises the measured delays (per turn and average) and whether `speech_emotion` arrives before Dolfus's response starts.
 - [ ] Check that Dolfus uses the face/voice notes subtly and never mentions them. If the bridge wording changes, the dashboard character prompt must be updated to match; tell the user, do not edit it silently.
