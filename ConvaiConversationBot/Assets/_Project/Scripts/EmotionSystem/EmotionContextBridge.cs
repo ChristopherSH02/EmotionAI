@@ -1,6 +1,7 @@
 using UnityEngine;
 using Convai.Runtime;
 using Convai.Runtime.Components;
+using EmotionAI.Core;
 
 /// <summary>
 /// Combines face (FER) and voice (SER) and pushes them into the ConvAI character's Dynamic Context.
@@ -23,6 +24,9 @@ public class EmotionContextBridge : MonoBehaviour
              "SER result usually arrives after ConvAI has started the current reply, so it shapes the next one.")]
     [SerializeField] private string _voiceStateName = "PlayerVoiceTone";
 
+    [Tooltip("Settings menu switch 'Send emotions to Dolfus'. Empty = always send when Character is set.")]
+    [SerializeField] private AppSettingsSO _settings;
+
     [Header("Face")]
     [Tooltip("A new face label must be stable this long before it is sent.")]
     [SerializeField] private float _faceHoldSeconds = 1.5f;
@@ -40,6 +44,8 @@ public class EmotionContextBridge : MonoBehaviour
 
     // --- Read by the debug panel ---
     public ConvaiCharacter Character => _character;
+    /// <summary>True when face/voice notes are actually sent (character assigned and not switched off in settings).</summary>
+    public bool SendsToCharacter => _character != null && (_settings == null || _settings.SendEmotionsToCharacter);
     public int CalibrationUtterances => _calibrationUtterances;
     public string FaceCandidate { get; private set; } = "-";
     public string FaceSent { get; private set; } = "-";
@@ -94,7 +100,7 @@ public class EmotionContextBridge : MonoBehaviour
 
         FaceSent = label;
         Log($"face -> \"{label}\"");
-        if (_character != null)
+        if (SendsToCharacter)
             _character.DynamicContext.SetState(_faceStateName, label);   // Silent by default
     }
 
@@ -163,7 +169,7 @@ public class EmotionContextBridge : MonoBehaviour
         Log($"voice -> \"{description}\"  (a={p.arousal:F2} v={p.valence:F2}, " +
             $"{p.duration:F1}s, analysis {p.latency_ms:F0} ms)");
 
-        if (_character == null) return;
+        if (!SendsToCharacter) return;
         // Option A (docs/M4_TIMING.md): accept that this usually reaches the NEXT reply. A state is
         // replaced each time instead of piling up as events, so Dolfus always sees only the latest tone.
         _character.DynamicContext.SetState(_voiceStateName,

@@ -27,6 +27,14 @@ Fusion rule, implemented in `EmotionContextBridge`:
 - **After each utterance:** SER arousal and valence are turned into a text description and sent as the state `PlayerVoiceTone` with `SetState` (Silent) followed by `Flush()`. Changed 2026-11-26 from `AddEvent`: the result usually arrives after ConvAI has started the current reply, so it is meant to shape the **next** reply (option A in `docs/M4_TIMING.md`), and a state always holds only the latest tone.
 - **Baseline:** the first 3 utterances set a per-player baseline. After that, the voice is described relative to it ("a bit more energetic than usual").
 
+## Start screen and settings (added 2026-11-26)
+
+Entering Play Mode in `Convai.unity` shows a **start screen** with a live system check: FER server, SER server, ConvAI (connected + Dolfus ready) and the ConvAI microphone, each marked `[ OK ]`, `[ WAIT ]` or `[ MISSING ]` with a one-line hint (e.g. the command to start a missing server). **Start conversation** is always allowed; missing parts are listed as a warning. **Escape** reopens the menu.
+
+**Settings** (saved to `settings.json` in `Application.persistentDataPath`): send face/voice notes to Dolfus (off = test mode, 0 interactions spent on emotion context), show the emotion debug panel, microphone for ConvAI (SER still picks its own mic), text size.
+
+Structure follows `docs/ARCHITECTURE.md`: Core (`IStatusSource`, `AppSettingsSO`, `BoolEventChannelSO`, `InputReader`), conversation side (`FERReceiver`/`SERReceiver` report status, `ConvaiStatus`, `ConvaiMicrophoneSetting`), UI (`MainMenuView`, `SettingsView`, `StatusRowView`, `UiScaleApplier`) that only sees Core types. The menus were generated with **EmotionAI → Build Menus In Open Scene** (`MenuSceneBuilder`); it refuses to run if `MenuCanvas` already exists. While a menu is open, push-to-talk (T) is blocked by `PushToTalkMenuBlock`: the SDK has no public switch, so it sets ConvaiRoomManager's private `_pushToTalkKey` to None and restores it when the menu closes (logs a warning and does nothing if an SDK update renames that field).
+
 ## Files
 
 | Path | Status | Notes |

@@ -1,5 +1,6 @@
 using System;
 using System.Net.Sockets;
+using EmotionAI.Core;
 using UnityEngine;
 
 [Serializable]
@@ -13,8 +14,13 @@ public class SpeechPacket
 }
 
 /// <summary>Receives speech-emotion packets from SpeechEmotionServer.py (default port 5556).</summary>
-public class SERReceiver : MonoBehaviour
+public class SERReceiver : MonoBehaviour, IStatusSource
 {
+    private const string DetailOk = "Receiving voice data. Microphone is chosen in the SER picker window.";
+    private const string DetailMissing =
+        "Not running. Start: python\\ser\\.venv\\Scripts\\python.exe python\\ser\\SpeechEmotionServer.py";
+    private const string DetailPortBusy = "Cannot listen on port 5556. Close udp_monitor.py or another Unity instance.";
+
     [SerializeField] private int _port = 5556;
     [Tooltip("No packet for this long = server considered disconnected. Server keep-alive is 1 s.")]
     [SerializeField] private float _timeoutSeconds = 2.5f;
@@ -25,6 +31,10 @@ public class SERReceiver : MonoBehaviour
     public SpeechPacket LastEmotion { get; private set; }
     public float LastPacketTime { get; private set; } = -999f;
     public bool Connected => Time.time - LastPacketTime < _timeoutSeconds;
+
+    public string StatusLabel => "SER server (voice)";
+    public StatusLevel Level => _listener != null && Connected ? StatusLevel.Ok : StatusLevel.Error;
+    public string Detail => _listener == null ? DetailPortBusy : Connected ? DetailOk : DetailMissing;
 
     private UdpJsonListener _listener;
 

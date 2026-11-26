@@ -1,4 +1,5 @@
 using System.Text;
+using EmotionAI.Core;
 using UnityEngine;
 
 /// <summary>
@@ -10,23 +11,29 @@ public class EmotionDebugPanel : MonoBehaviour
     [SerializeField] private FERReceiver _fer;
     [SerializeField] private SERReceiver _ser;
     [SerializeField] private EmotionContextBridge _bridge;
+    [Tooltip("Settings menu: 'Show emotion debug panel' and UI scale. Empty = use Show below.")]
+    [SerializeField] private AppSettingsSO _settings;
+    [Tooltip("Hidden while this channel's value is true (menus open), because OnGUI always draws on top.")]
+    [SerializeField] private BoolEventChannelSO _menuVisibleChannel;
     [SerializeField] private bool _show = true;
     [SerializeField] private int _fontSize = 16;
 
     private readonly StringBuilder _sb = new StringBuilder();
     private GUIStyle _style;
 
-    // Debug-only: OnGUI string formatting allocates. Acceptable for a test overlay; turn off with "Show".
+    // Debug-only: OnGUI string formatting allocates. Acceptable for a test overlay; turn off in Settings.
     private void OnGUI()
     {
-        if (!_show) return;
+        bool show = _settings != null ? _settings.ShowDebugPanel : _show;
+        if (!show || (_menuVisibleChannel != null && _menuVisibleChannel.Value)) return;
+        float scale = _settings != null ? _settings.UiScale : 1f;
         _style ??= new GUIStyle(GUI.skin.box)
         {
             alignment = TextAnchor.UpperLeft,
-            fontSize = _fontSize,
             wordWrap = true,
             padding = new RectOffset(12, 12, 10, 10)
         };
+        _style.fontSize = Mathf.RoundToInt(_fontSize * scale);
 
         // Local aliases keep the formatting code below readable.
         var sb = _sb;
@@ -74,10 +81,12 @@ public class EmotionDebugPanel : MonoBehaviour
 
         // ConvAI
         sb.Append("ConvAI:       ");
-        sb.Append(bridge != null && bridge.Character != null
-            ? $"sending to '{bridge.Character.name}'"
-            : "NOT ASSIGNED (test mode, nothing sent)");
+        sb.Append(bridge == null || bridge.Character == null
+            ? "NOT ASSIGNED (test mode, nothing sent)"
+            : bridge.SendsToCharacter
+                ? $"sending to '{bridge.Character.name}'"
+                : "OFF in Settings (test mode, nothing sent)");
 
-        GUI.Box(new Rect(10, 10, 520, 330), sb.ToString(), _style);
+        GUI.Box(new Rect(10, 10, 520 * scale, 330 * scale), sb.ToString(), _style);
     }
 }

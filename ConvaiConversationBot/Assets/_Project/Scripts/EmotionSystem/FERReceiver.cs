@@ -1,5 +1,6 @@
 using System;
 using System.Net.Sockets;
+using EmotionAI.Core;
 using UnityEngine;
 
 [Serializable]
@@ -26,8 +27,14 @@ public class FerPacket
 }
 
 /// <summary>Receives facial-emotion packets from EmotionServer.py (default port 5555).</summary>
-public class FERReceiver : MonoBehaviour
+public class FERReceiver : MonoBehaviour, IStatusSource
 {
+    private const string DetailOk = "Receiving face data from the webcam.";
+    private const string DetailNoFace = "Server running, but no face visible. Look at the camera.";
+    private const string DetailMissing =
+        "Not running. Start: python\\fer\\.venv\\Scripts\\python.exe python\\fer\\EmotionServer.py";
+    private const string DetailPortBusy = "Cannot listen on port 5555. Close udp_monitor.py or another Unity instance.";
+
     [SerializeField] private int _port = 5555;
     [Tooltip("No packet for this long = server considered disconnected. Server keep-alive is 1 s.")]
     [SerializeField] private float _timeoutSeconds = 2.5f;
@@ -35,6 +42,14 @@ public class FERReceiver : MonoBehaviour
     public FerPacket Latest { get; private set; }
     public float LastPacketTime { get; private set; } = -999f;
     public bool Connected => Time.time - LastPacketTime < _timeoutSeconds;
+
+    public string StatusLabel => "FER server (face)";
+    public StatusLevel Level => _listener == null ? StatusLevel.Error
+        : !Connected ? StatusLevel.Error
+        : Latest != null && Latest.face ? StatusLevel.Ok : StatusLevel.Warning;
+    public string Detail => _listener == null ? DetailPortBusy
+        : !Connected ? DetailMissing
+        : Latest != null && Latest.face ? DetailOk : DetailNoFace;
 
     private UdpJsonListener _listener;
 
