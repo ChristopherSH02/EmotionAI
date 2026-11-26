@@ -577,7 +577,7 @@ MonoBehaviour:
     <InitialServerStt>k__BackingField: 0
     <LocalAudioPolicy>k__BackingField:
       <StartMutedInPushToTalk>k__BackingField: 1
-      <EnableAcousticEchoCancellation>k__BackingField: 0
+      <EnableAcousticEchoCancellation>k__BackingField: 1
       <PushToTalkStartupMode>k__BackingField: 0
     <PushToTalkPolicy>k__BackingField:
       <ReleaseMode>k__BackingField: 0
@@ -887,6 +887,138 @@ Transform:
   - {fileID: 1707306330}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1311754554
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1311754559}
+  - component: {fileID: 1311754558}
+  - component: {fileID: 1311754557}
+  - component: {fileID: 1311754556}
+  - component: {fileID: 1311754555}
+  - component: {fileID: 1311754560}
+  - component: {fileID: 1311754561}
+  m_Layer: 0
+  m_Name: EmotionSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1311754555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311754554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3b3ff9493e337f47b70574bc642ae1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmotionDebugPanel
+  _fer: {fileID: 1311754558}
+  _ser: {fileID: 1311754557}
+  _bridge: {fileID: 1311754556}
+  _show: 1
+  _fontSize: 16
+--- !u!114 &1311754556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311754554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7b51c01da2249a43b9dd74d448a4c40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmotionContextBridge
+  _fer: {fileID: 1311754558}
+  _ser: {fileID: 1311754557}
+  _character: {fileID: 511352476}
+  _faceStateName: PlayerFacialExpression
+  _faceHoldSeconds: 1.5
+  _calibrationUtterances: 3
+  _slightDelta: 0.07
+  _clearDelta: 0.15
+  _logToConsole: 1
+--- !u!114 &1311754557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311754554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88f8f277a66ca404fa7053f5613be5dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SERReceiver
+  _port: 5556
+  _timeoutSeconds: 2.5
+--- !u!114 &1311754558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311754554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7af8dd1830acada4ba8b48d3fd796ea6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FERReceiver
+  _port: 5555
+  _timeoutSeconds: 2.5
+--- !u!4 &1311754559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311754554}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1311754560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311754554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbe2c470625f83d41a963e8eb615aa25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmotionTimingLogger
+  _ser: {fileID: 1311754557}
+  _character: {fileID: 511352476}
+--- !u!114 &1311754561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311754554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39fb34d28b00f6e4a928d93154181809, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PushToTalkSignal
+  _roomManager: {fileID: 843648566}
+  _port: 5557
+  _heartbeatSeconds: 1
 --- !u!1 &1621987752
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122,3 +1254,4 @@ SceneRoots:
   - {fileID: 511352479}
   - {fileID: 740279599}
   - {fileID: 1241646557}
+  - {fileID: 1311754559}

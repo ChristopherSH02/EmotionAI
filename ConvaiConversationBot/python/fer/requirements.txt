@@ -1,0 +1,6 @@
+# FER server — use Python 3.10 (TensorFlow + fer are picky about versions)
+fer==22.5.1
+tensorflow>=2.10,<2.16
+opencv-python
+moviepy<2.0   # fer imports moviepy.editor, which was removed in moviepy 2
+numpy<2.0

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(./Assets/_Project/**)",
+      "Read(./docs/**)",
+      "Read(./Packages/manifest.json)",
+      "Read(./ProjectSettings/ProjectVersion.txt)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)"
+    ],
+    "deny": [
+      "Read(./Assets/Resources/ConvaiSettings.asset)",
+      "Edit(./Assets/Resources/ConvaiSettings.asset)",
+      "Read(./.env*)",
+      "Edit(./Library/**)",
+      "Edit(./Temp/**)",
+      "Edit(./Logs/**)",
+      "Edit(./UserSettings/**)",
+      "Edit(./Assets/Convai/**)",
+      "Edit(./**/*.meta)"
+    ]
+  }
+}

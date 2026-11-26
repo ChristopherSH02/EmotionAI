@@ -1,0 +1,54 @@
+# Milestone 4: SER timing vs. Dolfus's response
+
+Session: 2026-11-26, 13:17–13:19. Push-to-talk (hold T). FER + SER running, bridge connected to Dolfus. 3 push-to-talk turns, so 3 ConvAI interactions. Measured with `EmotionTimingLogger` (`[EmotionTiming]` lines) next to the Convai SDK's own log lines, which use the same wall clock.
+
+## Question
+
+Does the SER result (voice arousal/valence) reach ConvAI in time to shape Dolfus's reply to the **same** turn, or only the next one?
+
+## Per-turn timing
+
+Times in ms, measured from the moment T was released ("Microphone mute state changed: MUTED").
+
+| Turn | SER `speech_end` | SER result sent to ConvAI | Dolfus starts speaking | Margin: result before Dolfus speaks |
+|---|---|---|---|---|
+| 1 | -52 | +692 | +1240 | 548 |
+| 2 | -43 | +677 | +1615 | 938 |
+| 3 | -32 | +769 | +1328 | 559 |
+| **Average** | **-42** | **+713** | **+1394** | **682** |
+
+- SER detects the end of speech about at the moment T is released (it waits `END_SILENCE_S` = 0.4 s of silence; people pause before releasing T).
+- The SER result then takes about 0.3–1.0 s more. Analysis time grows with utterance length (0.8 s utterance ≈ 300 ms, 4.8 s ≈ 1.7 s).
+- In all 3 turns the result was flushed to ConvAI **before** Dolfus started speaking, by 0.55–0.94 s.
+
+## What this does and does not prove
+
+"Before Dolfus starts speaking" is not the same as "before the LLM reads its context". By the time audio starts, the server has already finished speech-to-text, run the LLM and started text-to-speech. We cannot see from Unity when the LLM prompt was built. ConvAI's "Interaction created" log line arrived *after* audio start in 2 of 3 turns, so it is not a usable marker.
+
+**Conclusion: race condition, probably lost.** The SER result arrives around 0.7 s after T is released, while Dolfus already answers about 1.4 s after release. Since LLM and TTS take a large part of that 1.4 s, the voice note most likely arrives **during** generation, so it shapes the **next** turn, not the current one. The face state is not affected: it is sent continuously while the player listens, so it is always in time.
+
+## Problems found in the same session (more urgent than the timing)
+
+1. **SER hears Dolfus.** SER registered 29 utterances, 18 of them while Dolfus was speaking (8 / 9 / 1 across his three replies), while T was held only 3 times. Likely cause: Dolfus's audio was not going to the headset only, or the headset mic picks it up. Effects:
+   - Dolfus's own voice gets described as "the player's voice" and is sent to ConvAI.
+   - The face is frozen whenever SER thinks the player is speaking, which is exactly while Dolfus talks and the player listens.
+   - The voice baseline can be calibrated on the wrong speaker.
+2. **ConvAI rejected turn 3 by moderation.** Dolfus's reply text was: "Your message was rejected because it contained content that is not allowed: harassment_threatening, hate_threatening…". The flagged content was in the turn's input, probably the spoken sentence. Worth knowing for pilot tests where players act out irritation.
+
+## Decision (2026-11-26)
+
+**Option D chosen and implemented.** `PushToTalkSignal` (Unity) sends the T state to SER on UDP 5557; SER analyses only speech recorded while T is held (trimmed to the detected speech) and sends the result straight after release. Logic test and Unity heartbeat check passed. **Not yet re-measured live**: the next session should repeat the timing run in a quiet room and check that no `WARNING SER heard speech WHILE the character is speaking` lines appear. Expected gain: the 0.4 s `END_SILENCE_S` wait disappears, so the result should arrive ~0.3–1.0 s after release (analysis time only). Whether that is early enough for the current turn is still open.
+
+**Option A chosen as well (2026-11-26, Christopher):** the voice tone is allowed to shape the next reply. To make that consistent, the bridge now sends it as the state `PlayerVoiceTone` ("in their most recent sentence they sounded …") instead of an event ("…in what they just said…"). A state is replaced each time, so Dolfus always sees only the latest tone, and the wording is correct whether it arrives in time for the current reply or the next. Option B is not needed.
+
+## Options
+
+| | Option | Effort | Effect |
+|---|---|---|---|
+| A | Accept a one-turn lag | none | Voice tone shapes the next reply. Face is unaffected. Simplest. |
+| B | Ask players to hold T ~1 s after they finish speaking | none (instruction) | SER result would arrive before release, so in time. Unnatural, easy to forget. |
+| C | Lower `END_SILENCE_S` (0.4 s) and cap analysis length | small (Python) | Gains maybe 0.2–0.5 s; still likely too late on its own. |
+| D | Only analyse speech while T is held, and send the result on T release (Unity tells SER via UDP) | medium | Fixes problem 1 (SER ignores Dolfus) and removes the 0.4 s silence wait. Combine with A or B. |
+| E | Move STT into Python (HANDOFF's original idea) | large | Full control over ordering; replaces part of ConvAI's pipeline. |
+
+Recommendation: fix problem 1 first (check the audio output device; consider D), then choose between A and B with Marcus. E only if the same-turn effect turns out to matter in playtests.
