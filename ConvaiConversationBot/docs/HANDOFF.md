@@ -24,7 +24,7 @@ Push-to-talk gating (added 2026-11-26, option D in `docs/M4_TIMING.md`): Unity's
 Fusion rule, implemented in `EmotionContextBridge`:
 - **While the player is listening:** the FER label is sent as state `PlayerFacialExpression` with `SetState`, which is Silent by default. A label must be stable for 1.5 s before it's sent.
 - **While the player is speaking:** FER is frozen, because mouth movement corrupts it.
-- **After each utterance:** SER arousal and valence are turned into a text description and sent with `AddEvent(..., Silent)` followed by `Flush()`.
+- **After each utterance:** SER arousal and valence are turned into a text description and sent as the state `PlayerVoiceTone` with `SetState` (Silent) followed by `Flush()`. Changed 2026-11-26 from `AddEvent`: the result usually arrives after ConvAI has started the current reply, so it is meant to shape the **next** reply (option A in `docs/M4_TIMING.md`), and a state always holds only the latest tone.
 - **Baseline:** the first 3 utterances set a per-player baseline. After that, the voice is described relative to it ("a bit more energetic than usual").
 
 ## Files
