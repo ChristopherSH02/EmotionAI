@@ -1,0 +1,9 @@
+# FER server on Python 3.11 / 3.12 (untested combination — fall back to requirements.txt + Python 3.10 if it fails)
+# EmotionServer.py sets TF_USE_LEGACY_KERAS=1 so TensorFlow uses tf-keras (Keras 2) instead of Keras 3.
+fer==22.5.1
+tensorflow>=2.16,<2.18
+tf-keras>=2.16,<2.18   # must match the installed TensorFlow minor version
+opencv-python
+moviepy<2.0            # fer imports moviepy.editor, removed in moviepy 2
+numpy<2.0
+setuptools             # not included in 3.12 venvs by default

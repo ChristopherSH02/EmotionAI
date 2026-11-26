@@ -1,0 +1,9 @@
+# SER server (SpeechEmotionServer.py) - Python 3.12, its own venv (do not share with the FER venv).
+# DRAFT written from the imports in SpeechEmotionServer.py and HANDOFF.md. UNTESTED.
+# Replace with Marcus's original file if he has one.
+# tkinter (mic picker) ships with the python.org installer, so it is not listed here.
+numpy
+sounddevice
+torch
+transformers
+silero-vad
