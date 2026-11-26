@@ -59,6 +59,9 @@ namespace EmotionAI.EditorTools
             var micSetting = AddOrGet<ConvaiMicrophoneSetting>(roomManager.gameObject);
             SetRef(micSetting, "_convaiManager", convaiManager);
             SetRef(micSetting, "_settings", settings);
+            var pttBlock = AddOrGet<PushToTalkMenuBlock>(roomManager.gameObject);
+            SetRef(pttBlock, "_roomManager", roomManager);
+            SetRef(pttBlock, "_menuVisibleChannel", menuVisible);
             SetRef(emotionSystem.GetComponent<EmotionContextBridge>(), "_settings", settings);
             SetRef(emotionSystem.GetComponent<EmotionDebugPanel>(), "_settings", settings);
             SetRef(emotionSystem.GetComponent<EmotionDebugPanel>(), "_menuVisibleChannel", menuVisible);
