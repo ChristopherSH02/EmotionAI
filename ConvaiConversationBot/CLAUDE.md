@@ -15,10 +15,12 @@ Unity 6 (6000.3.25f1) project, URP, New Input System. A conversational character
 - New first-party code goes under `Assets/_Project/` (see architecture doc).
 
 ## Unity workflow (important)
-- You cannot see the Unity Editor. Unity compiles when the Editor window regains focus; I cannot verify compile errors or Play Mode behaviour myself unless an editor bridge/CLI is available.
-- After finishing a change, tell the user exactly what to check in Unity (compile errors in Console, which scene to open, what to do in Play Mode, what should happen).
-- **Never create or edit `.meta` files, and never hand-edit `.unity`, `.prefab`, or `.asset` YAML** unless the user asks. Unity generates `.meta` files itself. For scene/prefab/asset work, write an Editor script or give the user step-by-step Inspector instructions instead.
-- New `.cs` files: create the file, then ask the user to focus Unity so it imports and generates the `.meta`. Commit the `.meta` together with its file.
+- Claude is connected to the running Editor through the Unity Pipeline package (`com.unity.pipeline`) and the `unity` CLI (`unity status`, `unity command ...`, `unity command script eval`). Use it to compile, read the Console, enter/exit Play Mode and inspect the scene. If `unity status` shows no ready Editor, ask the user to focus or open Unity.
+- **Scene and prefab changes are allowed through the Editor** (`unity command` or `script eval` using `SerializedObject`/`Undo`/`EditorSceneManager`), then save the scene. Before a change, check git is clean for that scene; after it, list exactly what changed (object, component, field, old -> new) so the user can review the diff.
+- Play Mode connects to Convai. Never speak or send text to a character from Play Mode without asking first (Free plan, 100 interactions/month).
+- After finishing a change, check the Console for errors yourself, and tell the user anything that still needs a human (microphone, webcam, listening to audio).
+- **Never create or edit `.meta` files, and never hand-edit `.unity`, `.prefab`, or `.asset` YAML** unless the user asks. Unity generates `.meta` files itself. Make scene/prefab/asset changes through the Editor as above, never by editing the files as text.
+- New `.cs` files: create the file, then refresh through the Editor (`AssetDatabase.Refresh()`) so Unity imports it and generates the `.meta`. Commit the `.meta` together with its file.
 - Do not touch `Library/`, `Temp/`, `Logs/`, `UserSettings/`.
 - Do not edit `Packages/manifest.json` or `ProjectSettings/` directly; tell the user which package/setting to change in the Editor, or ask first.
 

@@ -54,7 +54,11 @@ Each Python server has its **own venv** (`python/fer/.venv`, `python/ser/.venv`)
 - A Meta Quest Link virtual mic can hijack the Windows default input. Pick the mic **by name** in both ConvAI (Convai → Settings → Runtime Defaults → Microphone) and the SER picker.
 - Use headphones, otherwise SER analyses Dolfus's voice coming out of the speakers.
 
-## Current blocker (as of 2026-11-09, check with Marcus whether it's fixed)
+## Microphone capture blocker: FIXED 2026-11-26
+
+Fix: `Convai.unity` → `Convai Manager` → ConvaiRoomManager → Microphone → **Echo Cancellation = on**. Without it, the SDK passes Unity's raw DSP buffer to LiveKit instead of 10 ms frames. Talking uses **Push to Talk**: focus the Game view and hold **T** while speaking; the `MUTED` log line on release is expected. Original notes below for reference.
+
+### Original blocker (as of 2026-11-09)
 
 Play mode connects to ConvAI and Dolfus reports ready, but the microphone capture fails:
 

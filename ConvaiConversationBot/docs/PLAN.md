@@ -90,13 +90,14 @@ Goal: ConvAI actually hears the player. Most of this is Editor and Windows setti
 Blocker: `RtcAudioSource ... direct capture requires 10ms frames: got 1024 frames, expected 480`. First check with Marcus whether it is already fixed.
 
 Try in this order, one change at a time, recording the result of each in the Log:
-- [ ] Project Settings → Audio → **DSP Buffer Size = Best latency**. Does the "got N frames" number change? **[human]**
-- [ ] Project Settings → Audio → **System Sample Rate = 48000**; set the mic to 48 kHz in Windows Sound properties. **[human]**
-- [ ] Update the Convai SDK in Package Manager (currently 4.6.1). Check the changelog first. **[human]**
-- [ ] Check whether the SDK UI offers text input to Dolfus, to confirm the connection works without voice. **[human]**
-- [ ] Select the microphone **by name** in Convai → Settings → Runtime Defaults → Microphone (Meta Quest Link virtual mic can hijack the default). Use headphones. **[human]**
-- [ ] Investigate the `Microphone mute state changed: MUTED` ~3 s after unmuting (user action or automatic?).
-- [ ] If nothing works: Claude drafts a forum.convai.com post (Unity SDK category) with Unity version 6000.3.25f1, SDK version, the exact log line and what was tried. **[human]** posts it.
+- [x] Project Settings → Audio → **DSP Buffer Size = Best latency**. Already set (256) in `09bfdc5`; error changed to "got 256 frames", not fixed.
+- [x] Project Settings → Audio → **System Sample Rate = 48000**. Already set in `09bfdc5`; not the cause.
+- [ ] ~~Update the Convai SDK~~ Not needed: fixed on 4.6.1.
+- [ ] ~~Text input check~~ Not needed: spoken input works.
+- [ ] ~~Select the microphone by name~~ Not needed now: the default (Intel Smart Sound array) works and no Meta Quest mic is present on this PC. Revisit on a PC with Quest Link.
+- [x] **Fix:** ConvaiRoomManager → Microphone → **Echo Cancellation = on** (`Convai.unity`). With it off, the SDK sends Unity's raw DSP buffer to LiveKit; with it on, it sends 10 ms frames.
+- [x] `Microphone mute state changed: MUTED` explained: the scene uses **Push to Talk** (hold **T**, Game view focused). MUTED is logged when T is released. Expected, not a bug.
+- [ ] ~~Forum post~~ Not needed.
 
 Rules: do not patch `Library/PackageCache/com.convai...` (it is overwritten). Any project-settings change is made by the human in the Editor, or Claude asks first.
 
@@ -202,6 +203,9 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-26 — Milestone 1 — **Done.** Spoken test with push-to-talk (T): 2 turns, Dolfus answered both (2 interactions used). 0 errors. Only warning: `RtcAudioSource#N stop requested with 1 pending capture callbacks` on each T release (harmless, SDK-internal). Also seen: Convai idle warning ("disconnected in 450 seconds") after ~2 min without speech. — Christopher + Claude
+- 2026-11-26 — Milestone 1 — **Likely fixed.** Baseline Play Mode run (20 s, no speech): `direct capture requires 10ms frames: got 256 frames, expected 480` on frames 1–7, right after "Microphone published". Turned on Echo Cancellation (`Convai Manager` → ConvaiRoomManager → turn-taking → Microphone, `Convai.unity`, 1-line diff). Same run again: **0 errors**, mic published, Dolfus ready. Remaining: one spoken sentence to confirm Dolfus hears the player ([human], 1 interaction). — Claude
+- 2026-11-26 — Milestone 1 — Started. Audio settings already at DSP Buffer 256 ("Best latency") and 48000 Hz (committed in `09bfdc5`, so steps 1 and 2 were already tried; 256 is still not 480). SDK source (read-only): LiveKit's mic source sends Unity's raw DSP buffer unless **Echo Cancellation** is on; with it on, the SDK cuts audio into 10 ms frames (`RtcAudioSource.CaptureApmFrames`). Echo Cancellation is **off** in `Convai.unity` (ConvaiRoomManager, turn-taking → Microphone). Hypothesis: turning it on fixes the error. Not tested yet. Mics: Intel Smart Sound array (48 kHz) and Steam Streaming Microphone; no Meta Quest mic present. — Claude
 - 2026-11-26 — Milestone 0 — File moves done (scripts to `Assets/_Project/Scripts/EmotionSystem/`, Python to `python/`, settings to `.claude/`), `.gitignore` updated, 0 compile errors. Original Convai issue: **unknown** (user not sure). Working assumption: the LiveKit mic error from `HANDOFF.md` (2026-11-09); Milestone 1 will confirm whether it still happens. Still open: API key rotation and untracking `ConvaiSettings.asset`. — Claude
 - 2026-11-26 — Milestone 0 — Third check. Convai SDK 4.6.1 confirmed installed; Pipeline package installed and Editor connected (0 compile errors). Reverted accidental package changes (Convai removed, HDRP and Scriptable Build Pipeline added). Found: scripts in `Assets/Scripts/`, Python in `Assets/Python/` (both wrong folder), settings at `Claude.claude/settings.json` (wrong place), `.crdownload` gone but `udp_monitor.py` missing. **`ConvaiSettings.asset` (API key) is tracked and pushed to origin**: key rotation needed. Original Convai issue: waiting for the user. — Claude
 - 2026-11-26 — Second check: `.cs` files imported by Unity (in `Assets/` root); docs moved to `docs/`; Python files and the `.crdownload` still in the root; SER `requirements.txt` drafted by Claude (untested); Convai package not visible in `Library/PackageCache`.
