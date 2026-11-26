@@ -58,6 +58,21 @@ Quiet room, Jabra headset, push-to-talk. 3 complete turns before the Editor froz
 
 **Editor freeze (turn 4, 14:18:43).** The Unity Editor stopped responding right after T was released. The last log line is inside the Convai SDK: `LiveKit.RtcAudioSource.StopAndDrainCaptureAsync()` after `stop requested with 1 pending capture callbacks`. The same warning appeared on every earlier release without problems, so this looks like an intermittent deadlock in the SDK's capture drain (echo cancellation path). Our code does not block there (`PushToTalkSignal` only sends a UDP packet). After the freeze SER lost the PTT heartbeat and correctly fell back to voice detection. Next steps: watch whether it happens again; if so, report to forum.convai.com with the stack and SDK 4.6.1, and try the push-to-talk Release Mode / echo cancellation settings.
 
+## Live test 3: does the tone reach Dolfus? (2026-11-26, 14:30–14:32)
+
+3 push-to-talk turns (3 interactions), no Editor freeze.
+
+| Turn | Player tone (intended) | SER description sent as `PlayerVoiceTone` | Result vs. Dolfus start | Dolfus's reply (excerpt) |
+|---|---|---|---|---|
+| 1 | happy, energetic | "energetic and positive" (a=0.78, v=0.94) | 584 ms before | (first text not logged) |
+| 2 | tired, down | "even and negative" (a=0.43, v=0.24) | 668 ms before | "That is the very best place to begin… I thought a wand was merely for stirring porridge" |
+| 3 | neutral | "low-energy and subdued and positive" (a=0.34, v=0.68) | 30 ms before | "…pay me no mind… is there something specific that makes you feel uneasy about beginning your journey here?" |
+
+- **SER separates the tones clearly**: happy → high arousal and valence; tired → low valence.
+- Dolfus's reply to turn 2 is playful and light, matching the **happy** tone from turn 1. His reply to turn 3 slows down and asks what makes the player **uneasy**, matching the **down** tone from turn 2 and the prompt's "gently reassure them if they seem uncomfortable, sad or tense". This fits option A (tone shapes the next reply). It is suggestive, not proof: the reply also depends on what the player said, and three turns are a small sample.
+- This time the result arrived before Dolfus started speaking in all three turns (30–668 ms), because ConvAI took 1.5–1.8 s to respond. So whether the tone reaches the current or the next reply varies from turn to turn; the `PlayerVoiceTone` state handles both.
+- Push-to-talk release worked three times without a freeze (the warning `stop requested with 1 pending capture callbacks` still appears on each release).
+
 ## Options
 
 | | Option | Effort | Effect |
