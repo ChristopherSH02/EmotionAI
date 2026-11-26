@@ -34,7 +34,9 @@ Unity 6 (6000.3.25f1) project, URP, New Input System. A conversational character
 
 ## Git
 - Team repo: small focused commits, one concern each. Never commit secrets (API keys, tokens).
-- Do not commit or push unless asked.
+- Commit without asking when a step works: small focused commits on the current feature branch (never directly on `main`), each `.cs` together with its `.meta`. Leave line-ending-only changes (e.g. `ProjectSettings/*.asset`) and `.idea/` out.
+- Push only when asked.
+- Pull requests are done by the user: never create, edit, comment on, merge or close a pull request. When work is ready, say so and suggest a title and description the user can paste.
 
 ## Language
 - Code, comments and docs in English. The user may write to me in English or Danish.
