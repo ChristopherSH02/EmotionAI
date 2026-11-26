@@ -21,15 +21,18 @@ public class EmotionTimingLogger : MonoBehaviour
     private int _turn;
     private DateTime _lastSpeechEnd;
     private DateTime _lastEmotion;
-    private bool _emotionThisTurn;
+    private DateTime _lastCharacterStop;   // emotions after this belong to the next character turn
+    private bool _characterSpeaking;
     private bool _firstTextThisTurn;
 
     private void OnEnable()
     {
+        _lastCharacterStop = DateTime.Now;
         if (_ser != null) _ser.PacketReceived += OnSpeechPacket;
         if (_character != null)
         {
             _character.OnSpeechStarted += OnCharacterSpeechStarted;
+            _character.OnSpeechStopped += OnCharacterSpeechStopped;
             _character.OnTranscriptReceived += OnCharacterTranscript;
         }
     }
@@ -40,6 +43,7 @@ public class EmotionTimingLogger : MonoBehaviour
         if (_character != null)
         {
             _character.OnSpeechStarted -= OnCharacterSpeechStarted;
+            _character.OnSpeechStopped -= OnCharacterSpeechStopped;
             _character.OnTranscriptReceived -= OnCharacterTranscript;
         }
     }
@@ -48,15 +52,19 @@ public class EmotionTimingLogger : MonoBehaviour
     {
         switch (p.type)
         {
+            case "speech_start":
+                if (_characterSpeaking)
+                    Log(DateTime.Now, "WARNING SER heard speech WHILE the character is speaking " +
+                                      "(character voice reaching the mic, or someone else talking)");
+                break;
+
             case "speech_end":
                 _lastSpeechEnd = DateTime.Now;
-                _emotionThisTurn = false;
                 Log(_lastSpeechEnd, "SER speech_end received");
                 break;
 
             case "speech_emotion":
                 _lastEmotion = DateTime.Now;
-                _emotionThisTurn = true;
                 Log(_lastEmotion, $"SER speech_emotion received + flushed to ConvAI " +
                                   $"(utterance {p.duration:F1}s, analysis {p.latency_ms:F0} ms, " +
                                   $"{Ms(_lastEmotion - _lastSpeechEnd)} ms after speech_end)");
@@ -68,14 +76,21 @@ public class EmotionTimingLogger : MonoBehaviour
     {
         DateTime now = DateTime.Now;
         _turn++;
+        _characterSpeaking = true;
         _firstTextThisTurn = true;
 
-        string verdict = _emotionThisTurn
-            ? $"emotion arrived {Ms(now - _lastEmotion)} ms BEFORE character speech start"
-            : "NO emotion for this turn yet (late or missing)";
-        Log(now, $"TURN {_turn}: character started speaking, " +
-                 $"{Ms(now - _lastSpeechEnd)} ms after SER speech_end; {verdict}");
-        _emotionThisTurn = false;
+        // Any emotion since the character last stopped speaking belongs to this turn.
+        string verdict = _lastEmotion > _lastCharacterStop
+            ? $"latest emotion arrived {Ms(now - _lastEmotion)} ms BEFORE character speech start"
+            : "NO emotion since the last character turn (late or missing)";
+        Log(now, $"TURN {_turn}: character started speaking; {verdict}");
+    }
+
+    private void OnCharacterSpeechStopped()
+    {
+        _characterSpeaking = false;
+        _lastCharacterStop = DateTime.Now;
+        Log(_lastCharacterStop, $"TURN {_turn}: character stopped speaking");
     }
 
     private void OnCharacterTranscript(string text, bool final)
