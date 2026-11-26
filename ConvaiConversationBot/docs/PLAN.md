@@ -1,0 +1,210 @@
+# PLAN — Dolfus Damp dinner sim
+
+Milestone plan for Claude Code. Source of truth for goals, architecture and the current blocker is `HANDOFF.md`; code rules are in `CLAUDE.md` and `docs/ARCHITECTURE.md`. If this plan and `HANDOFF.md` disagree about facts, `HANDOFF.md` wins; update both.
+
+## How to use this file
+
+- Work **one milestone at a time, in order**. Do not start the next until the "Done when" check passes. Exception: **Milestone P (Python setup)** is independent of the Unity work and can be done in parallel with Milestones 1 and 2. It must be finished before Milestone 3.
+- Claude cannot run Unity, the Python servers, a microphone or a webcam. Every "Done when" marked **[human]** needs a teammate to run it and report the result (Console text, debug panel text, log lines). Claude then ticks the box.
+- Tick boxes as work finishes. Add a dated line under "Log" at the bottom for each milestone closed or blocked.
+- Stop and ask before: changing `Packages/manifest.json` or `ProjectSettings/`, editing anything under `Library/PackageCache`, or deciding between the options in Milestone 4.
+- **ConvAI Free plan = 100 interactions per month.** Prefer text-input checks and the no-ConvAI test mode. Never run extra conversations with Dolfus to "see what happens".
+- Never read, print or commit `Assets/Resources/ConvaiSettings.asset` (API key).
+- Accessibility: never use colour alone in any UI, debug output or diagram. Use text labels and markers.
+- Check the ConvAI docs (docs.convai.com) before using any SDK API. The legacy "NPC AI Engine" API (`ConvaiNPC`, `DynamicInfoController`) is not what is installed.
+
+## Decisions to confirm early
+
+| # | Question | Default Claude will use until told otherwise |
+|---|---|---|
+| D1 | Where do the emotion scripts live? `HANDOFF.md` says `Assets/Scripts/EmotionSystem/`; `docs/ARCHITECTURE.md` says `Assets/_Project/Scripts/`. | `Assets/_Project/Scripts/EmotionSystem/`, with **no asmdef** at first (compiles into Assembly-CSharp). Asmdef split happens in Milestone 6, after the system works. |
+| D2 | Where do the Python files live? As of 2026-11-26 only `EmotionServer.py` has been added, and it sits in the Unity project root. The rest of `python/` is still missing. | Use `python/fer/` and `python/ser/` inside the Unity project folder, as `HANDOFF.md` describes. The Unity project is the folder Claude is connected to. Move `EmotionServer.py` to `python/fer/` (Milestone 0). |
+| D3 | Does the Convai SDK's asmdef auto-reference into Assembly-CSharp? | Assume yes (`Convai.Runtime` exists as an assembly). If Milestone 2 shows missing types, add `EmotionAI.EmotionSystem.asmdef` referencing it. |
+
+---
+
+## Milestone 0 — Repo housekeeping
+
+Goal: a clean, safe base before any feature work. Small, mostly file moves.
+
+- [x] Inventory and file moves. Done 2026-11-26 (D1 and D2 confirmed by the user with the defaults):
+
+  | Item | Status |
+  |---|---|
+  | `HANDOFF.md`, `PLAN.md`, `README.md`, `ARCHITECTURE.md` | Done: in `docs/`. `README.md` shows as deleted at the old root path; commit the move together |
+  | 5 `EmotionSystem` `.cs` files | Done: moved to `Assets/_Project/Scripts/EmotionSystem/` through Unity's AssetDatabase (`.meta` files moved with them, GUIDs kept). Compiles with 0 errors |
+  | Python servers + requirements | Done: moved from `Assets/Python/` to `python/fer/` and `python/ser/` next to `Assets/`; Unity `.meta` files deleted |
+  | `python/ser/requirements.txt` | Drafted by Claude, **untested**. Replace with Marcus's original if he has it |
+  | `udp_monitor.py` | `.crdownload` is gone; a complete `python/udp_monitor.py` is still **missing**: get it from Marcus |
+  | `Claude outputs/`, `Claude.claude/` | Deleted (empty after the move) |
+  | `ProjectSettings/ShaderGraphSettings.asset` | Line-ending-only change reverted |
+- [x] `.claude/settings.json` moved from `Claude.claude/settings.json` to `.claude/settings.json` next to `CLAUDE.md`. Takes effect in the next Claude Code session.
+- [x] `.gitignore`: added `/python/**/.venv/`, `__pycache__/`, `*.pyc` (`.gitignore` sits in the Unity project folder, same level as `python/`).
+- [ ] **`Assets/Resources/ConvaiSettings.asset` is tracked by git and was pushed** (commits `9856792` "Added ConvAI" and `09bfdc5`, both on `origin/main` and `origin/Marcus`). Do not rewrite history. Proposed: rotate the API key in the Convai dashboard first, then ignore + untrack the file (`git rm --cached`), and tell the team.
+- [x] Add `Assets/_Project/` (created in Unity, holds `Scripts/EmotionSystem/`).
+- [x] Convai SDK version confirmed: `com.convai.convai-sdk-for-unity` **4.6.1** is installed (`Library/PackageCache`), matches `manifest.json` and `CLAUDE.md`.
+- [x] Unity Pipeline package (`com.unity.pipeline` 1.0.1) installed so Claude can compile, read the Console and enter Play Mode through the `unity` CLI. Uncommitted change in `Packages/`.
+
+**Done when:** `git status` shows only intended changes, the key file is not going to be committed, and D1/D2 are answered.
+
+---
+
+## Milestone P — Python setup for the FER and SER servers (can run in parallel with 1 and 2)
+
+Goal: both Python servers run on this PC. The PC has no Python yet. Mostly **[human]** (installs); Claude writes the files and commands.
+
+Why Python 3.12 specifically: the FER server needs TensorFlow 2.16–2.17, which does not support Python 3.13 or newer. Use 3.12 for both servers.
+
+- [ ] Install **Python 3.12 (64-bit)** from python.org. Tick "Add python.exe to PATH" and keep the default options (the "tcl/tk" option must stay on, because the SER server opens a tkinter mic-picker window). **[human]**
+- [ ] Check in a new terminal: `py -3.12 --version` prints 3.12.x. **[human]**
+- [x] FER requirements files are in the project (`requirements-py312.txt`, plus `requirements.txt` for Python 3.10). Still needed: `python/ser/requirements.txt` (see Milestone 0).
+- [ ] The Python 3.12 FER setup is marked "untested" in its own file header. If its install or first run fails, fall back: install **Python 3.10** next to 3.12 (`py -3.10`), recreate `python/fer/.venv` from `python/fer/requirements.txt`, and log the result. Keep the SER server on 3.12.
+- [ ] FER venv, from the project folder **[human]**:
+  ```
+  py -3.12 -m venv python\fer\.venv
+  python\fer\.venv\Scripts\python.exe -m pip install --upgrade pip
+  python\fer\.venv\Scripts\python.exe -m pip install -r python\fer\requirements-py312.txt
+  ```
+- [ ] SER venv (separate, because TensorFlow and PyTorch conflict) **[human]**:
+  ```
+  py -3.12 -m venv python\ser\.venv
+  python\ser\.venv\Scripts\python.exe -m pip install --upgrade pip
+  python\ser\.venv\Scripts\python.exe -m pip install -r python\ser\requirements.txt
+  ```
+  Expect large downloads (torch, TensorFlow). The SER model (`audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim`) downloads on first run, so the first start needs internet and takes a while.
+- [ ] Windows may need long paths enabled or the Microsoft Visual C++ Redistributable if a TensorFlow or torch install fails. Claude reads the error text before suggesting a fix.
+- [ ] Smoke test FER: `python\fer\.venv\Scripts\python.exe python\fer\EmotionServer.py`. Needs a free webcam; a preview window opens, press Q to quit. **[human]**
+- [ ] Smoke test SER: run `SpeechEmotionServer.py` the same way. Pick the microphone by name in the tkinter picker (not the Meta Quest Link virtual mic). Use headphones. **[human]**
+- [ ] Packet check without Unity: run `python\udp_monitor.py` (while the servers run) and confirm packets arrive on ports 5555 and 5556. Close it again before Unity runs (same ports).
+- [ ] Write `python/README.md` with the exact commands that worked, so teammates can repeat them.
+- [ ] Confirm `.gitignore` covers `python/**/.venv/` (Milestone 0).
+
+**Done when [human]:** both servers start from their own venv, the FER preview shows labelled emotions, SER prints speech packets, and `udp_monitor.py` sees both ports.
+
+---
+
+## Milestone 1 — Fix the LiveKit microphone capture (HANDOFF task 1)
+
+Goal: ConvAI actually hears the player. Most of this is Editor and Windows settings, so it is **human-led**; Claude researches and keeps notes.
+
+Blocker: `RtcAudioSource ... direct capture requires 10ms frames: got 1024 frames, expected 480`. First check with Marcus whether it is already fixed.
+
+Try in this order, one change at a time, recording the result of each in the Log:
+- [ ] Project Settings → Audio → **DSP Buffer Size = Best latency**. Does the "got N frames" number change? **[human]**
+- [ ] Project Settings → Audio → **System Sample Rate = 48000**; set the mic to 48 kHz in Windows Sound properties. **[human]**
+- [ ] Update the Convai SDK in Package Manager (currently 4.6.1). Check the changelog first. **[human]**
+- [ ] Check whether the SDK UI offers text input to Dolfus, to confirm the connection works without voice. **[human]**
+- [ ] Select the microphone **by name** in Convai → Settings → Runtime Defaults → Microphone (Meta Quest Link virtual mic can hijack the default). Use headphones. **[human]**
+- [ ] Investigate the `Microphone mute state changed: MUTED` ~3 s after unmuting (user action or automatic?).
+- [ ] If nothing works: Claude drafts a forum.convai.com post (Unity SDK category) with Unity version 6000.3.25f1, SDK version, the exact log line and what was tried. **[human]** posts it.
+
+Rules: do not patch `Library/PackageCache/com.convai...` (it is overwritten). Any project-settings change is made by the human in the Editor, or Claude asks first.
+
+**Done when [human]:** Play Mode shows no `direct capture requires 10ms frames` errors and Dolfus answers spoken input.
+
+---
+
+## Milestone 2 — Compile the emotion scripts (HANDOFF task 2)
+
+Goal: zero compile errors. The five scripts were written without a Unity compiler.
+
+- [ ] **First, check that the Convai SDK is actually installed.** `Packages/manifest.json` lists `com.convai.convai-sdk-for-unity` 4.6.1, but on 2026-11-26 `Library/PackageCache` had no Convai package and `Assets/Convai/` held only the LiveKit plugin. In Unity: Window > Package Manager, find Convai SDK, and report its state (installed / error / missing). If it is missing or in error, the `Convai.Runtime` types will not compile. Ask whether the package comes from the Asset Store (My Assets) or a registry, and have the user install it. **[human]**
+- [ ] The five scripts are in `Assets/` (see Milestone 0). Move them to the folder chosen in D1 through Unity's Project window. Commit each `.cs` with its `.meta`.
+- [ ] Ask the user to paste the Console errors (full text).
+- [ ] Verify the ConvAI symbols used by `EmotionContextBridge.cs` against the **installed** SDK (read the package source under `Library/PackageCache/com.convai.convai-sdk-for-unity@*`, read-only) and the docs: https://docs.convai.com/api-docs/plugins-and-integrations/convai-unity-sdk/features/dynamic-context/dynamic-context-scripting-api
+  - namespaces `Convai.Runtime`, `Convai.Runtime.Components`
+  - `ConvaiCharacter.DynamicContext`
+  - `SetState(string, string)`, `AddEvent(string, ConvaiRespondMode)`, `Flush()`
+- [ ] Fix mismatches in our scripts only. If types are not visible, apply D3 (add an asmdef referencing the Convai assembly).
+- [ ] Review all five scripts against `docs/ARCHITECTURE.md` basics that are cheap to fix now (`[SerializeField] private`, no per-frame allocations, background-thread safety in the UDP listener). Do **not** restructure yet.
+
+**Done when [human]:** Console shows no compile errors and no warnings from our scripts.
+
+---
+
+## Milestone 3 — Test the emotion system without ConvAI (HANDOFF task 3)
+
+Goal: prove FER + SER → fusion works end to end, with no ConvAI interactions spent.
+
+- [ ] Claude gives the human a short, exact setup list: empty `EmotionSystem` GameObject, `FERReceiver`, `SERReceiver`, `EmotionContextBridge`, `EmotionDebugPanel`, wired together; bridge **Character** field empty.
+- [ ] Python side: Milestone P must be done (both servers run from their own venv). **[human]** starts both servers.
+- [ ] Before Unity runs, check packets with `python/udp_monitor.py`, then **close it** (it binds the same ports 5555/5556).
+- [ ] Walk through the checklist below and record results.
+
+Checklist **[human]**, each reported as text:
+- [ ] Debug panel shows FER: CONNECTED and SER: CONNECTED.
+- [ ] Face label updates while the player is listening, only after being stable for 1.5 s.
+- [ ] Face label freezes while the player is speaking.
+- [ ] Voice description updates after each utterance.
+- [ ] Baseline reaches 3/3, then descriptions become relative ("a bit more energetic than usual").
+- [ ] Keep-alive: stopping a server makes the panel show it as disconnected within a few seconds.
+
+Optional, only if the fusion logic can be separated without a big rewrite: Edit Mode tests for the stability gate, baseline and arousal/valence → text mapping (pure logic, per `docs/ARCHITECTURE.md` section 8). If it needs a rewrite, defer to Milestone 6.
+
+**Done when [human]:** every checklist item passes.
+
+---
+
+## Milestone 4 — Connect to Dolfus and measure timing (HANDOFF task 4)
+
+Goal: find out whether the SER result reaches the **current** turn or only the next. Measurement and report only: **do not change the design in this milestone.**
+
+Uses ConvAI interactions; plan the session so a few turns answer the question.
+
+- [ ] Assign the `Dolfus` object to the bridge's **Character** field.
+- [ ] Add timestamped logging for: `speech_end`, `speech_emotion` arrival, and the start of Dolfus's response. Plain-text log lines with a consistent prefix (for example `[EmotionTiming]`), no colour-only cues.
+- [ ] **[human]** runs a short scripted session (suggest 5–6 turns, with Marcus), and sends the log.
+- [ ] Claude summarises the measured delays (per turn and average) and whether `speech_emotion` arrives before Dolfus's response starts.
+- [ ] Check that Dolfus uses the face/voice notes subtly and never mentions them. If the bridge wording changes, the dashboard character prompt must be updated to match; tell the user, do not edit it silently.
+
+**Done when:** the timing is measured and written up for Marcus. If SER is consistently late, stop and present the options (accept a one-turn lag, or move STT into Python) and wait for a decision.
+
+---
+
+## Milestone 5 — Tune (HANDOFF task 5)
+
+Only after Milestone 4 results and a joint session with Marcus.
+
+- [ ] Bridge: `faceHoldSeconds`, `slightDelta`, `clearDelta`.
+- [ ] SER server: `VAD_THRESHOLD`, `END_SILENCE_S`.
+- [ ] Record each change as before → after, with the reason, in the Log.
+- [ ] Re-run the Milestone 3 checklist after any change that could affect it.
+
+**Done when:** Marcus agrees the behaviour feels right in a real session.
+
+---
+
+## Milestone 6 — Align with the architecture guide (optional)
+
+Do this only after Milestone 5, when behaviour is known-good. Keep each step a separate small commit and re-test after each.
+
+- [ ] Create the asmdefs from `docs/ARCHITECTURE.md` (Core, Conversation, UI, Editor, Tests). Only the Conversation assembly references Convai.
+- [ ] Move tunables (hold time, deltas, thresholds) into a ScriptableObject under `Assets/_Project/Data/`.
+- [ ] Replace direct references with event channels where the guide asks for it (for example the debug panel listening to channels instead of the receivers).
+- [ ] Add Edit Mode tests for pure logic (see Milestone 3).
+
+**Done when:** project compiles, Milestone 3 checklist still passes, tests pass.
+
+---
+
+## Milestone 7 — Later (not started, needs design decisions first)
+
+Break each into its own sub-plan before starting. Ask the user before beginning any of these.
+
+- [ ] Dinner scene and camera framing.
+- [ ] Wizard model with lip-sync.
+- [ ] Narrative-design triggers (for example Dolfus finding his forgotten gift).
+- [ ] Pilot test with 1–2 participants. Needs a consent flow for webcam and voice capture, plus a plan for what is logged and stored. Nothing is recorded or sent without consent.
+
+---
+
+## Log
+
+Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
+
+- 2026-11-26 — Milestone 0 — File moves done (scripts to `Assets/_Project/Scripts/EmotionSystem/`, Python to `python/`, settings to `.claude/`), `.gitignore` updated, 0 compile errors. Original Convai issue: **unknown** (user not sure). Working assumption: the LiveKit mic error from `HANDOFF.md` (2026-11-09); Milestone 1 will confirm whether it still happens. Still open: API key rotation and untracking `ConvaiSettings.asset`. — Claude
+- 2026-11-26 — Milestone 0 — Third check. Convai SDK 4.6.1 confirmed installed; Pipeline package installed and Editor connected (0 compile errors). Reverted accidental package changes (Convai removed, HDRP and Scriptable Build Pipeline added). Found: scripts in `Assets/Scripts/`, Python in `Assets/Python/` (both wrong folder), settings at `Claude.claude/settings.json` (wrong place), `.crdownload` gone but `udp_monitor.py` missing. **`ConvaiSettings.asset` (API key) is tracked and pushed to origin**: key rotation needed. Original Convai issue: waiting for the user. — Claude
+- 2026-11-26 — Second check: `.cs` files imported by Unity (in `Assets/` root); docs moved to `docs/`; Python files and the `.crdownload` still in the root; SER `requirements.txt` drafted by Claude (untested); Convai package not visible in `Library/PackageCache`.
+- 2026-11-26 — Marcus's files added, all in the project root. Found: FER `requirements.txt` is the Python 3.10 fallback, SER `requirements.txt` is missing, `udp_monitor.py` arrived only as an unfinished `.crdownload`. Five `.cs` files and the two servers need moving to their folders (Milestone 0).
+- 2026-11-26 — Added Milestone P (Python setup). `EmotionServer.py` added to the project root; Python 3.12 not installed on this PC yet; SER server, requirements files, `udp_monitor.py` and the five C# scripts still missing.
+- 2026-11-26 — Plan created from HANDOFF.md. Handoff blocker dated 2026-11-09, status unknown.
