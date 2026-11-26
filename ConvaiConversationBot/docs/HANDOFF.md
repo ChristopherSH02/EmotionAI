@@ -33,7 +33,7 @@ Entering Play Mode in `Convai.unity` shows a **start screen** with a live system
 
 **Settings** (saved to `settings.json` in `Application.persistentDataPath`): send face/voice notes to Dolfus (off = test mode, 0 interactions spent on emotion context), show the emotion debug panel, microphone for ConvAI (SER still picks its own mic), text size.
 
-Structure follows `docs/ARCHITECTURE.md`: Core (`IStatusSource`, `AppSettingsSO`, `BoolEventChannelSO`, `InputReader`), conversation side (`FERReceiver`/`SERReceiver` report status, `ConvaiStatus`, `ConvaiMicrophoneSetting`), UI (`MainMenuView`, `SettingsView`, `StatusRowView`, `UiScaleApplier`) that only sees Core types. The menus were generated with **EmotionAI → Build Menus In Open Scene** (`MenuSceneBuilder`); it refuses to run if `MenuCanvas` already exists. Known limitation: push-to-talk (T) still works while the menu is open.
+Structure follows `docs/ARCHITECTURE.md`: Core (`IStatusSource`, `AppSettingsSO`, `BoolEventChannelSO`, `InputReader`), conversation side (`FERReceiver`/`SERReceiver` report status, `ConvaiStatus`, `ConvaiMicrophoneSetting`), UI (`MainMenuView`, `SettingsView`, `StatusRowView`, `UiScaleApplier`) that only sees Core types. The menus were generated with **EmotionAI → Build Menus In Open Scene** (`MenuSceneBuilder`); it refuses to run if `MenuCanvas` already exists. While a menu is open, push-to-talk (T) is blocked by `PushToTalkMenuBlock`: the SDK has no public switch, so it sets ConvaiRoomManager's private `_pushToTalkKey` to None and restores it when the menu closes (logs a warning and does nothing if an SDK update renames that field).
 
 ## Files
 
