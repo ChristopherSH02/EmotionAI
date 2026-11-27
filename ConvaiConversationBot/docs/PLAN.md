@@ -201,7 +201,7 @@ Do this only after Milestone 5, when behaviour is known-good. Keep each step a s
 Break each into its own sub-plan before starting. Ask the user before beginning any of these.
 
 - [ ] Dinner scene and camera framing. Sub-plan: **Milestone 7a** below.
-- [ ] Wizard model with lip-sync.
+- [ ] Wizard model with lip-sync. Sub-plan: **Milestone 7b** below.
 - [ ] Narrative-design triggers (for example Dolfus finding his forgotten gift).
 - [ ] Pilot test with 1–2 participants. Needs a consent flow for webcam and voice capture, plus a plan for what is logged and stored. Nothing is recorded or sent without consent.
 
@@ -230,6 +230,25 @@ Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is 
 - [ ] Replace placeholders, adjust lights, re-check framing.
 
 **Done when:** sitting at the table in Play Mode, the player sees Dolfus across the table at a natural distance, the room reads as a cosy tower dining room, and menus/push-to-talk/emotion system still work.
+
+---
+
+## Milestone 7b — Dolfus model and lip-sync (sub-plan, 2026-11-27)
+
+Model delivered by Marcus: Character Creator 4 export `Assets/_Project/CharacterModel/Dolfus_Damo.Fbx` (1.98 m, T-pose, CC4 Extended facial blendshapes, which Convai lip-sync supports as profile `cc4_extended`). As imported: Generic rig, no textures on the materials, transparent parts (hair, brows, lashes, eye occlusion) render opaque. 454 MB in total.
+
+Decisions (Christopher, 2026-11-27): **Git LFS** for binary art; the unused `textures/` export folder (277 MB of HDRP/displacement/hair-flow maps, not referenced by anything) leaves the project; seated animation from **Mixamo** (downloaded by Christopher).
+
+- [ ] Git LFS: `.gitattributes` at the repo root for `*.fbx`, `*.png`, `*.jpg`, `*.tga`, `*.psd` (case-insensitive). Teammates need Git LFS installed (GitHub Desktop has it built in).
+- [ ] Move `CharacterModel/textures/` out of `Assets/` (kept outside the repo as source).
+- [ ] Import settings: Humanoid rig with its own Avatar; no animation import from the model.
+- [ ] Materials: extract to `CharacterModel/Materials/`, assign the `.fbm` textures, set up transparency (hair, brows, lashes, beard, cornea); hide or fade eye occlusion and tear line.
+- [ ] Place Dolfus under `NPC` at `DolfusSeat`; placeholder capsule off.
+- [ ] Seated animation: Mixamo clip as Humanoid, Animator Controller with a seated idle.
+- [ ] Lip-sync: `ConvaiLipSyncComponent` with profile `cc4_extended` on the face meshes. Test with 1–2 spoken turns ([human], uses interactions).
+- [ ] Later: blinking and gaze (Convai Gaze module), talking gestures.
+
+**Done when:** Dolfus sits across the table, textured and lit, and his mouth moves in sync with his voice.
 
 ---
 
