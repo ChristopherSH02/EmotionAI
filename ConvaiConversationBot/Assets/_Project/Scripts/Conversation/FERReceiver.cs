@@ -1,5 +1,6 @@
 using System;
 using System.Net.Sockets;
+using System.Text;
 using EmotionAI.Core;
 using UnityEngine;
 
@@ -29,7 +30,7 @@ namespace EmotionAI.Conversation
     }
 
     /// <summary>Receives facial-emotion packets from EmotionServer.py (default port 5555).</summary>
-    public class FERReceiver : MonoBehaviour, IStatusSource
+    public class FERReceiver : MonoBehaviour, IStatusSource, IDebugTextSource
     {
         private const string DetailOk = "Receiving face data from the webcam.";
         private const string DetailNoFace = "Server running, but no face visible. Look at the camera.";
@@ -46,6 +47,14 @@ namespace EmotionAI.Conversation
         public bool Connected => Time.time - LastPacketTime < _timeoutSeconds;
 
         public string StatusLabel => "FER server (face)";
+
+        public void AppendDebugText(StringBuilder sb)
+        {
+            sb.AppendLine($"FER server:   {(Connected ? "CONNECTED" : "NO DATA")}");
+            FerPacket p = Latest;
+            if (p != null && p.face && p.emotions != null)
+                sb.AppendLine($"  raw dominant: {p.dominant_emotion} ({p.emotions.Get(p.dominant_emotion):F0})");
+        }
         public StatusLevel Level => _listener == null ? StatusLevel.Error
             : !Connected ? StatusLevel.Error
             : Latest != null && Latest.face ? StatusLevel.Ok : StatusLevel.Warning;

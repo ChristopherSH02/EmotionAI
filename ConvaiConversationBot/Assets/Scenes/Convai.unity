@@ -5815,9 +5815,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3b3ff9493e337f47b70574bc642ae1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EmotionDebugPanel
-  _fer: {fileID: 1311754558}
-  _ser: {fileID: 1311754557}
-  _bridge: {fileID: 1311754556}
+  _sources:
+  - {fileID: 1311754558}
+  - {fileID: 1311754557}
+  - {fileID: 1311754556}
   _settings: {fileID: 11400000, guid: 130b892e0c67f2544966073023eca90a, type: 2}
   _menuVisibleChannel: {fileID: 11400000, guid: 6838136544b1ab647ad867895d0e87ac, type: 2}
   _show: 1

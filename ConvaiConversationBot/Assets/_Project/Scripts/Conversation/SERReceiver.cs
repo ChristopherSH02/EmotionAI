@@ -1,5 +1,6 @@
 using System;
 using System.Net.Sockets;
+using System.Text;
 using EmotionAI.Core;
 using UnityEngine;
 
@@ -16,7 +17,7 @@ namespace EmotionAI.Conversation
     }
 
     /// <summary>Receives speech-emotion packets from SpeechEmotionServer.py (default port 5556).</summary>
-    public class SERReceiver : MonoBehaviour, IStatusSource
+    public class SERReceiver : MonoBehaviour, IStatusSource, IDebugTextSource
     {
         private const string DetailOk = "Receiving voice data. Microphone is chosen in the SER picker window.";
         private const string DetailMissing =
@@ -35,6 +36,15 @@ namespace EmotionAI.Conversation
         public bool Connected => Time.time - LastPacketTime < _timeoutSeconds;
 
         public string StatusLabel => "SER server (voice)";
+
+        public void AppendDebugText(StringBuilder sb)
+        {
+            sb.AppendLine($"SER server:   {(Connected ? "CONNECTED" : "NO DATA")}");
+            SpeechPacket e = LastEmotion;
+            if (e != null)
+                sb.AppendLine($"  raw:          arousal {e.arousal:F2}  valence {e.valence:F2}  " +
+                              $"({e.duration:F1}s, {e.latency_ms:F0} ms)");
+        }
         public StatusLevel Level => _listener != null && Connected ? StatusLevel.Ok : StatusLevel.Error;
         public string Detail => _listener == null ? DetailPortBusy : Connected ? DetailOk : DetailMissing;
 

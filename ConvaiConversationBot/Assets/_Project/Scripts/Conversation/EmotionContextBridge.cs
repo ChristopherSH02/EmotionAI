@@ -1,3 +1,4 @@
+using System.Text;
 using UnityEngine;
 using Convai.Runtime;
 using Convai.Runtime.Components;
@@ -13,7 +14,7 @@ namespace EmotionAI.Conversation
     ///    It usually arrives after ConvAI has started the current reply, so it shapes the next one (option A).
     /// Leave "Character" empty to test everything without ConvAI (watch the debug panel).
     /// </summary>
-    public class EmotionContextBridge : MonoBehaviour
+    public class EmotionContextBridge : MonoBehaviour, IDebugTextSource
     {
         [Header("Inputs")]
         [SerializeField] private FERReceiver _fer;
@@ -37,8 +38,7 @@ namespace EmotionAI.Conversation
         [Tooltip("Also log every new face candidate with its neutral/sad/happy shares (for tuning).")]
         [SerializeField] private bool _logFaceCandidates;
 
-        // --- Read by the debug panel ---
-        public ConvaiCharacter Character => _character;
+        // --- Current state (shown on the debug panel through AppendDebugText) ---
         /// <summary>True when face/voice notes are actually sent (character assigned and not switched off in settings).</summary>
         public bool SendsToCharacter => _character != null && (_settings == null || _settings.SendEmotionsToCharacter);
         public int CalibrationUtterances => _tuning.CalibrationUtterances;
@@ -77,6 +77,23 @@ namespace EmotionAI.Conversation
         private void OnDisable()
         {
             if (_ser != null) _ser.PacketReceived -= OnSpeechPacket;
+        }
+
+        public void AppendDebugText(StringBuilder sb)
+        {
+            sb.AppendLine($"Face now:     {FaceCandidate}");
+            sb.AppendLine($"Face sent:    {FaceSent}{(PlayerSpeaking ? "   [FROZEN - player speaking]" : "")}");
+            sb.AppendLine($"Player:       {(PlayerSpeaking ? ">> SPEAKING <<" : "listening")}");
+            sb.AppendLine($"Last voice:   {LastVoiceDescription}");
+            sb.AppendLine(Calibrated
+                ? $"Baseline:     arousal {BaselineArousal:F2}  valence {BaselineValence:F2}"
+                : $"Baseline:     calibrating {CalibrationCount}/{CalibrationUtterances} utterances");
+            sb.Append("ConvAI:       ");
+            sb.AppendLine(_character == null
+                ? "NOT ASSIGNED (test mode, nothing sent)"
+                : SendsToCharacter
+                    ? $"sending to '{_character.name}'"
+                    : "OFF in Settings (test mode, nothing sent)");
         }
 
         public void ResetCalibration()
