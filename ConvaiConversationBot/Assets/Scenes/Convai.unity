@@ -6318,6 +6318,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dolfus_Damo
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: a2b9f1fe0e64dc148a205e4ef6662ea6, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 393f4d2feed7fd247a6537ec710d1667, type: 2}
+    - target: {fileID: 5866666021909216657, guid: a2b9f1fe0e64dc148a205e4ef6662ea6, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
