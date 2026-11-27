@@ -41,6 +41,8 @@ public class EmotionContextBridge : MonoBehaviour
 
     [Header("Debug")]
     [SerializeField] private bool _logToConsole = true;
+    [Tooltip("Also log every new face candidate with its neutral/sad/happy shares (for tuning).")]
+    [SerializeField] private bool _logFaceCandidates;
 
     // --- Read by the debug panel ---
     public ConvaiCharacter Character => _character;
@@ -94,6 +96,7 @@ public class EmotionContextBridge : MonoBehaviour
         {
             FaceCandidate = label;
             _candidateSince = Time.time;
+            if (_logFaceCandidates) Log($"face candidate \"{label}\" {DescribeShares(_fer.Latest)}");
             return;
         }
         if (label == FaceSent || Time.time - _candidateSince < _faceHoldSeconds) return;
@@ -115,6 +118,15 @@ public class EmotionContextBridge : MonoBehaviour
         _labelConnected = connected;
         _label = BuildFaceLabel(p, connected);
         return _label;
+    }
+
+    private static string DescribeShares(FerPacket p)
+    {
+        if (p == null || !p.face || p.emotions == null || p.emotions.Total <= 0f) return "";
+        FerEmotions e = p.emotions;
+        float total = e.Total;
+        return $"(neutral {e.neutral / total:P0}, sad {e.sad / total:P0}, happy {e.happy / total:P0}, " +
+               $"angry {e.angry / total:P0}, other {(e.fear + e.disgust + e.surprise) / total:P0})";
     }
 
     private static string BuildFaceLabel(FerPacket p, bool connected)
