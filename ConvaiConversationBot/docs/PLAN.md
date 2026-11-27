@@ -177,6 +177,8 @@ Only after Milestone 4 results and a joint session with Marcus.
 
 **Done when:** Marcus agrees the behaviour feels right in a real session.
 
+**Status 2026-11-27:** face tuning done (finding 1, see `docs/M5_TUNING.md`). The rest of the tuning (glance hold test, voice deltas, baseline, SER timing) is **parked** by Christopher's decision to move on; pick it up again before the pilot test if the notes feel off.
+
 ---
 
 ## Milestone 6 — Align with the architecture guide (optional)
@@ -207,6 +209,7 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-27 — Milestone 5 — **Parked** after the face fix: voice deltas (finding 3), baseline (4), SER clip length (5) and the live test of the 3 s glance hold are not done. Decision: move on, calibration later if needed. — Christopher
 - 2026-11-27 — Milestone 5 — Face tuning, cued runs A/A2/B in test mode (0 interactions; results in `docs/M5_TUNING.md`). **FER `NEUTRAL_SUPPRESSION` 0.7 → 0.9**: before, a resting face tied neutral vs sad (~45/45 %) and flipped every second; after, solid neutral (90–94 %) while a real sad face still reads clearly/strongly sad. Bridge: new `_logFaceCandidates` debug option; `_lookAwayHoldSeconds` 3 s for "not visible" (brief glances ignored), not yet tested live. Next: finding 3 (voice deltas). — Christopher + Claude
 - 2026-11-27 — Milestone 4 — **Done.** Leak check passed: in 6 replies Dolfus never quoted or mentioned the face/voice notes, deflected the "notes about me?" probe in character, and gently picked up the low mood (live test 4 in `docs/M4_TIMING.md`). Laptop mic + speakers; 7 interactions used today (1 in an attempt cut short when the webcam dropped out on low battery). `EmotionTimingLogger` now logs Dolfus's full replies. — Christopher + Claude
 - 2026-11-26 — Extra — T blocked while menus are open (`PushToTalkMenuBlock`, listens to `MenuVisibleChannel`). Play Mode check: key None with menu open, T after Start/Escape, T again in edit mode, 0 warnings. Not yet tested with a real key press. — Claude
