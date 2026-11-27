@@ -95,6 +95,9 @@ public class EmotionTimingLogger : MonoBehaviour
 
     private void OnCharacterTranscript(string text, bool final)
     {
+        // Final lines give the full reply, so it can be checked for leaked face/voice notes.
+        if (final) Log(DateTime.Now, $"TURN {_turn}: character said: \"{text}\"");
+
         if (!_firstTextThisTurn) return;
         _firstTextThisTurn = false;
         Log(DateTime.Now, $"TURN {_turn}: first character text: \"{text}\"");
