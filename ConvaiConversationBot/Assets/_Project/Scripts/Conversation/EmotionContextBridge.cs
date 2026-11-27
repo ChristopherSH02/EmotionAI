@@ -41,20 +41,13 @@ namespace EmotionAI.Conversation
         // --- Current state (shown on the debug panel through AppendDebugText) ---
         /// <summary>True when face/voice notes are actually sent (character assigned and not switched off in settings).</summary>
         public bool SendsToCharacter => _character != null && (_settings == null || _settings.SendEmotionsToCharacter);
-        public int CalibrationUtterances => _tuning.CalibrationUtterances;
-        public string FaceCandidate { get; private set; } = "-";
-        public string FaceSent { get; private set; } = "-";
+        public string FaceCandidate => _faceHold.Candidate;
+        public string FaceSent => _faceHold.Sent;
         public bool PlayerSpeaking { get; private set; }
         public string LastVoiceDescription { get; private set; } = "-";
-        public int CalibrationCount { get; private set; }
-        public bool Calibrated => CalibrationCount >= _tuning.CalibrationUtterances;
-        public float BaselineArousal { get; private set; }
-        public float BaselineValence { get; private set; }
 
-        private const string NotVisibleLabel = "not visible (looking away)";
-
-        private float _candidateSince;
-        private float _sumArousal, _sumValence;
+        private readonly LabelHold _faceHold = new LabelHold();
+        private VoiceBaseline _baseline;
 
         // Face label cache: only rebuilt when a new FER packet arrives or the connection changes,
         // so Update() does not allocate a new string every frame.
@@ -64,7 +57,11 @@ namespace EmotionAI.Conversation
 
         private void Awake()
         {
-            if (_tuning != null) return;
+            if (_tuning != null)
+            {
+                _baseline = new VoiceBaseline(_tuning.CalibrationUtterances);
+                return;
+            }
             Debug.LogError($"{nameof(EmotionContextBridge)}: no {nameof(EmotionTuningSO)} assigned; disabled.", this);
             enabled = false;
         }
@@ -85,9 +82,10 @@ namespace EmotionAI.Conversation
             sb.AppendLine($"Face sent:    {FaceSent}{(PlayerSpeaking ? "   [FROZEN - player speaking]" : "")}");
             sb.AppendLine($"Player:       {(PlayerSpeaking ? ">> SPEAKING <<" : "listening")}");
             sb.AppendLine($"Last voice:   {LastVoiceDescription}");
-            sb.AppendLine(Calibrated
-                ? $"Baseline:     arousal {BaselineArousal:F2}  valence {BaselineValence:F2}"
-                : $"Baseline:     calibrating {CalibrationCount}/{CalibrationUtterances} utterances");
+            sb.AppendLine(_baseline == null ? "Baseline:     -"
+                : _baseline.Calibrated
+                    ? $"Baseline:     arousal {_baseline.Arousal:F2}  valence {_baseline.Valence:F2}"
+                    : $"Baseline:     calibrating {_baseline.Count}/{_baseline.RequiredUtterances} utterances");
             sb.Append("ConvAI:       ");
             sb.AppendLine(_character == null
                 ? "NOT ASSIGNED (test mode, nothing sent)"
@@ -98,9 +96,7 @@ namespace EmotionAI.Conversation
 
         public void ResetCalibration()
         {
-            CalibrationCount = 0;
-            _sumArousal = _sumValence = 0f;
-            BaselineArousal = BaselineValence = 0f;
+            _baseline?.Reset();
             Log("voice calibration reset");
         }
 
@@ -111,17 +107,12 @@ namespace EmotionAI.Conversation
             if (_fer == null || PlayerSpeaking) return;   // freeze face while the player talks
 
             string label = CurrentFaceLabel();
-            if (label != FaceCandidate)
-            {
-                FaceCandidate = label;
-                _candidateSince = Time.time;
-                if (_logFaceCandidates) Log($"face candidate \"{label}\" {DescribeShares(_fer.Latest)}");
-                return;
-            }
-            float hold = label == NotVisibleLabel ? _tuning.LookAwayHoldSeconds : _tuning.FaceHoldSeconds;
-            if (label == FaceSent || Time.time - _candidateSince < hold) return;
+            if (_logFaceCandidates && label != _faceHold.Candidate)
+                Log($"face candidate \"{label}\" {DescribeShares(_fer.Latest)}");
 
-            FaceSent = label;
+            float hold = FaceLabels.HoldSeconds(label, _tuning.FaceHoldSeconds, _tuning.LookAwayHoldSeconds);
+            if (!_faceHold.Update(label, Time.time, hold)) return;
+
             Log($"face -> \"{label}\"");
             if (SendsToCharacter)
                 _character.DynamicContext.SetState(_faceStateName, label);   // Silent by default
@@ -151,20 +142,11 @@ namespace EmotionAI.Conversation
 
         private string BuildFaceLabel(FerPacket p, bool connected)
         {
-            if (p == null || !connected) return "unknown (camera not available)";
-            if (!p.face) return NotVisibleLabel;
-            if (p.emotions == null) return "unknown";
-
-            float total = p.emotions.Total;
-            if (total <= 0f) return "unknown";
-
-            string dom = p.dominant_emotion;
-            if (dom == "neutral") return "neutral, calm";
-
-            // The FER server amplifies values (can exceed 100), so use the share of the total.
-            float share = p.emotions.Get(dom) / total;
-            string intensity = share > _tuning.StrongFaceShare ? "strongly" : share > _tuning.ClearFaceShare ? "clearly" : "slightly";
-            return $"{intensity} {dom}";
+            FerEmotions e = p?.emotions;
+            string dom = p?.dominant_emotion;
+            return FaceLabels.Build(p != null && connected, p != null && p.face, dom,
+                                    e != null && dom != null ? e.Get(dom) : 0f, e != null ? e.Total : 0f,
+                                    _tuning.ClearFaceShare, _tuning.StrongFaceShare);
         }
 
         // ---------------- Voice ----------------
@@ -180,7 +162,7 @@ namespace EmotionAI.Conversation
 
                 case "speech_end":
                     PlayerSpeaking = false;
-                    _candidateSince = Time.time;   // face must be stable again before sending
+                    _faceHold.Restart(Time.time);   // face must be stable again before sending
                     Log("player stopped speaking");
                     break;
 
@@ -211,45 +193,16 @@ namespace EmotionAI.Conversation
 
         private string DescribeVoice(SpeechPacket p)
         {
-            if (!Calibrated)
+            if (!_baseline.Calibrated)
             {
-                _sumArousal += p.arousal;
-                _sumValence += p.valence;
-                CalibrationCount++;
-                if (Calibrated)
-                {
-                    BaselineArousal = _sumArousal / CalibrationCount;
-                    BaselineValence = _sumValence / CalibrationCount;
-                    Log($"voice baseline set: arousal {BaselineArousal:F2}, valence {BaselineValence:F2}");
-                }
-                return DescribeAbsolute(p);
+                if (_baseline.Add(p.arousal, p.valence))
+                    Log($"voice baseline set: arousal {_baseline.Arousal:F2}, valence {_baseline.Valence:F2}");
+                return VoiceDescriptions.Absolute(p.arousal, p.valence,
+                    _tuning.LowArousal, _tuning.HighArousal, _tuning.LowValence, _tuning.HighValence);
             }
 
-            float da = p.arousal - BaselineArousal;
-            float dv = p.valence - BaselineValence;
-
-            string energy =
-                da >  _tuning.ClearDelta  ? "much more energetic than usual" :
-                da >  _tuning.SlightDelta ? "a bit more energetic than usual" :
-                da < -_tuning.ClearDelta  ? "much flatter and quieter than usual" :
-                da < -_tuning.SlightDelta ? "a bit flatter than usual" :
-                                     "about as energetic as usual";
-
-            string tone =
-                dv >  _tuning.ClearDelta  ? "much warmer and more positive than usual" :
-                dv >  _tuning.SlightDelta ? "a bit more positive than usual" :
-                dv < -_tuning.ClearDelta  ? "much more negative than usual" :
-                dv < -_tuning.SlightDelta ? "a bit more negative than usual" :
-                                     "with their usual tone";
-
-            return $"{energy}, {tone}";
-        }
-
-        private string DescribeAbsolute(SpeechPacket p)
-        {
-            string energy = p.arousal > _tuning.HighArousal ? "energetic" : p.arousal < _tuning.LowArousal ? "low-energy and subdued" : "even";
-            string tone = p.valence > _tuning.HighValence ? "positive" : p.valence < _tuning.LowValence ? "negative" : "neutral";
-            return $"{energy} and {tone}";
+            return VoiceDescriptions.Relative(p.arousal - _baseline.Arousal, p.valence - _baseline.Valence,
+                                              _tuning.SlightDelta, _tuning.ClearDelta);
         }
 
         private void Log(string msg)
