@@ -223,7 +223,7 @@ Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is 
 - [x] Check: start menu, debug panel and push-to-talk still work; screenshot of the framing for the team. Play Mode: 0 errors/warnings, ConvAI connected, menu over the scene, camera at the seat. Push-to-talk not pressed (0 interactions).
 
 ### Step 2 — Art brief for the team (Claude writes, team delivers)
-- [ ] `docs/ART_BRIEF.md`: scale (1 unit = 1 m, Y-up, FBX), pivot rules (floor-centre for furniture, feet for characters), materials for **URP Lit**, texture sizes, naming, target folder `Assets/_Project/Art/`, and the list of models (room shell, table, 2 chairs, tableware, candles/lamp, Dolfus's forgotten gift for later). Dolfus's own model is part of the wizard sub-plan, not this one.
+- [x] `docs/ART_BRIEF.md` (written 2026-11-27; open questions for the team: art style, who makes what, Git LFS): scale (1 unit = 1 m, Y-up, FBX), pivot rules (floor-centre for furniture, feet for characters), materials for **URP Lit**, texture sizes, naming, target folder `Assets/_Project/Art/`, and the list of models (room shell, table, 2 chairs, tableware, candles/lamp, Dolfus's forgotten gift for later). Dolfus's own model is part of the wizard sub-plan, not this one.
 
 ### Step 3 — Import (when the team delivers)
 - [ ] Import into `Assets/_Project/Art/`, check scale against the anchors, convert materials to URP if needed, make prefabs under `Assets/_Project/Prefabs/`.
