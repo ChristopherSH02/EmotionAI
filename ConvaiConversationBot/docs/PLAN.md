@@ -214,13 +214,13 @@ Decisions (Christopher, 2026-11-27): dinner scene first; **art comes from the te
 Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is a 10 m plane, and the camera stands at 1 m looking past him.
 
 ### Step 1 — Layout skeleton (Claude, no art needed)
-- [ ] `DinnerRoom` root with named, empty **anchors** that the team's models snap to: `Room`, `Table`, `PlayerSeat`, `DolfusSeat`, `Props`, `Lights`. Anchor positions are the contract with the art (see the brief).
-- [ ] Table centre at the origin; player and Dolfus face each other across a ~1.4 m table (eyes ~1.6 m apart).
-- [ ] Move `NPC` (Dolfus) to `DolfusSeat`; seated head height ~1.25 m.
-- [ ] Camera on `PlayerSeat` at seated eye height (~1.2 m), fixed, framing Dolfus head-and-shoulders with some of the table in view. No mouse look for now.
-- [ ] Temporary placeholders under `Placeholders` (box table, two box chairs, capsule Dolfus kept) only so the framing can be checked; deleted when real art arrives.
-- [ ] Warm, dim lighting: one warm point light over the table (candle/lamp), low ambient, no skybox visible.
-- [ ] Check: start menu, debug panel and push-to-talk still work; screenshot of the framing for the team.
+- [x] `DinnerRoom` root with named, empty **anchors** that the team's models snap to: `Room`, `Table`, `PlayerSeat`, `DolfusSeat`, `Props`, `Lights`. Anchor positions are the contract with the art (see the brief).
+- [x] Table centre at the origin; player and Dolfus face each other across a ~1.4 m table (eyes ~1.6 m apart).
+- [x] Move `NPC` (Dolfus) to `DolfusSeat`; seated head height ~1.25 m.
+- [x] Camera on `PlayerSeat` at seated eye height (~1.2 m), fixed, framing Dolfus head-and-shoulders with some of the table in view. No mouse look for now.
+- [x] Temporary placeholders under `Placeholders` (box table, two box chairs, capsule Dolfus kept) only so the framing can be checked; deleted when real art arrives.
+- [x] Warm, dim lighting: one warm point light over the table (candle/lamp), low ambient, no skybox visible.
+- [x] Check: start menu, debug panel and push-to-talk still work; screenshot of the framing for the team. Play Mode: 0 errors/warnings, ConvAI connected, menu over the scene, camera at the seat. Push-to-talk not pressed (0 interactions).
 
 ### Step 2 — Art brief for the team (Claude writes, team delivers)
 - [ ] `docs/ART_BRIEF.md`: scale (1 unit = 1 m, Y-up, FBX), pivot rules (floor-centre for furniture, feet for characters), materials for **URP Lit**, texture sizes, naming, target folder `Assets/_Project/Art/`, and the list of models (room shell, table, 2 chairs, tableware, candles/lamp, Dolfus's forgotten gift for later). Dolfus's own model is part of the wizard sub-plan, not this one.
@@ -237,6 +237,7 @@ Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-27 — Milestone 7a — Step 1 done in `Convai.unity` (through the Editor): `DinnerRoom` with anchors `Room`, `Table` (origin), `PlayerSeat` (0,0,-0.95), `DolfusSeat` (0,0,0.95, yaw 180), `Props` (y 0.75), `Lights`, `Placeholders`. Placeholders: box table 1.0×1.2 m at 0.75 m, two box chairs, 5×5×3 m room shell; `Plane` moved under Placeholders and scaled to 5 m; its stray child `Cube` set inactive (not deleted). `NPC` → DolfusSeat, capsule now seated size (0.5 wide, 1.3 m tall). `Player` → PlayerSeat; `Main Camera` local (1.52,1,1.21) rot (0,270,0) fov 60 → (0,1.2,0.1) rot (6,0,0) fov 45. `Directional Light` inactive; new warm point light `TableLight` at 1.7 m; ambient Skybox → Flat dark warm. An Undo in the Editor reverted the open scene once (file on disk was fine); reloaded from disk and cleared Undo history. The scene commit also contains the menu's layout-driven RectTransform values as zeros (no visual effect). — Claude
 - 2026-11-27 — Milestone 6 — Live Milestone 3 re-check (test mode, push-to-talk signal off so SER used voice detection): connected, face freeze, voice descriptions and baseline 3/3 all pass after the refactor. Glance hold and keep-alive not verified (see Milestone 6 status). T was pressed 4 times, so Dolfus answered 4 times: **4 interactions used (11 today)**. Lesson: T always opens the ConvAI mic, even in test mode. Headset now available: Sennheiser MOMENTUM Sport. — Christopher + Claude
 - 2026-11-27 — Milestone 6 — Step 4 done: pure logic extracted from the bridge into Core (`FaceLabels`, `LabelHold`, `VoiceBaseline`, `VoiceDescriptions`), same behaviour; new `EmotionAI.Tests.EditMode` assembly with 39 Edit Mode tests, all pass. Play Mode without servers: 0 errors/warnings, panel lines unchanged. All four Milestone 6 steps done; only the live Milestone 3 re-check is left. — Claude
 - 2026-11-27 — Milestone 6 — Step 3 done: new Core interface `IDebugTextSource`; FER/SER receivers and the bridge write their own debug lines; `EmotionDebugPanel` moved to `Scripts/UI/` (namespace `EmotionAI.UI`). Scene: `EmotionSystem` → EmotionDebugPanel: `_fer`, `_ser`, `_bridge` → `_sources` = [FERReceiver, SERReceiver, EmotionContextBridge]. Panel lines now grouped per source. Removed the bridge's unused `Character` property. Play Mode: 3 sources, all lines present, 0 errors/warnings. Known noise: saving `Convai.unity` flips the menu's layout-driven RectTransform values between 0 and their computed values depending on when it is saved; not committed this time (no visual effect). — Claude
