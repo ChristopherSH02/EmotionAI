@@ -239,14 +239,15 @@ Model delivered by Marcus: Character Creator 4 export `Assets/_Project/Character
 
 Decisions (Christopher, 2026-11-27): **Git LFS** for binary art; the unused `textures/` export folder (277 MB of HDRP/displacement/hair-flow maps, not referenced by anything) leaves the project; seated animation from **Mixamo** (downloaded by Christopher).
 
-- [ ] Git LFS: `.gitattributes` at the repo root for `*.fbx`, `*.png`, `*.jpg`, `*.tga`, `*.psd` (case-insensitive). Teammates need Git LFS installed (GitHub Desktop has it built in).
-- [ ] Move `CharacterModel/textures/` out of `Assets/` (kept outside the repo as source).
-- [ ] Import settings: Humanoid rig with its own Avatar; no animation import from the model.
-- [ ] Materials: extract to `CharacterModel/Materials/`, assign the `.fbm` textures, set up transparency (hair, brows, lashes, beard, cornea); hide or fade eye occlusion and tear line.
-- [ ] Place Dolfus under `NPC` at `DolfusSeat`; placeholder capsule off.
+- [x] Git LFS: `.gitattributes` at the repo root for `*.fbx`, `*.png`, `*.jpg`, `*.tga`, `*.psd` (case-insensitive). Teammates need Git LFS installed (GitHub Desktop has it built in).
+- [x] Move `CharacterModel/textures/` out of `Assets/` (kept outside the repo as source). Now in `Documents/EmotionAI_art_source/Dolfus_Damo/textures` on Christopher's PC.
+- [x] Import settings: Humanoid rig with its own Avatar; no animation import from the model.
+- [x] Materials: extract to `CharacterModel/Materials/`, assign the `.fbm` textures, set up transparency (hair, brows, lashes, beard, cornea); hide or fade eye occlusion and tear line.
+- [x] Place Dolfus under `NPC` at `DolfusSeat`; placeholder capsule off. (Standing T-pose until the seated animation is in.)
 - [ ] Seated animation: Mixamo clip as Humanoid, Animator Controller with a seated idle.
 - [ ] Lip-sync: `ConvaiLipSyncComponent` with profile `cc4_extended` on the face meshes. Test with 1–2 spoken turns ([human], uses interactions).
 - [ ] Later: blinking and gaze (Convai Gaze module), talking gestures.
+- [ ] For Marcus: re-export with Character Creator's hidden-mesh removal (skin pokes through the sleeves at the elbows and the trousers at the knees), and decide on wizard clothing/hair (current outfit is a modern striped shirt and trousers). File name typo: `Dolfus_Damo` (Damp).
 
 **Done when:** Dolfus sits across the table, textured and lit, and his mouth moves in sync with his voice.
 
@@ -256,6 +257,7 @@ Decisions (Christopher, 2026-11-27): **Git LFS** for binary art; the unused `tex
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-27 — Milestone 7b — Dolfus model (Marcus, CC4) set up: Git LFS on; unused 277 MB HDRP texture export moved out of the repo; Humanoid rig (valid Avatar); 30 URP Lit materials with textures (alpha clip for hair/beard/lashes/brow strands, transparent cornea, eye occlusion/tear line/brow base hidden). Scene: `NPC/Dolfus_Damo` model instance added at DolfusSeat, `NPC/Capsule` inactive, `ConvaiLipSyncComponent` on `NPC` (profile `cc4_extended`, 13 face meshes). 0 Console errors. Still standing in T-pose; waiting for the Mixamo sitting animation. — Christopher + Claude
 - 2026-11-27 — Milestone 7a — Step 1 done in `Convai.unity` (through the Editor): `DinnerRoom` with anchors `Room`, `Table` (origin), `PlayerSeat` (0,0,-0.95), `DolfusSeat` (0,0,0.95, yaw 180), `Props` (y 0.75), `Lights`, `Placeholders`. Placeholders: box table 1.0×1.2 m at 0.75 m, two box chairs, 5×5×3 m room shell; `Plane` moved under Placeholders and scaled to 5 m; its stray child `Cube` set inactive (not deleted). `NPC` → DolfusSeat, capsule now seated size (0.5 wide, 1.3 m tall). `Player` → PlayerSeat; `Main Camera` local (1.52,1,1.21) rot (0,270,0) fov 60 → (0,1.2,0.1) rot (6,0,0) fov 45. `Directional Light` inactive; new warm point light `TableLight` at 1.7 m; ambient Skybox → Flat dark warm. An Undo in the Editor reverted the open scene once (file on disk was fine); reloaded from disk and cleared Undo history. The scene commit also contains the menu's layout-driven RectTransform values as zeros (no visual effect). — Claude
 - 2026-11-27 — Milestone 6 — Live Milestone 3 re-check (test mode, push-to-talk signal off so SER used voice detection): connected, face freeze, voice descriptions and baseline 3/3 all pass after the refactor. Glance hold and keep-alive not verified (see Milestone 6 status). T was pressed 4 times, so Dolfus answered 4 times: **4 interactions used (11 today)**. Lesson: T always opens the ConvAI mic, even in test mode. Headset now available: Sennheiser MOMENTUM Sport. — Christopher + Claude
 - 2026-11-27 — Milestone 6 — Step 4 done: pure logic extracted from the bridge into Core (`FaceLabels`, `LabelHold`, `VoiceBaseline`, `VoiceDescriptions`), same behaviour; new `EmotionAI.Tests.EditMode` assembly with 39 Edit Mode tests, all pass. Play Mode without servers: 0 errors/warnings, panel lines unchanged. All four Milestone 6 steps done; only the live Milestone 3 re-check is left. — Claude
