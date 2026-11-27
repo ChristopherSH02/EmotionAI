@@ -29,19 +29,8 @@ namespace EmotionAI.Conversation
         [Tooltip("Settings menu switch 'Send emotions to Dolfus'. Empty = always send when Character is set.")]
         [SerializeField] private AppSettingsSO _settings;
 
-        [Header("Face")]
-        [Tooltip("A new face label must be stable this long before it is sent.")]
-        [SerializeField] private float _faceHoldSeconds = 1.5f;
-        [Tooltip("'Not visible' must last this long before it is sent, so brief glances away are ignored.")]
-        [SerializeField] private float _lookAwayHoldSeconds = 3f;
-
-        [Header("Voice")]
-        [Tooltip("First N utterances set the player's personal baseline.")]
-        [SerializeField] private int _calibrationUtterances = 3;
-        [Tooltip("Difference from baseline counted as 'a bit' different.")]
-        [SerializeField] private float _slightDelta = 0.07f;
-        [Tooltip("Difference from baseline counted as 'much' different.")]
-        [SerializeField] private float _clearDelta = 0.15f;
+        [Tooltip("Hold times and thresholds (Assets/_Project/Data/EmotionTuning.asset).")]
+        [SerializeField] private EmotionTuningSO _tuning;
 
         [Header("Debug")]
         [SerializeField] private bool _logToConsole = true;
@@ -52,13 +41,13 @@ namespace EmotionAI.Conversation
         public ConvaiCharacter Character => _character;
         /// <summary>True when face/voice notes are actually sent (character assigned and not switched off in settings).</summary>
         public bool SendsToCharacter => _character != null && (_settings == null || _settings.SendEmotionsToCharacter);
-        public int CalibrationUtterances => _calibrationUtterances;
+        public int CalibrationUtterances => _tuning.CalibrationUtterances;
         public string FaceCandidate { get; private set; } = "-";
         public string FaceSent { get; private set; } = "-";
         public bool PlayerSpeaking { get; private set; }
         public string LastVoiceDescription { get; private set; } = "-";
         public int CalibrationCount { get; private set; }
-        public bool Calibrated => CalibrationCount >= _calibrationUtterances;
+        public bool Calibrated => CalibrationCount >= _tuning.CalibrationUtterances;
         public float BaselineArousal { get; private set; }
         public float BaselineValence { get; private set; }
 
@@ -72,6 +61,13 @@ namespace EmotionAI.Conversation
         private FerPacket _labelPacket;
         private bool _labelConnected;
         private string _label;
+
+        private void Awake()
+        {
+            if (_tuning != null) return;
+            Debug.LogError($"{nameof(EmotionContextBridge)}: no {nameof(EmotionTuningSO)} assigned; disabled.", this);
+            enabled = false;
+        }
 
         private void OnEnable()
         {
@@ -105,7 +101,7 @@ namespace EmotionAI.Conversation
                 if (_logFaceCandidates) Log($"face candidate \"{label}\" {DescribeShares(_fer.Latest)}");
                 return;
             }
-            float hold = label == NotVisibleLabel ? _lookAwayHoldSeconds : _faceHoldSeconds;
+            float hold = label == NotVisibleLabel ? _tuning.LookAwayHoldSeconds : _tuning.FaceHoldSeconds;
             if (label == FaceSent || Time.time - _candidateSince < hold) return;
 
             FaceSent = label;
@@ -136,7 +132,7 @@ namespace EmotionAI.Conversation
                    $"angry {e.angry / total:P0}, other {(e.fear + e.disgust + e.surprise) / total:P0})";
         }
 
-        private static string BuildFaceLabel(FerPacket p, bool connected)
+        private string BuildFaceLabel(FerPacket p, bool connected)
         {
             if (p == null || !connected) return "unknown (camera not available)";
             if (!p.face) return NotVisibleLabel;
@@ -150,7 +146,7 @@ namespace EmotionAI.Conversation
 
             // The FER server amplifies values (can exceed 100), so use the share of the total.
             float share = p.emotions.Get(dom) / total;
-            string intensity = share > 0.6f ? "strongly" : share > 0.35f ? "clearly" : "slightly";
+            string intensity = share > _tuning.StrongFaceShare ? "strongly" : share > _tuning.ClearFaceShare ? "clearly" : "slightly";
             return $"{intensity} {dom}";
         }
 
@@ -216,26 +212,26 @@ namespace EmotionAI.Conversation
             float dv = p.valence - BaselineValence;
 
             string energy =
-                da >  _clearDelta  ? "much more energetic than usual" :
-                da >  _slightDelta ? "a bit more energetic than usual" :
-                da < -_clearDelta  ? "much flatter and quieter than usual" :
-                da < -_slightDelta ? "a bit flatter than usual" :
+                da >  _tuning.ClearDelta  ? "much more energetic than usual" :
+                da >  _tuning.SlightDelta ? "a bit more energetic than usual" :
+                da < -_tuning.ClearDelta  ? "much flatter and quieter than usual" :
+                da < -_tuning.SlightDelta ? "a bit flatter than usual" :
                                      "about as energetic as usual";
 
             string tone =
-                dv >  _clearDelta  ? "much warmer and more positive than usual" :
-                dv >  _slightDelta ? "a bit more positive than usual" :
-                dv < -_clearDelta  ? "much more negative than usual" :
-                dv < -_slightDelta ? "a bit more negative than usual" :
+                dv >  _tuning.ClearDelta  ? "much warmer and more positive than usual" :
+                dv >  _tuning.SlightDelta ? "a bit more positive than usual" :
+                dv < -_tuning.ClearDelta  ? "much more negative than usual" :
+                dv < -_tuning.SlightDelta ? "a bit more negative than usual" :
                                      "with their usual tone";
 
             return $"{energy}, {tone}";
         }
 
-        private static string DescribeAbsolute(SpeechPacket p)
+        private string DescribeAbsolute(SpeechPacket p)
         {
-            string energy = p.arousal > 0.65f ? "energetic" : p.arousal < 0.35f ? "low-energy and subdued" : "even";
-            string tone = p.valence > 0.6f ? "positive" : p.valence < 0.4f ? "negative" : "neutral";
+            string energy = p.arousal > _tuning.HighArousal ? "energetic" : p.arousal < _tuning.LowArousal ? "low-energy and subdued" : "even";
+            string tone = p.valence > _tuning.HighValence ? "positive" : p.valence < _tuning.LowValence ? "negative" : "neutral";
             return $"{energy} and {tone}";
         }
 
