@@ -1,6 +1,7 @@
 using System.Linq;
 using Convai.Runtime.Adapters.Networking;
 using Convai.Runtime.Components;
+using EmotionAI.Conversation;
 using EmotionAI.Core;
 using EmotionAI.UI;
 using TMPro;

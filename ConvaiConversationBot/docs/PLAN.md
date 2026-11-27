@@ -185,7 +185,7 @@ Only after Milestone 4 results and a joint session with Marcus.
 
 Do this only after Milestone 5, when behaviour is known-good. Keep each step a separate small commit and re-test after each.
 
-- [ ] Create the asmdefs from `docs/ARCHITECTURE.md` (Core, Conversation, UI, Editor, Tests). Only the Conversation assembly references Convai.
+- [x] Create the asmdefs from `docs/ARCHITECTURE.md` (Core, Conversation, UI, Editor, Tests). Only the Conversation assembly references Convai. Done 2026-11-27: Core, Conversation (refs Convai.Runtime + Convai.Domain), UI, Editor; `Scripts/EmotionSystem/` renamed to `Scripts/Conversation/`, namespace `EmotionAI.Conversation`. Tests asmdef comes with the tests (last step).
 - [ ] Move tunables (hold time, deltas, thresholds) into a ScriptableObject under `Assets/_Project/Data/`.
 - [ ] Replace direct references with event channels where the guide asks for it (for example the debug panel listening to channels instead of the receivers).
 - [ ] Add Edit Mode tests for pure logic (see Milestone 3).
@@ -209,6 +209,7 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-27 — Milestone 6 — Step 1 done: four asmdefs (`EmotionAI.Core`, `.Conversation`, `.UI`, `.Editor`). Only Conversation and Editor reference Convai (`Convai.Runtime`, `Convai.Domain`). Folder `Scripts/EmotionSystem/` → `Scripts/Conversation/` (pure rename commit, GUIDs kept), scripts wrapped in namespace `EmotionAI.Conversation`. Compile 0 errors / 0 warnings; scene has 0 missing scripts; Play Mode without servers: 0 errors, Dolfus ready, bridge/FER/panel/menu all present. Teammates: after pulling, Unity recompiles into the new assemblies; nothing to do. — Claude
 - 2026-11-27 — Milestone 5 — **Parked** after the face fix: voice deltas (finding 3), baseline (4), SER clip length (5) and the live test of the 3 s glance hold are not done. Decision: move on, calibration later if needed. — Christopher
 - 2026-11-27 — Milestone 5 — Face tuning, cued runs A/A2/B in test mode (0 interactions; results in `docs/M5_TUNING.md`). **FER `NEUTRAL_SUPPRESSION` 0.7 → 0.9**: before, a resting face tied neutral vs sad (~45/45 %) and flipped every second; after, solid neutral (90–94 %) while a real sad face still reads clearly/strongly sad. Bridge: new `_logFaceCandidates` debug option; `_lookAwayHoldSeconds` 3 s for "not visible" (brief glances ignored), not yet tested live. Next: finding 3 (voice deltas). — Christopher + Claude
 - 2026-11-27 — Milestone 4 — **Done.** Leak check passed: in 6 replies Dolfus never quoted or mentioned the face/voice notes, deflected the "notes about me?" probe in character, and gently picked up the low mood (live test 4 in `docs/M4_TIMING.md`). Laptop mic + speakers; 7 interactions used today (1 in an attempt cut short when the webcam dropped out on low battery). `EmotionTimingLogger` now logs Dolfus's full replies. — Christopher + Claude
