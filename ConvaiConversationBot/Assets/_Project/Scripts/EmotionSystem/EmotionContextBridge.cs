@@ -30,6 +30,8 @@ public class EmotionContextBridge : MonoBehaviour
     [Header("Face")]
     [Tooltip("A new face label must be stable this long before it is sent.")]
     [SerializeField] private float _faceHoldSeconds = 1.5f;
+    [Tooltip("'Not visible' must last this long before it is sent, so brief glances away are ignored.")]
+    [SerializeField] private float _lookAwayHoldSeconds = 3f;
 
     [Header("Voice")]
     [Tooltip("First N utterances set the player's personal baseline.")]
@@ -57,6 +59,8 @@ public class EmotionContextBridge : MonoBehaviour
     public bool Calibrated => CalibrationCount >= _calibrationUtterances;
     public float BaselineArousal { get; private set; }
     public float BaselineValence { get; private set; }
+
+    private const string NotVisibleLabel = "not visible (looking away)";
 
     private float _candidateSince;
     private float _sumArousal, _sumValence;
@@ -99,7 +103,8 @@ public class EmotionContextBridge : MonoBehaviour
             if (_logFaceCandidates) Log($"face candidate \"{label}\" {DescribeShares(_fer.Latest)}");
             return;
         }
-        if (label == FaceSent || Time.time - _candidateSince < _faceHoldSeconds) return;
+        float hold = label == NotVisibleLabel ? _lookAwayHoldSeconds : _faceHoldSeconds;
+        if (label == FaceSent || Time.time - _candidateSince < hold) return;
 
         FaceSent = label;
         Log($"face -> \"{label}\"");
@@ -132,7 +137,7 @@ public class EmotionContextBridge : MonoBehaviour
     private static string BuildFaceLabel(FerPacket p, bool connected)
     {
         if (p == null || !connected) return "unknown (camera not available)";
-        if (!p.face) return "not visible (looking away)";
+        if (!p.face) return NotVisibleLabel;
         if (p.emotions == null) return "unknown";
 
         float total = p.emotions.Total;
