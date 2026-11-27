@@ -200,10 +200,36 @@ Do this only after Milestone 5, when behaviour is known-good. Keep each step a s
 
 Break each into its own sub-plan before starting. Ask the user before beginning any of these.
 
-- [ ] Dinner scene and camera framing.
+- [ ] Dinner scene and camera framing. Sub-plan: **Milestone 7a** below.
 - [ ] Wizard model with lip-sync.
 - [ ] Narrative-design triggers (for example Dolfus finding his forgotten gift).
 - [ ] Pilot test with 1–2 participants. Needs a consent flow for webcam and voice capture, plus a plan for what is logged and stored. Nothing is recorded or sent without consent.
+
+---
+
+## Milestone 7a — Dinner scene and camera (sub-plan, 2026-11-27)
+
+Decisions (Christopher, 2026-11-27): dinner scene first; **art comes from the team** (no Asset Store packs, no Claude-made art beyond temporary placeholders). The scene stays `Assets/Scenes/Convai.unity`, because it already holds the ConvAI, emotion and menu setup.
+
+Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is a 10 m plane, and the camera stands at 1 m looking past him.
+
+### Step 1 — Layout skeleton (Claude, no art needed)
+- [ ] `DinnerRoom` root with named, empty **anchors** that the team's models snap to: `Room`, `Table`, `PlayerSeat`, `DolfusSeat`, `Props`, `Lights`. Anchor positions are the contract with the art (see the brief).
+- [ ] Table centre at the origin; player and Dolfus face each other across a ~1.4 m table (eyes ~1.6 m apart).
+- [ ] Move `NPC` (Dolfus) to `DolfusSeat`; seated head height ~1.25 m.
+- [ ] Camera on `PlayerSeat` at seated eye height (~1.2 m), fixed, framing Dolfus head-and-shoulders with some of the table in view. No mouse look for now.
+- [ ] Temporary placeholders under `Placeholders` (box table, two box chairs, capsule Dolfus kept) only so the framing can be checked; deleted when real art arrives.
+- [ ] Warm, dim lighting: one warm point light over the table (candle/lamp), low ambient, no skybox visible.
+- [ ] Check: start menu, debug panel and push-to-talk still work; screenshot of the framing for the team.
+
+### Step 2 — Art brief for the team (Claude writes, team delivers)
+- [ ] `docs/ART_BRIEF.md`: scale (1 unit = 1 m, Y-up, FBX), pivot rules (floor-centre for furniture, feet for characters), materials for **URP Lit**, texture sizes, naming, target folder `Assets/_Project/Art/`, and the list of models (room shell, table, 2 chairs, tableware, candles/lamp, Dolfus's forgotten gift for later). Dolfus's own model is part of the wizard sub-plan, not this one.
+
+### Step 3 — Import (when the team delivers)
+- [ ] Import into `Assets/_Project/Art/`, check scale against the anchors, convert materials to URP if needed, make prefabs under `Assets/_Project/Prefabs/`.
+- [ ] Replace placeholders, adjust lights, re-check framing.
+
+**Done when:** sitting at the table in Play Mode, the player sees Dolfus across the table at a natural distance, the room reads as a cosy tower dining room, and menus/push-to-talk/emotion system still work.
 
 ---
 
