@@ -23,7 +23,6 @@ public class EmotionTimingLogger : MonoBehaviour
     private DateTime _lastEmotion;
     private DateTime _lastCharacterStop;   // emotions after this belong to the next character turn
     private bool _characterSpeaking;
-    private bool _firstTextThisTurn;
 
     private void OnEnable()
     {
@@ -77,7 +76,6 @@ public class EmotionTimingLogger : MonoBehaviour
         DateTime now = DateTime.Now;
         _turn++;
         _characterSpeaking = true;
-        _firstTextThisTurn = true;
 
         // Any emotion since the character last stopped speaking belongs to this turn.
         string verdict = _lastEmotion > _lastCharacterStop
@@ -96,11 +94,10 @@ public class EmotionTimingLogger : MonoBehaviour
     private void OnCharacterTranscript(string text, bool final)
     {
         // Final lines give the full reply, so it can be checked for leaked face/voice notes.
-        if (final) Log(DateTime.Now, $"TURN {_turn}: character said: \"{text}\"");
-
-        if (!_firstTextThisTurn) return;
-        _firstTextThisTurn = false;
-        Log(DateTime.Now, $"TURN {_turn}: first character text: \"{text}\"");
+        // The text usually arrives before speech starts, so it belongs to the upcoming turn.
+        if (!final) return;
+        int turn = _characterSpeaking ? _turn : _turn + 1;
+        Log(DateTime.Now, $"TURN {turn}: character said: \"{text}\"");
     }
 
     private static long Ms(TimeSpan span) => (long)span.TotalMilliseconds;
