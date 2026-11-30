@@ -2693,7 +2693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Convai.Modules.LipSync::Convai.Modules.LipSync.ConvaiLipSyncComponent
   _lockedProfileId: cc4_extended
-  _mapping: {fileID: 0}
+  _mapping: {fileID: 11400000, guid: 87c92561f60a56c4091215ddbecd4c5c, type: 2}
   _targetMeshes:
   - {fileID: 1193280146}
   - {fileID: 1193280145}

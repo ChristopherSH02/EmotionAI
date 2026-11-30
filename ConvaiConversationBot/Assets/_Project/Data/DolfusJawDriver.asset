@@ -15,4 +15,4 @@ MonoBehaviour:
   _blendShapeName: Jaw_Open
   _openAxis: {x: 0, y: 0, z: -1}
   _maxOpenDegrees: 20
-  _gain: 2
+  _gain: 4

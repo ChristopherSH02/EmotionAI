@@ -1,0 +1,2057 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e269b39c8e9499c8b7febc3548e30fa, type: 3}
+  m_Name: DolfusLipSyncMap
+  m_EditorClassIdentifier: Convai.Modules.LipSync::Convai.Modules.LipSync.ConvaiLipSyncMapAsset
+  _targetProfileId: cc4_extended
+  _description: Dolfus (CC4 export with the newer Extended blendshape names). Copy
+    of Convai's CC4 Extended default map with targets renamed to the blendshapes
+    on Dolfus_Damo. Jaw_Open also drives the jaw bone through JawBoneDriver.
+  _mappings:
+  - sourceBlendshape: Mouth_Drop_Lower
+    targetNames:
+    - Mouth_Drop_Lower
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Up_Upper_L
+    targetNames: []
+    multiplier: 0.44
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Up_Upper_R
+    targetNames:
+    - Mouth_UpperLip_Raise_L
+    - Mouth_UpperLip_Raise_R
+    multiplier: 0.44
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Contract
+    targetNames:
+    - Mouth_Contract
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Out
+    targetNames:
+    - Tongue_Out
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_In
+    targetNames:
+    - Tongue_In
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Up
+    targetNames:
+    - Tongue_Up
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Down
+    targetNames:
+    - Tongue_Down
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Mid_Up
+    targetNames:
+    - Tongue_Mid_Up
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Tip_Up
+    targetNames:
+    - Tongue_Tip_Up
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Tip_Down
+    targetNames:
+    - Tongue_Tip_Down
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Narrow
+    targetNames:
+    - Tongue_Narrow
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Wide
+    targetNames:
+    - Tongue_Wide
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Roll
+    targetNames:
+    - Tongue_Roll
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_R
+    targetNames:
+    - Tongue_Left
+    - Tongue_Right
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Tip_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Tip_R
+    targetNames:
+    - Tongue_Tip_Left
+    - Tongue_Tip_Right
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Twist_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Twist_R
+    targetNames:
+    - Tongue_Twist_Left
+    - Tongue_Twist_Right
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Bulge_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Bulge_R
+    targetNames:
+    - Tongue_Bulge_L
+    - Tongue_Bulge_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Extend
+    targetNames:
+    - Tongue_Extend
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Tongue_Enlarge
+    targetNames:
+    - Tongue_Enlarge
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Jaw_Forward
+    targetNames:
+    - Jaw_Fwd
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Jaw_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Jaw_R
+    targetNames:
+    - Jaw_Left
+    - Jaw_Right
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Jaw_Up
+    targetNames:
+    - Jaw_Up
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Jaw_Down
+    targetNames:
+    - Jaw_Down
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_Turn_Up
+    targetNames:
+    - Head_Turn_Up
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_Turn_Down
+    targetNames:
+    - Head_Turn_Down
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_Tilt_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_Backward
+    targetNames:
+    - Head_Backward
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Brow_Raise_Inner_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Brow_Raise_Inner_R
+    targetNames:
+    - Brow_Raise_In_L
+    - Brow_Raise_In_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Brow_Raise_Outer_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Brow_Raise_Outer_R
+    targetNames:
+    - Brow_Raise_Outer_L
+    - Brow_Raise_Outer_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Brow_Drop_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Brow_Drop_R
+    targetNames:
+    - Brow_Down_L
+    - Brow_Down_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Brow_Compress_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Brow_Compress_R
+    targetNames:
+    - Brow_Compress_L
+    - Brow_Compress_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_Blink_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_Blink_R
+    targetNames:
+    - Eye_Blink_L
+    - Eye_Blink_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_Squint_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_Squint_R
+    targetNames:
+    - Eye_Squint_L
+    - Eye_Squint_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_Wide_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_Wide_R
+    targetNames:
+    - Eye_Wide_L
+    - Eye_Wide_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_L_Look_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_R_Look_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_L_Look_R
+    targetNames:
+    - Eye_L_Look_L
+    - Eye_L_Look_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_R_Look_R
+    targetNames:
+    - Eye_R_Look_L
+    - Eye_R_Look_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_L_Look_Up
+    targetNames:
+    - Eye_L_Look_Up
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_R_Look_Up
+    targetNames:
+    - Eye_R_Look_Up
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_L_Look_Down
+    targetNames:
+    - Eye_L_Look_Down
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eye_R_Look_Down
+    targetNames:
+    - Eye_R_Look_Down
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eyelash_Upper_Up_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eyelash_Upper_Down_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eyelash_Upper_Up_R
+    targetNames:
+    - Eyelash_Upper_Up_L
+    - Eyelash_Upper_Up_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eyelash_Upper_Down_R
+    targetNames:
+    - Eyelash_Upper_Down_L
+    - Eyelash_Upper_Down_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eyelash_Lower_Up_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eyelash_Lower_Down_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eyelash_Lower_Up_R
+    targetNames:
+    - Eyelash_Lower_Up_L
+    - Eyelash_Lower_Up_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Eyelash_Lower_Down_R
+    targetNames:
+    - Eyelash_Lower_Down_L
+    - Eyelash_Lower_Down_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Ear_Up_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Ear_Up_R
+    targetNames:
+    - Ear_Up_L
+    - Ear_Up_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Ear_Down_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Ear_Down_R
+    targetNames:
+    - Ear_Down_L
+    - Ear_Down_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Ear_Out_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Ear_Out_R
+    targetNames:
+    - Ear_Out_L
+    - Ear_Out_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Sneer_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Sneer_R
+    targetNames:
+    - Nose_Wrinkle_L
+    - Nose_Wrinkle_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Nostril_Raise_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Nostril_Raise_R
+    targetNames:
+    - Nose_Nostril_Raise_L
+    - Nose_Nostril_Raise_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Nostril_Dilate_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Nostril_Dilate_R
+    targetNames:
+    - Nose_Nostril_Dilate_L
+    - Nose_Nostril_Dilate_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Crease_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Crease_R
+    targetNames:
+    - Nose_Crease_L
+    - Nose_Crease_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Nostril_Down_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Nostril_Down_R
+    targetNames:
+    - Nose_Nostril_Down_L
+    - Nose_Nostril_Down_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Nostril_In_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Nostril_In_R
+    targetNames:
+    - Nose_Nostril_In_L
+    - Nose_Nostril_In_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Tip_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Tip_R
+    targetNames:
+    - Nose_Tip_L
+    - Nose_Tip_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Tip_Up
+    targetNames:
+    - Nose_Tip_Up
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Nose_Tip_Down
+    targetNames:
+    - Nose_Tip_Down
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Cheek_Raise_L
+    targetNames: []
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Cheek_Raise_R
+    targetNames:
+    - Eye_Cheek_Raise_L
+    - Eye_Cheek_Raise_R
+    multiplier: 0.3
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Cheek_Suck_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Cheek_Suck_R
+    targetNames:
+    - Mouth_Cheek_Suck_L
+    - Mouth_Cheek_Suck_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Cheek_Puff_L
+    targetNames: []
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Cheek_Puff_R
+    targetNames:
+    - Mouth_Cheek_Blow_L
+    - Mouth_Cheek_Blow_R
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Smile_L
+    targetNames: []
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Smile_R
+    targetNames:
+    - Mouth_Corner_Pull_L
+    - Mouth_Corner_Pull_R
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Smile_Sharp_L
+    targetNames: []
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Smile_Sharp_R
+    targetNames:
+    - Mouth_SharpCorner_Pull_L
+    - Mouth_SharpCorner_Pull_R
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Frown_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Frown_R
+    targetNames:
+    - Mouth_Corner_Down_L
+    - Mouth_Corner_Down_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Stretch_L
+    targetNames: []
+    multiplier: 0.525
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Stretch_R
+    targetNames:
+    - Mouth_Stretch_L
+    - Mouth_Stretch_R
+    multiplier: 0.525
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Dimple_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Dimple_R
+    targetNames:
+    - Mouth_Dimple_L
+    - Mouth_Dimple_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Press_L
+    targetNames: []
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.95
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Press_R
+    targetNames:
+    - Mouth_Lips_Press_L
+    - Mouth_Lips_Press_R
+    multiplier: 0.8
+    offset: 0
+    curveExponent: 0.95
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Tighten_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Tighten_R
+    targetNames:
+    - Mouth_Lips_Tighten_UL
+    - Mouth_Lips_Tighten_DL
+    - Mouth_Lips_Tighten_UR
+    - Mouth_Lips_Tighten_DR
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Blow_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Blow_R
+    targetNames:
+    - Mouth_Lips_Blow_L
+    - Mouth_Lips_Blow_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Pucker_Up_L
+    targetNames: []
+    multiplier: 1.1
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Pucker_Up_R
+    targetNames:
+    - Mouth_Lips_Purse_UL
+    - Mouth_Lips_Purse_UR
+    multiplier: 1.1
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Pucker_Down_L
+    targetNames: []
+    multiplier: 1.1
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Pucker_Down_R
+    targetNames:
+    - Mouth_Lips_Purse_DL
+    - Mouth_Lips_Purse_DR
+    multiplier: 1.1
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Funnel_Up_L
+    targetNames: []
+    multiplier: 0.33
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Funnel_Up_R
+    targetNames:
+    - Mouth_Funnel_UL
+    - Mouth_Funnel_UR
+    multiplier: 0.33
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Funnel_Down_L
+    targetNames: []
+    multiplier: 0.33
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Funnel_Down_R
+    targetNames:
+    - Mouth_Funnel_DL
+    - Mouth_Funnel_DR
+    multiplier: 0.33
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Roll_In_Upper_L
+    targetNames: []
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Roll_In_Upper_R
+    targetNames:
+    - Mouth_UpperLip_RollIn_L
+    - Mouth_UpperLip_RollIn_R
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Roll_In_Lower_L
+    targetNames: []
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Roll_In_Lower_R
+    targetNames:
+    - Mouth_LowerLip_RollIn_L
+    - Mouth_LowerLip_RollIn_R
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Roll_Out_Upper_L
+    targetNames: []
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Roll_Out_Upper_R
+    targetNames:
+    - Mouth_UpperLip_Roll_Out_L
+    - Mouth_UpperLip_Roll_Out_R
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Roll_Out_Lower_L
+    targetNames: []
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Roll_Out_Lower_R
+    targetNames:
+    - Mouth_LowerLip_Roll_Out_L
+    - Mouth_LowerLip_Roll_Out_R
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Push_Upper_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Push_Upper_R
+    targetNames:
+    - Mouth_Lips_Push_UL
+    - Mouth_Lips_Push_UR
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Push_Lower_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Push_Lower_R
+    targetNames:
+    - Mouth_Lips_Push_DL
+    - Mouth_Lips_Push_DR
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Pull_Upper_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Pull_Upper_R
+    targetNames:
+    - Mouth_Lips_Pull_UL
+    - Mouth_Lips_Pull_UR
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Pull_Lower_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Pull_Lower_R
+    targetNames:
+    - Mouth_Lips_Pull_DL
+    - Mouth_Lips_Pull_DR
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Up
+    targetNames:
+    - Mouth_Up
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Down
+    targetNames:
+    - Mouth_Down
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_R
+    targetNames:
+    - Mouth_Left
+    - Mouth_Right
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Upper_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Upper_R
+    targetNames:
+    - Mouth_UpperLip_Shift_Left
+    - Mouth_UpperLip_Shift_Right
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Lower_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Lower_R
+    targetNames:
+    - Mouth_LowerLip_Shift_Left
+    - Mouth_LowerLip_Shift_Right
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Shrug_Upper
+    targetNames:
+    - Jaw_Chin_Raise_UL
+    - Jaw_Chin_Raise_UR
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Shrug_Lower
+    targetNames:
+    - Mouth_Shrug_Lower
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Drop_Upper
+    targetNames:
+    - Mouth_Drop_Upper
+    multiplier: 1.05
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Down_Lower_L
+    targetNames: []
+    multiplier: 0.77
+    offset: 0
+    curveExponent: 0.9
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Down_Lower_R
+    targetNames:
+    - Mouth_LowerLip_Depress_L
+    - Mouth_LowerLip_Depress_R
+    multiplier: 0.77
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Chin_Up
+    targetNames:
+    - Jaw_Chin_Raise_DL
+    - Jaw_Chin_Raise_DR
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Mouth_Close
+    targetNames:
+    - Mouth_Lips_Together_UL
+    - Mouth_Lips_Together_UR
+    - Mouth_Lips_Together_DL
+    - Mouth_Lips_Together_DR
+    multiplier: 0.6
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Jaw_Open
+    targetNames:
+    - Jaw_Open
+    multiplier: 0.55
+    offset: 0
+    curveExponent: 0.9
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Jaw_Backward
+    targetNames:
+    - Jaw_Back
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Neck_Swallow_Up
+    targetNames:
+    - Neck_Swallow_Up
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Neck_Swallow_Down
+    targetNames:
+    - Neck_Swallow_Down
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Neck_Tighten_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Neck_Tighten_R
+    targetNames:
+    - Neck_Tighten_L
+    - Neck_Tighten_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_Turn_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_Turn_R
+    targetNames:
+    - Head_Turn_L
+    - Head_Turn_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_Tilt_R
+    targetNames:
+    - Head_Tilt_L
+    - Head_Tilt_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_R
+    targetNames:
+    - Head_L
+    - Head_R
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: Head_Forward
+    targetNames:
+    - Head_Forward
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 1
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: eye_shape_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: eye_shape_R
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: eye_shape_angry_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: eye_shape_angry_R
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: double_eyelid_up_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: double_eyelid_up_R
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: lips_smooth_lower
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: lips_shape_lower
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: eyes_smile_shape_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: eyes_smile_shape_R
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: smile_coner_shape_L
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  - sourceBlendshape: smile_coner_shape_R
+    targetNames: []
+    multiplier: 1
+    offset: 0
+    curveExponent: 1
+    enabled: 0
+    useOverrideValue: 0
+    overrideValue: 0
+    ignoreGlobalModifiers: 0
+    clampMinValue: 0
+    clampMaxValue: 1
+  _globalMultiplier: 1
+  _globalOffset: 0
+  _allowUnmappedPassthrough: 0
