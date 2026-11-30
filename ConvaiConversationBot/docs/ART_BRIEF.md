@@ -69,3 +69,4 @@ Dolfus's character model (with face rig for lip-sync) is planned separately. If 
 
 - Furniture, tableware, fireplace and lights: [Medieval Interior Asset Pack](https://soi.itch.io/medieval-interior-asset-pack) by SOI (free; the author states it is "free to use for any purpose"). In `Assets/_Project/Art/SOITavern/`.
 - Wall, floor and ceiling textures: [Poly Haven](https://polyhaven.com) (CC0): Medieval Blocks 03, Wood Floor Worn, Weathered Brown Planks. In `Assets/_Project/Art/Room/`.
+- Wizard props: [Poly Haven](https://polyhaven.com) (CC0) models: Shelf 01, Book Encyclopedia Set 01, Lantern 01, Magnifying Glass 01, Mantel Clock 01, Ceramic Vase 02 and 03, Brass Vase 03, Carved Wooden Plate. In `Assets/_Project/Art/WizardProps/`. The crystal ball is made from Unity primitives.

@@ -232,7 +232,8 @@ Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is 
 - [x] Room shell: `DinnerRoom/Room` with floor, ceiling and four walls (6 × 5 m, 3 m high) from Poly Haven CC0 2K textures in `Art/Room/` (`medieval_blocks_03` walls, `wood_floor_worn` floor, `weathered_brown_planks` ceiling).
 - [x] Replace placeholders (deleted): `TableLong` (2.4 × 1.0 m, scaled to 0.75 m high to match Dolfus's seated pose), `ChairSimple` × 2 (rotated so the back is behind the sitter), table setting under `Props`, fireplace with logs and a warm light behind Dolfus to his right, cupboard, pantry, barrel, bear rug. Chandelier over the table replaces `TableLight` (kept, turned off).
 - [ ] Re-check menus, push-to-talk and emotion system in the new room (Play Mode with menu: 0 errors; push-to-talk not pressed yet).
-- [ ] Wizard touches: books, jars, crystal ball etc. (the pack is a tavern set), Dolfus's forgotten gift.
+- [x] 2026-11-30: wizard touches from Poly Haven CC0 models in `Art/WizardProps/` (bookshelf with books, lantern, brass and clay vases, owl plate; mantel clock, lantern and vase on the fireplace; magnifying glass on the table) plus a glowing crystal ball built from primitives (no free model found).
+- [ ] Dolfus's forgotten gift (later story beat).
 
 **Done when:** sitting at the table in Play Mode, the player sees Dolfus across the table at a natural distance, the room reads as a cosy tower dining room, and menus/push-to-talk/emotion system still work.
 
