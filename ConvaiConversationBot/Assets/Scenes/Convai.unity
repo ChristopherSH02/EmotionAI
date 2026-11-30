@@ -3173,6 +3173,9 @@ GameObject:
   - component: {fileID: 511352478}
   - component: {fileID: 511352477}
   - component: {fileID: 511352480}
+  - component: {fileID: 511352483}
+  - component: {fileID: 511352482}
+  - component: {fileID: 511352481}
   m_Layer: 0
   m_Name: NPC
   m_TagString: Untagged
@@ -3370,6 +3373,89 @@ MonoBehaviour:
   _latencyMode: 0
   _maxBufferedSeconds: 3
   _minResumeHeadroomSeconds: 0.12
+--- !u!114 &511352481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511352475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5b57e44759eed4ba0adeefcfb46ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Convai.Runtime::Convai.Runtime.Embodiment.Rig.StandardRigBinding
+  facialMeshes:
+  - {fileID: 1193280146}
+  - {fileID: 1193280145}
+  - {fileID: 1193280144}
+  - {fileID: 1193280143}
+  - {fileID: 1193280142}
+  - {fileID: 1193280141}
+  - {fileID: 1193280138}
+  - {fileID: 1193280137}
+  - {fileID: 1193280136}
+  - {fileID: 1193280135}
+  - {fileID: 1193280133}
+  conventionOverride: 99
+  customConventionMap: {fileID: 11400000, guid: 118f4cb0868a8f04c98b07f22f6b2c66, type: 2}
+  hipsOverride: {fileID: 0}
+  spineOverride: {fileID: 0}
+  chestOverride: {fileID: 0}
+  upperChestOverride: {fileID: 0}
+  neckOverride: {fileID: 0}
+  headOverride: {fileID: 0}
+  leftEyeOverride: {fileID: 0}
+  rightEyeOverride: {fileID: 0}
+  leftShoulderOverride: {fileID: 0}
+  rightShoulderOverride: {fileID: 0}
+  leftUpperArmOverride: {fileID: 0}
+  rightUpperArmOverride: {fileID: 0}
+  leftUpperLegOverride: {fileID: 0}
+  leftLowerLegOverride: {fileID: 0}
+  leftFootOverride: {fileID: 0}
+  rightUpperLegOverride: {fileID: 0}
+  rightLowerLegOverride: {fileID: 0}
+  rightFootOverride: {fileID: 0}
+  gazeAxisCalibrationEnabled: 1
+  gazeRootForwardLocal: {x: 0, y: 0, z: 1}
+  gazeRootUpLocal: {x: 0, y: 1, z: 0}
+  leftEyeForwardLocal: {x: 0.081750795, y: -0.99655026, z: 0.014295338}
+  rightEyeForwardLocal: {x: -0.028210988, y: -0.99960196, z: -0.00015861694}
+--- !u!114 &511352482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511352475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92963a23d91e3f54dba17de3d2a21e81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Convai.Runtime::Convai.Runtime.Embodiment.EmbodimentContext
+  _facialCompositionProfileOverride: {fileID: 0}
+--- !u!114 &511352483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511352475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54370c534bda024ba1b1b8c341e8a372, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Convai.Modules.Gaze::Convai.Modules.Gaze.Components.ConvaiGazeController
+  profile: {fileID: 0}
+  autoCreatePlayerAnchor: 1
+  gazeRaySourceComponent: {fileID: 0}
+  eyeContactMode: 0
+  attendToSpeaker: 3
+  focusFidelity: 0
+  bodyTurnStyle: 0
+  allowScriptedOverridesDuringExactFocus: 0
+  lockBlocksGlances: 1
 --- !u!114 &514292532
 MonoBehaviour:
   m_ObjectHideFlags: 0
