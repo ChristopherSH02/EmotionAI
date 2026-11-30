@@ -4,8 +4,8 @@ Milestone plan for Claude Code. Source of truth for goals, architecture and the 
 
 ## Where we stopped (2026-11-30)
 
-**Branches** (each builds on the one before, all pushed except the last commit noted below):
-`main` → `milestone-0-housekeeping` (dinner room, lip-sync fix) → `convai-sdk-5` (Convai SDK 5.0.0) → `wizard-props` (wizard props, elbow skin masks, Gaze). Work continues on `wizard-props`. Its last commit (Gaze, `a884e61`) and the plan update after it are **not pushed yet**.
+**Branches** (each builds on the one before, all pushed to GitHub on 2026-11-30):
+`main` → `milestone-0-housekeeping` (dinner room, lip-sync fix) → `convai-sdk-5` (Convai SDK 5.0.0) → `wizard-props` (wizard props, elbow skin masks, Gaze). Work continues on `wizard-props`.
 
 **After pulling `convai-sdk-5` or later:** install Git LFS before pulling, and restart Unity once (the old `livekit_ffi.dll` stays locked until then).
 
