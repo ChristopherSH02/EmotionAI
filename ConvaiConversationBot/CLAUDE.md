@@ -1,6 +1,6 @@
 # EmotionAI — ConvaiConversationBot
 
-Unity 6 (6000.3.25f1) project, URP, New Input System. A conversational character bot built on the Convai SDK (`com.convai.convai-sdk-for-unity` 4.6.1). Team project (university AMMI project, several contributors), so keep changes small, readable and easy to review.
+Unity 6 (6000.3.25f1) project, URP, New Input System. A conversational character bot built on the Convai SDK (`com.convai.convai-sdk-for-unity`: 4.6.1 on `main`, 5.0.0 from branch `convai-sdk-5` on; see `docs/PLAN.md`, "Where we stopped"). Team project (university AMMI project, several contributors), so keep changes small, readable and easy to review.
 
 ## Read first
 - @docs/HANDOFF.md: goal, architecture, environment and current blocker of the Dolfus Damp dinner sim. Read it fully before changing anything.

@@ -2,6 +2,22 @@
 
 Milestone plan for Claude Code. Source of truth for goals, architecture and the current blocker is `HANDOFF.md`; code rules are in `CLAUDE.md` and `docs/ARCHITECTURE.md`. If this plan and `HANDOFF.md` disagree about facts, `HANDOFF.md` wins; update both.
 
+## Where we stopped (2026-11-30)
+
+**Branches** (each builds on the one before, all pushed except the last commit noted below):
+`main` → `milestone-0-housekeeping` (dinner room, lip-sync fix) → `convai-sdk-5` (Convai SDK 5.0.0) → `wizard-props` (wizard props, elbow skin masks, Gaze). Work continues on `wizard-props`. Its last commit (Gaze, `a884e61`) and the plan update after it are **not pushed yet**.
+
+**After pulling `convai-sdk-5` or later:** install Git LFS before pulling, and restart Unity once (the old `livekit_ffi.dll` stays locked until then).
+
+**Next, in order:**
+1. **Gaze + lip-sync live check** ([human], 1 interaction): one spoken turn. The mouth still matches the speech, and Dolfus keeps blinking and looking at the player while he talks. Then push `wizard-props`.
+2. **Rotate the Convai API key** ([human], dashboard) and untrack `ConvaiSettings.asset` (Milestone 0). Do this before the repo is shared or handed in.
+3. **End-to-end test with the FER and SER servers** ([human], 2–3 interactions). SDK 5.0.0 changed `PushToTalkSignal` (now `ConvaiManager.Audio.OnMicMuteChanged`) and `EmotionTimingLogger` (now `OnSpokenLine`). Neither has been run with the Python servers yet. Also closes the 7a re-check, and shows whether the Editor freezes are gone on 5.0.0.
+4. **Pilot readiness** (only if a pilot is run): consent screen before "Start conversation" and a note on what is logged (Milestone 7).
+5. **Merge and document:** merge the branches into `main` (the user opens the pull requests) and write a short README: Git LFS, Unity restart, start the servers, hold T.
+
+Skipped for this mini project: Dolfus's forgotten gift, talking gestures, flickering firelight, Marcus's re-export (the skin masks hide the poke-through).
+
 ## How to use this file
 
 - Work **one milestone at a time, in order**. Do not start the next until the "Done when" check passes. Exception: **Milestone P (Python setup)** is independent of the Unity work and can be done in parallel with Milestones 1 and 2. It must be finished before Milestone 3.
@@ -252,7 +268,8 @@ Decisions (Christopher, 2026-11-27): **Git LFS** for binary art; the unused `tex
 - [x] Place Dolfus under `NPC` at `DolfusSeat`; placeholder capsule off. (Standing T-pose until the seated animation is in.)
 - [x] Seated animation: Mixamo clip as Humanoid, Animator Controller with a seated idle. `Animations/SittingIdle.fbx` (looping, root baked) → `Animations/Dolfus.controller`. Jaw unmapped from the Humanoid avatar so the mouth rests closed (lip-sync drives it through blendshapes).
 - [x] Lip-sync: `ConvaiLipSyncComponent` with profile `cc4_extended` on the face meshes. First live test 2026-11-27: mouth moved but lips did not part, because CC4 opens the mouth with the jaw bone (2190 face vertices skinned to `CC_Base_JawRoot`) and Convai lip-sync only drives blendshapes. Fix: `JawBoneDriver` on `NPC/Dolfus_Damo` rotates the jaw from the `Jaw_Open` weight (settings `Data/DolfusJawDriver.asset`: local -Z, 20° max, gain 4). 2026-11-30: custom map `Data/DolfusLipSyncMap.asset` on the lip-sync component, because Dolfus's export uses newer CC4 Extended blendshape names than Convai's default map. Live-tested: lips match the speech much better.
-- [ ] Later: blinking and gaze (Convai Gaze module), talking gestures.
+- [x] 2026-11-30: blinking, eye contact and head movement with Convai's Gaze module (`ConvaiGazeController` + Character Rig on `NPC`, `Data/DolfusRigConvention.asset`). Checked without talking; the live check while Dolfus speaks is still open (see "Where we stopped").
+- [ ] Talking gestures (skipped for now).
 - [ ] For Marcus: re-export with Character Creator's hidden-mesh removal, and decide on wizard clothing/hair (current outfit is a modern striped shirt and trousers). File name typo: `Dolfus_Damo` (Damp). Until then the poke-through is hidden in Unity with skin masks (2026-11-30, see Log); after a re-export, point `Std_Skin_Body/Arm/Leg` back at the `.fbm` diffuse maps and delete `CharacterModel/SkinMasks/`.
 
 **Done when:** Dolfus sits across the table, textured and lit, and his mouth moves in sync with his voice.
@@ -262,6 +279,8 @@ Decisions (Christopher, 2026-11-27): **Git LFS** for binary art; the unused `tex
 ## Log
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
+
+- 2026-11-30 — Milestone 7b — **Gaze (eye contact, head movement, blinking).** Convai `ConvaiGazeController` on `NPC` (default tuning, Natural eye contact) plus a Character Rig (`StandardRigBinding`): eye axis calibration on (CC4 eye bones look along local −Y; each eye's forward set from the rest pose, head bone is already +Z), facial meshes = the 11 face meshes with `Eye_Blink_L/R` (auto-detection picked the hair/beard meshes, which have more blendshapes but no eye shapes), and `Data/DolfusRigConvention.asset` = Convai's CC4 Extended table with this export's newer names (52/58 mapped; 6 eyelash-lid shapes missing). Play Mode, no talking: 4 blinks in 20 s, lashes close with the lids, both eyes within 2–4 cm of the player's camera at 1.9 m with natural glances away, 0 errors, no missing-blendshape warning. Not yet seen while Dolfus speaks. Commit `a884e61`. — Christopher + Claude
 
 - 2026-11-30 — Milestone 7b — **Elbow poke-through fixed in Unity.** The CC4 export kept the body skin under the clothes, so the seated pose pushed the elbows through the sleeves. `Std_Skin_Body`, `Std_Skin_Arm` and `Std_Skin_Leg` now use masked copies of their diffuse maps (`CharacterModel/SkinMasks/`, alpha clip 0.5) that hide every skin triangle fully under the shirt, trousers or boots in the rest pose (closest point on the cloth surface, under it and straight below it, so cuff, collar and hem edges stay). Hidden: body 13703/15568, arm 8729/33472, leg 15273/18112 triangles. Mesh and original textures unchanged. Gotchas: CC4 skin UVs are tiled (arm u 2–3), and a JPG loaded in Unity has no alpha channel. Play Mode check (0 interactions): no skin at the elbows, hands, cuffs and collar fine; legs not checked close-up (hidden under the table). — Christopher + Claude
 
