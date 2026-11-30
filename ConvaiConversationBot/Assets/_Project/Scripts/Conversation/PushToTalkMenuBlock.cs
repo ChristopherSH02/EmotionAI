@@ -1,5 +1,5 @@
 using System.Reflection;
-using Convai.Runtime.Adapters.Networking;
+using Convai.Runtime.Room;
 using EmotionAI.Core;
 using UnityEngine;
 
@@ -8,7 +8,7 @@ namespace EmotionAI.Conversation
     /// <summary>
     /// Blocks push-to-talk while a menu is open, so pressing T on the start screen or in Settings does not
     /// start a ConvAI turn (and spend an interaction).
-    /// The Convai SDK (4.6.1) has no public switch for this: ConvaiManager reads ConvaiRoomManager's push-to-talk
+    /// The Convai SDK (4.6.1, still in 5.0.0) has no public switch for this: ConvaiManager reads ConvaiRoomManager's push-to-talk
     /// key every frame and re-enables its own controller. So while the menu is visible this component sets that
     /// key to None and restores it afterwards. A key held when the menu opens is released normally.
     /// If an SDK update renames the private field, it logs one warning and does nothing.

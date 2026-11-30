@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using Convai.Runtime.Adapters.Networking;
+using Convai.Runtime.Components;
 using Convai.Runtime.Room;
 using UnityEngine;
 
@@ -20,6 +20,8 @@ namespace EmotionAI.Conversation
         private static readonly byte[] UpPacket = Encoding.UTF8.GetBytes("{\"type\":\"ptt\",\"down\":false}");
 
         [SerializeField] private ConvaiRoomManager _roomManager;
+        [Tooltip("Source of the microphone mute events (ConvaiManager.Audio, public since SDK 5.0.0).")]
+        [SerializeField] private ConvaiManager _convaiManager;
         [Tooltip("SER control port (CONTROL_PORT in SpeechEmotionServer.py).")]
         [SerializeField] private int _port = 5557;
         [Tooltip("Resend the current state this often, so SER knows Unity is still driving push-to-talk.")]
@@ -30,26 +32,37 @@ namespace EmotionAI.Conversation
         private volatile bool _down;   // MicMuteChanged may arrive off the main thread
         private float _nextHeartbeat;
         private bool _warned;
+        private bool _subscribed;
 
         private bool IsPushToTalk =>
             _roomManager != null && _roomManager.ActiveConversationInputMode == ConversationInputMode.PushToTalk;
 
         private void OnEnable()
         {
-            if (_roomManager == null)
+            if (_roomManager == null || _convaiManager == null)
             {
-                Debug.LogWarning("[PushToTalkSignal] No ConvaiRoomManager assigned; SER will use its own voice detection.");
+                Debug.LogWarning("[PushToTalkSignal] ConvaiRoomManager or ConvaiManager not assigned; SER will use its own voice detection.");
                 return;
             }
             _socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             _target = new IPEndPoint(IPAddress.Loopback, _port);
             _down = false;
-            _roomManager.MicMuteChanged += OnMicMuteChanged;
+            TrySubscribe();
+        }
+
+        // ConvaiManager.Audio throws until the SDK has started, so subscribe on the first frame it is ready.
+        private void TrySubscribe()
+        {
+            if (_subscribed || _convaiManager == null || !_convaiManager.IsInitialized) return;
+            _convaiManager.Audio.OnMicMuteChanged += OnMicMuteChanged;
+            _subscribed = true;
         }
 
         private void OnDisable()
         {
-            if (_roomManager != null) _roomManager.MicMuteChanged -= OnMicMuteChanged;
+            if (_subscribed && _convaiManager != null && _convaiManager.IsInitialized)
+                _convaiManager.Audio.OnMicMuteChanged -= OnMicMuteChanged;
+            _subscribed = false;
             if (_socket == null) return;
             if (_down)
             {
@@ -69,7 +82,9 @@ namespace EmotionAI.Conversation
 
         private void Update()
         {
-            if (_socket == null || Time.unscaledTime < _nextHeartbeat || !IsPushToTalk) return;
+            if (_socket == null) return;
+            TrySubscribe();
+            if (Time.unscaledTime < _nextHeartbeat || !IsPushToTalk) return;
             _nextHeartbeat = Time.unscaledTime + _heartbeatSeconds;
             Send();
         }

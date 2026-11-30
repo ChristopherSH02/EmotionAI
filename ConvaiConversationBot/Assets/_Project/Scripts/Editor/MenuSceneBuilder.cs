@@ -1,5 +1,5 @@
 using System.Linq;
-using Convai.Runtime.Adapters.Networking;
+using Convai.Runtime.Room;
 using Convai.Runtime.Components;
 using EmotionAI.Conversation;
 using EmotionAI.Core;
@@ -55,7 +55,7 @@ namespace EmotionAI.EditorTools
 
             // Conversation-side status sources and settings consumers.
             var convaiStatus = AddOrGet<ConvaiStatus>(roomManager.gameObject);
-            SetRef(convaiStatus, "_roomManager", roomManager);
+            SetRef(convaiStatus, "_convaiManager", convaiManager);
             SetRef(convaiStatus, "_character", character);
             var micSetting = AddOrGet<ConvaiMicrophoneSetting>(roomManager.gameObject);
             SetRef(micSetting, "_convaiManager", convaiManager);

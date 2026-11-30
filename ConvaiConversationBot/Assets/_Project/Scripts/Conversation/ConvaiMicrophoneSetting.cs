@@ -1,5 +1,5 @@
 using Convai.Runtime.Components;
-using Convai.Shared.Types;
+using Convai.Domain.Types;
 using EmotionAI.Core;
 using UnityEngine;
 

@@ -2841,20 +2841,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46564be1db321415983500851021a6a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Convai.Runtime::Convai.Runtime.Components.ConvaiCharacter
-  _configurationSource: 0
-  _configurationSourceInitialized: 1
-  _characterConfigAsset: {fileID: 0}
   _characterId: 79c1ec02-b6ce-4257-a6be-01831c739a6d
   _characterVersionMode: 0
   _characterVersion: 
   _characterVersionReference: 
   _characterName: Dolfus Damp
   _nameTagColor: {r: 1, g: 1, b: 1, a: 1}
-  _autoConnect: 0
   _enableRemoteAudio: 1
   _enableSessionResume: 0
-  _characterSessionId: 
-  _ownerId: 
   _initialDynamicInfoText: 
   _initialDynamicInfoKeepInContext: 0
   _characterReadyTimeoutSeconds: 30
@@ -3025,7 +3019,6 @@ MonoBehaviour:
   _latencyMode: 0
   _maxBufferedSeconds: 3
   _minResumeHeadroomSeconds: 0.12
-  _deliverChunksAhead: 0
 --- !u!114 &514292532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4395,8 +4388,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Convai.Runtime::Convai.Runtime.Components.ConvaiPushToTalkController
   _manager: {fileID: 843648565}
-  _targetCharacter: {fileID: 511352476}
-  _useActiveConversationCharacter: 1
 --- !u!114 &740279598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4410,7 +4401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Convai.Runtime::Convai.Runtime.Components.ConvaiPlayer
   _playerName: Player
-  _playerId: 
+  _playerId: Player
   _nameTagColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!4 &740279599
 Transform:
@@ -4815,26 +4806,18 @@ MonoBehaviour:
     _maxDistance: 30
     _maxAngle: 35
     _switchMargin: 10
+    _proximityMargin: 0.15
     _switchDelaySeconds: 0.2
   _conversationViewCamera: {fileID: 0}
   _sceneSpecificManager: 1
-  _debugLogging: 0
   _enableVoiceOnFirstSceneClickAfterConnectInWebGL: 1
-  _eagerInitialization: 1
   _registerDefaultNotificationService: 1
   _strictMode: 0
   _autoInject: 1
-  _conversationMode: 0
-  _legacyPushToTalkKey: 116
-  _interruptBotOnPress: 1
-  _requireTurnCompletionBeforeNextPress: 1
-  _pushToTalkTurnCompletionTimeoutMs: 5000
   _roomManager: {fileID: 0}
   _managedPushToTalkController: {fileID: 0}
   _managedPushToTalkControllerAutoCreated: 0
-  _sceneInstaller: {fileID: 0}
   _explicitPlayer: {fileID: 0}
-  _explicitCharacters: []
   _useCharacterConnectionSelection: 0
   _includedCharacters: []
   _explicitConversationTarget: {fileID: 0}
@@ -4850,13 +4833,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56416f7cb24734eb8b214cd15ce7cc90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Convai.Runtime::Convai.Runtime.Adapters.Networking.ConvaiRoomManager
-  _configurationSource: 0
-  _configurationSourceInitialized: 1
-  _legacyConversationSettingsMigrated: 0
-  _roomConfigAsset: {fileID: 0}
-  _connectionType: 0
-  <VideoTrackName>k__BackingField: 
-  <CoreServerBaseURL>k__BackingField: 
   <ServerEndpoint>k__BackingField: 0
   <ConnectOnStart>k__BackingField: 1
   _turnTakingOptions:
@@ -4868,13 +4844,13 @@ MonoBehaviour:
       <MaxDurationSecs>k__BackingField: 8
     <InitialServerStt>k__BackingField: 0
     <LocalAudioPolicy>k__BackingField:
-      <StartMutedInPushToTalk>k__BackingField: 1
       <EnableAcousticEchoCancellation>k__BackingField: 1
+      <EnableNoiseSuppression>k__BackingField: 1
+      <EnableAutomaticGainControl>k__BackingField: 0
       <PushToTalkStartupMode>k__BackingField: 0
+      <AllowMicrophone>k__BackingField: 1
     <PushToTalkPolicy>k__BackingField:
-      <ReleaseMode>k__BackingField: 0
       <ReleaseTailMs>k__BackingField: 1000
-      <EnableServerSttToggle>k__BackingField: 1
       <InterruptBotOnPress>k__BackingField: 1
       <RequireTurnCompletionBeforeNextPress>k__BackingField: 1
       <TurnCompletionTimeoutMs>k__BackingField: 5000
@@ -4898,7 +4874,7 @@ MonoBehaviour:
     _stalenessSeconds: 10
     _maxResolution: 0
     _replacePreviousVisionContext: 1
-  _visionRespondModes:
+  _respondModes:
     _vision: 0
     _contextUpdate: 1
     _trigger: 2
@@ -4906,13 +4882,13 @@ MonoBehaviour:
   _pushToTalkKey: 116
   _roomRejoinTtlSeconds: 60
   _resumePolicy: 1
-  _maxReconnectAttempts: 3
   _spawnAgentOnRejoin: 1
   _startWaitTimeoutMs: 5000
   _autoMicStartDelaySeconds: 0.5
   <Debug>k__BackingField: 0
   _lastValidatedConnectionType: 0
   _visionSetupPrompted: 0
+  <SessionResumeDeveloperNamespace>k__BackingField: 
 --- !u!4 &843648567
 Transform:
   m_ObjectHideFlags: 0
@@ -4954,7 +4930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d817ac176471c154388c101ea9a117b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConvaiStatus
-  _roomManager: {fileID: 843648566}
+  _convaiManager: {fileID: 843648565}
   _character: {fileID: 511352476}
   _connectTimeoutSeconds: 20
 --- !u!114 &843648570
@@ -7201,6 +7177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PushToTalkSignal
   _roomManager: {fileID: 843648566}
+  _convaiManager: {fileID: 843648565}
   _port: 5557
   _heartbeatSeconds: 1
 --- !u!1 &1345363495

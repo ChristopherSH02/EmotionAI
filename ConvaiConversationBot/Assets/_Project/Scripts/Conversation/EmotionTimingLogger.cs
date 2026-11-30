@@ -34,7 +34,7 @@ namespace EmotionAI.Conversation
             {
                 _character.OnSpeechStarted += OnCharacterSpeechStarted;
                 _character.OnSpeechStopped += OnCharacterSpeechStopped;
-                _character.OnTranscriptReceived += OnCharacterTranscript;
+                _character.OnSpokenLine += OnCharacterSpokenLine;
             }
         }
 
@@ -45,7 +45,7 @@ namespace EmotionAI.Conversation
             {
                 _character.OnSpeechStarted -= OnCharacterSpeechStarted;
                 _character.OnSpeechStopped -= OnCharacterSpeechStopped;
-                _character.OnTranscriptReceived -= OnCharacterTranscript;
+                _character.OnSpokenLine -= OnCharacterSpokenLine;
             }
         }
 
@@ -93,11 +93,10 @@ namespace EmotionAI.Conversation
             Log(_lastCharacterStop, $"TURN {_turn}: character stopped speaking");
         }
 
-        private void OnCharacterTranscript(string text, bool final)
+        private void OnCharacterSpokenLine(string text)
         {
-            // Final lines give the full reply, so it can be checked for leaked face/voice notes.
-            // The text usually arrives before speech starts, so it belongs to the upcoming turn.
-            if (!final) return;
+            // One line per sentence as the character speaks it, so the reply can be checked for
+            // leaked face/voice notes. A line before speech starts belongs to the upcoming turn.
             int turn = _characterSpeaking ? _turn : _turn + 1;
             Log(DateTime.Now, $"TURN {turn}: character said: \"{text}\"");
         }
