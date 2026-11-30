@@ -211,6 +211,8 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Decisions (Christopher, 2026-11-27): dinner scene first; **art comes from the team** (no Asset Store packs, no Claude-made art beyond temporary placeholders). The scene stays `Assets/Scenes/Convai.unity`, because it already holds the ConvAI, emotion and menu setup.
 
+**Changed 2026-11-30 (Christopher):** the room uses free assets instead of team-made art: the [SOI Medieval Interior Asset Pack](https://soi.itch.io/medieval-interior-asset-pack) (free, "free to use for any purpose" per the author) for furniture and props, and a simple room built by Claude from [Poly Haven](https://polyhaven.com) CC0 textures. Only the props the scene uses are kept in the repo; the full package is in `Documents/EmotionAI_art_source/SOI_Tavern/` on Christopher's PC. The art brief still applies to extra wizard clutter and Dolfus's gift.
+
 Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is a 10 m plane, and the camera stands at 1 m looking past him.
 
 ### Step 1 — Layout skeleton (Claude, no art needed)
@@ -225,9 +227,12 @@ Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is 
 ### Step 2 — Art brief for the team (Claude writes, team delivers)
 - [x] `docs/ART_BRIEF.md` (written 2026-11-27; open questions for the team: art style, who makes what, Git LFS): scale (1 unit = 1 m, Y-up, FBX), pivot rules (floor-centre for furniture, feet for characters), materials for **URP Lit**, texture sizes, naming, target folder `Assets/_Project/Art/`, and the list of models (room shell, table, 2 chairs, tableware, candles/lamp, Dolfus's forgotten gift for later). Dolfus's own model is part of the wizard sub-plan, not this one.
 
-### Step 3 — Import (when the team delivers)
-- [ ] Import into `Assets/_Project/Art/`, check scale against the anchors, convert materials to URP if needed, make prefabs under `Assets/_Project/Prefabs/`.
-- [ ] Replace placeholders, adjust lights, re-check framing.
+### Step 3 — Import
+- [x] 2026-11-30: SOI pack imported to `Assets/_Project/Art/SOITavern/` (no scripts in it; metres, floor pivots, so no rescaling). 41 materials converted Standard → URP Lit with URP's `StandardUpgrader` (candle flame → URP Unlit transparent). The pack's own prefabs are used directly. Unused assets deleted (291 → 154 files, 312 → 160 MB).
+- [x] Room shell: `DinnerRoom/Room` with floor, ceiling and four walls (6 × 5 m, 3 m high) from Poly Haven CC0 2K textures in `Art/Room/` (`medieval_blocks_03` walls, `wood_floor_worn` floor, `weathered_brown_planks` ceiling).
+- [x] Replace placeholders (deleted): `TableLong` (2.4 × 1.0 m, scaled to 0.75 m high to match Dolfus's seated pose), `ChairSimple` × 2 (rotated so the back is behind the sitter), table setting under `Props`, fireplace with logs and a warm light behind Dolfus to his right, cupboard, pantry, barrel, bear rug. Chandelier over the table replaces `TableLight` (kept, turned off).
+- [ ] Re-check menus, push-to-talk and emotion system in the new room (Play Mode with menu: 0 errors; push-to-talk not pressed yet).
+- [ ] Wizard touches: books, jars, crystal ball etc. (the pack is a tavern set), Dolfus's forgotten gift.
 
 **Done when:** sitting at the table in Play Mode, the player sees Dolfus across the table at a natural distance, the room reads as a cosy tower dining room, and menus/push-to-talk/emotion system still work.
 
@@ -256,6 +261,8 @@ Decisions (Christopher, 2026-11-27): **Git LFS** for binary art; the unused `tex
 ## Log
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
+
+- 2026-11-30 — Milestone 7a — **Dinner room built from free assets** (decision change, see 7a). SOI pack imported, converted to URP, trimmed to the 19 prefabs in use; room shell from Poly Haven textures; placeholders deleted. Play Mode (no talking, 0 interactions): Dolfus seated in his chair across `TableLong`, stone walls, fireplace to his right, warm chandelier light; 0 errors/warnings. Fixes found on screenshots: chair model's front is along its local X (rotated 270°/90°), chair pivot is at its side (re-centred), fireplace is 1.78 m deep (room widened from 5 to 6 m so it clears Dolfus's chair), pack tableware is oversized (scaled 0.2–0.8). Note: Unity 6 saves layout-driven UI rects (menu window, buttons, status rows) as zero, so every scene save shows ~14 such RectTransform changes; harmless, recomputed at runtime. — Christopher + Claude
 
 - 2026-11-30 — Milestone 7b — **Lip-sync done.** Test 2 (1 interaction): jaw opened only 2–6° (`Jaw_Open` 5–16 during speech; the default map scales it by 0.55), so `DolfusJawDriver` gain 2 → 4 (offline: `Jaw_Open` 15.7 → 12.6°, 40+ → 20° cap). Test 3 (2 interactions, a short extra T tap started a second one): lips opened more but did not match the words. Cause: Dolfus's CC4 export uses the newer Extended names (`Mouth_Lips_Purse_UL`, `Mouth_Corner_Pull_L`, `Mouth_Lips_Together_*`…), so only 38 of 158 targets in Convai's default `cc4_extended` map existed on the mesh (jaw, tongue, head; almost no lips). New `Data/DolfusLipSyncMap.asset`: copy of the default with targets renamed by name match, 116 targets now found (unmatched: mostly eyes, nose, ears, neck). Scene: `NPC` ConvaiLipSyncComponent Mapping None → DolfusLipSyncMap. Test 4: lips match much better. Commit `4b5712a`. **Editor froze** once (09:57) right after "Player started speaking" on T press, before Dolfus replied: same Convai/LiveKit mic-capture area as the 2026-11-26 freeze (that one on T release). Not reproduced on the next run. If it recurs, investigate before more live tests. — Christopher + Claude
 

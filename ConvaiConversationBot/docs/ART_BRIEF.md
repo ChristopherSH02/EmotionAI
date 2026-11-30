@@ -2,6 +2,8 @@
 
 For the team members making the 3D art for the dinner scene (Milestone 7a in `PLAN.md`). The scene already has a layout with placeholders, so models can be dropped in as they are finished, one at a time.
 
+> **Update 2026-11-30:** the room, table, chairs and tableware now come from free assets (see [Credits](#credits)). What is still wanted from the team: the wizard touches the tavern pack lacks (books, jars, crystal ball, odd magical objects) and Dolfus's forgotten gift. The rules below still apply to those.
+
 ## The scene
 
 The player is Dolfus Damp's new apprentice. They sit at a small table across from Dolfus, an elderly, kind, absent-minded wizard, in the dining room of his crooked tower by the Mirewood. It is evening, after the apprentice's exams. The room should feel **cosy, warm and a bit cluttered**: candle or lamp light, old wood, books and odd magical objects, nothing grand.
@@ -34,8 +36,8 @@ The scene `Assets/Scenes/Convai.unity` has a `DinnerRoom` object with these anch
 
 | Anchor | Position (m) | Facing | Goes here |
 |---|---|---|---|
-| `Room` | 0, 0, 0 | – | Room shell (floor, walls, ceiling, window, fireplace…). Placeholder room is 5 × 5 m, 3 m high, centred on the table. |
-| `Table` | 0, 0, 0 | – | The dining table. Placeholder top: 1.0 m wide (x) × 1.2 m deep (z), 0.75 m high. |
+| `Room` | 0, 0, 0 | – | Room shell (floor, walls, ceiling, window, fireplace…). The room is 6 m wide (x) × 5 m deep (z), 3 m high, centred on the table. |
+| `Table` | 0, 0, 0 | – | The dining table: 2.4 m wide (x) × 1.0 m deep (z), top at 0.75 m. |
 | `PlayerSeat` | 0, 0, -0.95 | +Z (towards Dolfus) | The player's chair. The camera sits here at 1.2 m. |
 | `DolfusSeat` | 0, 0, 0.95 | -Z (towards the player) | Dolfus's chair. Dolfus himself is a separate sub-plan. |
 | `Props` | 0, 0.75, 0 (table-top height) | – | Things on the table: plates, goblets, stew pot, candles, books. |
@@ -56,10 +58,14 @@ Dolfus's character model (with face rig for lip-sync) is planned separately. If 
 - Put source files (`.blend`, `.psd`) in your own storage. Only **exported FBX + textures** go into the project.
 - Put them in `Assets/_Project/Art/<Category>/<AssetName>/`, e.g. `Assets/_Project/Art/Furniture/DiningTable/`. Let Unity create the `.meta` files and commit them with the assets.
 - Commit on your own branch and tell Christopher; Claude sets up import settings, URP materials and prefabs in `Assets/_Project/Prefabs/`, and swaps out the placeholders.
-- **Large files:** the repo does not use Git LFS yet. GitHub rejects files over 100 MB and the repo grows with every texture change. Before the first big batch, the team should decide whether to turn on LFS for `*.fbx`, `*.png`, `*.tga`, `*.psd` (Christopher decides; Claude can set it up).
+- **Large files:** the repo uses Git LFS for `*.fbx`, `*.png`, `*.jpg`, `*.tga`, `*.psd`. Install Git LFS (GitHub Desktop has it built in) before pulling.
 
 ## Open questions for the team
 
-1. Art style: realistic, stylised (hand-painted, chunky shapes) or low-poly? Stylised usually hides small mistakes and fits a whimsical wizard.
-2. Who makes which models, and by when?
-3. Git LFS: yes or no (see above)?
+1. Art style: settled as realistic, to match Dolfus's Character Creator model and the realistic PBR room.
+2. Who makes which wizard props, and by when?
+
+## Credits
+
+- Furniture, tableware, fireplace and lights: [Medieval Interior Asset Pack](https://soi.itch.io/medieval-interior-asset-pack) by SOI (free; the author states it is "free to use for any purpose"). In `Assets/_Project/Art/SOITavern/`.
+- Wall, floor and ceiling textures: [Poly Haven](https://polyhaven.com) (CC0): Medieval Blocks 03, Wood Floor Worn, Weathered Brown Planks. In `Assets/_Project/Art/Room/`.
