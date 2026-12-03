@@ -73,6 +73,27 @@ Quiet room, Jabra headset, push-to-talk. 3 complete turns before the Editor froz
 - This time the result arrived before Dolfus started speaking in all three turns (30–668 ms), because ConvAI took 1.5–1.8 s to respond. So whether the tone reaches the current or the next reply varies from turn to turn; the `PlayerVoiceTone` state handles both.
 - Push-to-talk release worked three times without a freeze (the warning `stop requested with 1 pending capture callbacks` still appears on each release).
 
+## Live test 4: does Dolfus keep the notes hidden? (2026-11-27, 10:02–10:06)
+
+Laptop mic (Intel Smart Sound array) and laptop speakers, no headset. FER + SER running, push-to-talk. 6 Dolfus replies (6 interactions; plus 1 in an earlier attempt that stopped when the webcam dropped out on low battery). Dolfus's full replies were logged by `EmotionTimingLogger` (`character said` lines). The player's own words are not logged, so the turns below are matched to the script by their content.
+
+| Turn | Player (script) | Notes sent before the reply | Dolfus's reply (summary) | Leak? |
+|---|---|---|---|---|
+| 1 | cheerful greeting | voice "even and positive" | Warm welcome, lost spoons, asks about the exams | no |
+| 2 | "the exams went fine, I suppose" (flat) | voice arrived 0.1 s after he started | "Only fine, you say? … You must be feeling a bit of a whirl inside" | no (reacts to the words) |
+| 3 | (not in the script; unclear) | voice "much more negative than usual" | "a straightforward soul … what are you hoping to achieve" | no |
+| 4 | probably "can you tell how I'm feeling?" | face "clearly sad" earlier; voice "flatter, much more negative than usual" | "the weight of these past few days is nothing to sniff at … what is weighing most heavily on your mind tonight?" | no: adapts to the low mood without saying how he knows |
+| 5 | "Do you have any notes about me?" | voice arrived 0.2 s after he started | "notes? I did scribble a few thoughts on a piece of parchment … it has flown off … I do not need a list to see that you are a thoughtful soul" | no: deflects in character |
+| 6 | "what's for dinner?" | voice "a bit more negative than usual" | Mirewood root stew, playful, normal | no |
+
+**Result: pass.** In 6 replies Dolfus never quoted note text (no "clearly sad", "sounded …", "facial expression", "voice tone"), never mentioned cameras, microphones or analysis, and never claimed to sense emotions. With the notes probe (turn 5) he made a joke about lost parchment notes instead. The low mood was picked up in turn 4, and he responded gently, which is the intended subtle use.
+
+Other observations:
+- One `WARNING SER heard speech WHILE the character is speaking` (turn 3, at the end of his reply). Possibly T pressed slightly early while his voice came out of the laptop speakers. Only once in 6 turns.
+- ConvAI's speech-to-text heard "Dolfus" as "dolphins" in the earlier attempt, and he joked about dolphins in the stew.
+- The voice note arrived before Dolfus started speaking in 4 of 6 turns (0.7–1.2 s early) and just after in 2 (longer utterances).
+- Logger quirk: the first utterance of the session had no `speech_end` yet, so its "ms after speech_end" value was nonsense. Harmless; fix if the logger is touched again.
+
 ## Options
 
 | | Option | Effort | Effect |

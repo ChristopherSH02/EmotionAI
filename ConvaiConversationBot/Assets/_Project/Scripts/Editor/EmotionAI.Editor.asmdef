@@ -1,0 +1,14 @@
+{
+    "name": "EmotionAI.Editor",
+    "rootNamespace": "EmotionAI.EditorTools",
+    "references": ["EmotionAI.Core", "EmotionAI.Conversation", "EmotionAI.UI", "Convai.Runtime", "Unity.TextMeshPro", "UnityEngine.UI", "Unity.InputSystem"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

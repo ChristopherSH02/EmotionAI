@@ -271,7 +271,7 @@ if __name__ == "__main__":
     }
 
     EMOTION_AMPLIFICATION = 1.5
-    NEUTRAL_SUPPRESSION = 0.7
+    NEUTRAL_SUPPRESSION = 0.9   # M5: was 0.7; a resting face tied neutral vs sad (~45/45 %)
     ENABLE_DISPLAY = True
     # ====================================
 

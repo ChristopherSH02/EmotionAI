@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4de028d1d25d4816a035f5985aa38c19, type: 3}
+  m_Name: DolfusRigConvention
+  m_EditorClassIdentifier: Convai.Runtime::Convai.Runtime.Embodiment.Rig.CustomRigConventionMap
+  blendshapes:
+  - semantic: 0
+    blendshapeName: Eye_Blink_L
+  - semantic: 1
+    blendshapeName: Eye_Blink_R
+  - semantic: 2
+    blendshapeName: Eye_Look_Down_L
+  - semantic: 3
+    blendshapeName: Eye_Look_Down_R
+  - semantic: 4
+    blendshapeName: Eye_Look_Right_L
+  - semantic: 5
+    blendshapeName: Eye_Look_Left_R
+  - semantic: 6
+    blendshapeName: Eye_Look_Left_L
+  - semantic: 7
+    blendshapeName: Eye_Look_Right_R
+  - semantic: 8
+    blendshapeName: Eye_Look_Up_L
+  - semantic: 9
+    blendshapeName: Eye_Look_Up_R
+  - semantic: 10
+    blendshapeName: Eye_Squint_L
+  - semantic: 11
+    blendshapeName: Eye_Squint_R
+  - semantic: 12
+    blendshapeName: Eye_Wide_L
+  - semantic: 13
+    blendshapeName: Eye_Wide_R
+  - semantic: 20
+    blendshapeName: Brow_Down_L
+  - semantic: 21
+    blendshapeName: Brow_Down_R
+  - semantic: 22
+    blendshapeName: Brow_Raise_In_L
+  - semantic: 23
+    blendshapeName: Brow_Raise_Outer_L
+  - semantic: 24
+    blendshapeName: Brow_Raise_Outer_R
+  - semantic: 30
+    blendshapeName: Mouth_Cheek_Blow_L
+  - semantic: 31
+    blendshapeName: Eye_Cheek_Raise_L
+  - semantic: 32
+    blendshapeName: Eye_Cheek_Raise_R
+  - semantic: 33
+    blendshapeName: Nose_Wrinkle_L
+  - semantic: 34
+    blendshapeName: Nose_Wrinkle_R
+  - semantic: 40
+    blendshapeName: Jaw_Fwd
+  - semantic: 41
+    blendshapeName: Jaw_Left
+  - semantic: 42
+    blendshapeName: Jaw_Right
+  - semantic: 43
+    blendshapeName: V_Open
+  - semantic: 50
+    blendshapeName: Mouth_Lips_Together_UL
+  - semantic: 51
+    blendshapeName: V_Wide
+  - semantic: 52
+    blendshapeName: V_Tight_O
+  - semantic: 53
+    blendshapeName: Mouth_Left
+  - semantic: 54
+    blendshapeName: Mouth_Right
+  - semantic: 55
+    blendshapeName: Mouth_Corner_Pull_L
+  - semantic: 56
+    blendshapeName: Mouth_Corner_Pull_R
+  - semantic: 57
+    blendshapeName: Mouth_Corner_Down_L
+  - semantic: 58
+    blendshapeName: Mouth_Corner_Down_R
+  - semantic: 59
+    blendshapeName: Mouth_Dimple_L
+  - semantic: 60
+    blendshapeName: Mouth_Dimple_R
+  - semantic: 61
+    blendshapeName: Mouth_Stretch_L
+  - semantic: 62
+    blendshapeName: Mouth_Stretch_R
+  - semantic: 63
+    blendshapeName: Mouth_LowerLip_RollIn_L
+  - semantic: 64
+    blendshapeName: Mouth_UpperLip_RollIn_L
+  - semantic: 65
+    blendshapeName: Jaw_Chin_Raise_DL
+  - semantic: 66
+    blendshapeName: Jaw_Chin_Raise_UL
+  - semantic: 67
+    blendshapeName: Mouth_Lips_Press_L
+  - semantic: 68
+    blendshapeName: Mouth_Lips_Press_R
+  - semantic: 69
+    blendshapeName: Mouth_LowerLip_Depress_L
+  - semantic: 70
+    blendshapeName: Mouth_LowerLip_Depress_R
+  - semantic: 71
+    blendshapeName: Mouth_UpperLip_Raise_L
+  - semantic: 72
+    blendshapeName: Mouth_UpperLip_Raise_R
+  - semantic: 80
+    blendshapeName: Tongue_Out

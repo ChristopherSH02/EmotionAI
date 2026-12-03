@@ -27,6 +27,20 @@ Suggested face script (about 60 s, looking at the screen as if listening):
 
 Not relevant any more: `VAD_THRESHOLD` and `END_SILENCE_S` from the original HANDOFF list only matter in SER's fallback mode now; with push-to-talk, T decides the utterance.
 
+## Results: cued face runs (2026-11-27)
+
+Test mode ("Send emotions to Dolfus" off, 0 interactions), FER only, laptop webcam. Spoken cues from the laptop speakers, each cue written into the Unity Console so labels line up with phases. The bridge's new `_logFaceCandidates` option (off by default) logs every candidate label with its neutral/sad/happy/angry shares.
+
+| Run | Setting | Neutral phases | Sad face | Candidates / labels sent |
+|---|---|---|---|---|
+| A | `NEUTRAL_SUPPRESSION` 0.7 | neutral | **not detected** | – / 8 (cue timing drifted ~2 s, fixed for later runs) |
+| A2 | 0.7 | neutral vs sad ~45/45 %, flipping every ~1 s; one false "clearly sad" sent | messy: sad, "strongly happy" (70–91 %), "not visible" | ~55 / 12 |
+| B | **0.9** | solid neutral (90–94 %) | "clearly sad" → "strongly sad", held the whole phase | ~20 / 8, all correct for their phase |
+
+- **Finding 1: fixed** by `NEUTRAL_SUPPRESSION` 0.7 → 0.9 (commit `eec6161`). A real sad face (sad 46–62 %, neutral ≤ 26 %) still wins against neutral.
+- **Finding 2 (glances):** in run B, a 1.5 s glance was still sent as "not visible (looking away)" and back to neutral 1.5 s later. Change made: the bridge needs `_lookAwayHoldSeconds` = 3 s before it sends "not visible"; other labels keep 1.5 s. **Not tested live yet** (run C skipped): next cued run should show no "not visible" for 1.5 s glances, and one for a 5 s look-away.
+- New observation: labels also flicker at the intensity boundaries ("strongly happy" at 60 % vs "clearly happy" at 59 %). Each flip is a new label sent to ConvAI after the hold. Possible later fix: a small hysteresis on the 0.35 / 0.6 share thresholds.
+
 ## Questions for Marcus
 
 1. Was the strong boost of non-neutral emotions (point 1) deliberate, e.g. for a different setup or camera? Is he OK with reducing it for the dinner scene?

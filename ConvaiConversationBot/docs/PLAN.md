@@ -2,6 +2,22 @@
 
 Milestone plan for Claude Code. Source of truth for goals, architecture and the current blocker is `HANDOFF.md`; code rules are in `CLAUDE.md` and `docs/ARCHITECTURE.md`. If this plan and `HANDOFF.md` disagree about facts, `HANDOFF.md` wins; update both.
 
+## Where we stopped (2026-11-30)
+
+**Branches** (each builds on the one before, all pushed to GitHub on 2026-11-30):
+`main` → `milestone-0-housekeeping` (dinner room, lip-sync fix) → `convai-sdk-5` (Convai SDK 5.0.0) → `wizard-props` (wizard props, elbow skin masks, Gaze). Work continues on `wizard-props`.
+
+**After pulling `convai-sdk-5` or later:** install Git LFS before pulling, and restart Unity once (the old `livekit_ffi.dll` stays locked until then).
+
+**Next, in order:**
+1. **Gaze + lip-sync live check** ([human], 1 interaction): one spoken turn. The mouth still matches the speech, and Dolfus keeps blinking and looking at the player while he talks. Then push `wizard-props`.
+2. **Rotate the Convai API key** ([human], dashboard) and untrack `ConvaiSettings.asset` (Milestone 0). Do this before the repo is shared or handed in.
+3. **End-to-end test with the FER and SER servers** ([human], 2–3 interactions). SDK 5.0.0 changed `PushToTalkSignal` (now `ConvaiManager.Audio.OnMicMuteChanged`) and `EmotionTimingLogger` (now `OnSpokenLine`). Neither has been run with the Python servers yet. Also closes the 7a re-check, and shows whether the Editor freezes are gone on 5.0.0.
+4. **Pilot readiness** (only if a pilot is run): consent screen before "Start conversation" and a note on what is logged (Milestone 7).
+5. **Merge and document:** merge the branches into `main` (the user opens the pull requests) and write a short README: Git LFS, Unity restart, start the servers, hold T.
+
+Skipped for this mini project: Dolfus's forgotten gift, talking gestures, flickering firelight, Marcus's re-export (the skin masks hide the poke-through).
+
 ## How to use this file
 
 - Work **one milestone at a time, in order**. Do not start the next until the "Done when" check passes. Exception: **Milestone P (Python setup)** is independent of the Unity work and can be done in parallel with Milestones 1 and 2. It must be finished before Milestone 3.
@@ -160,7 +176,7 @@ Uses ConvAI interactions; plan the session so a few turns answer the question.
 - Expectation before measuring: the SER result arrives ~0.4 s (`END_SILENCE_S`) + 0.3–0.9 s (analysis) after the player stops talking; in Milestone 1, "Interaction created" came ~1.1 s after PTT release. So it is a close race. That is what the session should settle.
 - [x] **[human]** runs a short scripted session (suggest 5–6 turns, with Marcus), and sends the log. (3 turns on 2026-11-26; Claude read the log directly.)
 - [x] Claude summarises the measured delays (per turn and average) and whether `speech_emotion` arrives before Dolfus's response starts. See `docs/M4_TIMING.md`.
-- [ ] Check that Dolfus uses the face/voice notes subtly and never mentions them. If the bridge wording changes, the dashboard character prompt must be updated to match; tell the user, do not edit it silently.
+- [x] Check that Dolfus uses the face/voice notes subtly and never mentions them. Passed 2026-11-27 (6 replies, live test 4 in `docs/M4_TIMING.md`). Bridge wording unchanged, so the dashboard prompt needs no update. If the bridge wording changes, the dashboard character prompt must be updated to match; tell the user, do not edit it silently.
 
 **Done when:** the timing is measured and written up for Marcus. If SER is consistently late, stop and present the options (accept a one-turn lag, or move STT into Python) and wait for a decision.
 
@@ -177,18 +193,22 @@ Only after Milestone 4 results and a joint session with Marcus.
 
 **Done when:** Marcus agrees the behaviour feels right in a real session.
 
+**Status 2026-11-27:** face tuning done (finding 1, see `docs/M5_TUNING.md`). The rest of the tuning (glance hold test, voice deltas, baseline, SER timing) is **parked** by Christopher's decision to move on; pick it up again before the pilot test if the notes feel off.
+
 ---
 
 ## Milestone 6 — Align with the architecture guide (optional)
 
 Do this only after Milestone 5, when behaviour is known-good. Keep each step a separate small commit and re-test after each.
 
-- [ ] Create the asmdefs from `docs/ARCHITECTURE.md` (Core, Conversation, UI, Editor, Tests). Only the Conversation assembly references Convai.
-- [ ] Move tunables (hold time, deltas, thresholds) into a ScriptableObject under `Assets/_Project/Data/`.
-- [ ] Replace direct references with event channels where the guide asks for it (for example the debug panel listening to channels instead of the receivers).
-- [ ] Add Edit Mode tests for pure logic (see Milestone 3).
+- [x] Create the asmdefs from `docs/ARCHITECTURE.md` (Core, Conversation, UI, Editor, Tests). Only the Conversation assembly references Convai. Done 2026-11-27: Core, Conversation (refs Convai.Runtime + Convai.Domain), UI, Editor; `Scripts/EmotionSystem/` renamed to `Scripts/Conversation/`, namespace `EmotionAI.Conversation`. Tests asmdef comes with the tests (last step).
+- [x] Move tunables (hold time, deltas, thresholds) into a ScriptableObject under `Assets/_Project/Data/`. Done 2026-11-27: `EmotionTuningSO` → `Data/EmotionTuning.asset` (face hold 1.5 s, look-away hold 3 s, face share thresholds 0.35/0.6, calibration 3, voice deltas 0.07/0.15, absolute arousal 0.35/0.65 and valence 0.4/0.6). FER/SER server values stay in the Python files.
+- [x] Replace direct references with event channels where the guide asks for it (for example the debug panel listening to channels instead of the receivers). Done 2026-11-27 with a Core interface instead of channels (allowed by the guide, same pattern as `IStatusSource`): `EmotionDebugPanel` moved to the UI assembly and reads a list of `IDebugTextSource` components (FER, SER, bridge). No UI code references Conversation code any more.
+- [x] Add Edit Mode tests for pure logic (see Milestone 3). Done 2026-11-27: face labels, the label hold, the voice baseline and voice descriptions moved into plain C# classes in Core (`FaceLabels`, `LabelHold`, `VoiceBaseline`, `VoiceDescriptions`); the bridge calls them. `Assets/_Project/Tests/EditMode/` (`EmotionAI.Tests.EditMode`, references Core only): 39 tests, all pass. Run them in Window > General > Test Runner > EditMode.
 
 **Done when:** project compiles, Milestone 3 checklist still passes, tests pass.
+
+**Status 2026-11-27:** compiles (0 errors/warnings), 39/39 tests pass, Play Mode without servers OK. **Live re-check 2026-11-27:** passed: both servers CONNECTED, face freezes while speaking, voice description after each utterance, baseline 3/3 then relative wording. **Not verified:** 3 s glance hold and FER keep-alive (face was frozen most of the run because SER without the push-to-talk signal treated nearly all sound as speech; Unity pauses Play Mode when unfocused). Rerun those two with the push-to-talk signal on, Game view focused, and without touching T (0 interactions).
 
 ---
 
@@ -196,10 +216,63 @@ Do this only after Milestone 5, when behaviour is known-good. Keep each step a s
 
 Break each into its own sub-plan before starting. Ask the user before beginning any of these.
 
-- [ ] Dinner scene and camera framing.
-- [ ] Wizard model with lip-sync.
+- [ ] Dinner scene and camera framing. Sub-plan: **Milestone 7a** below.
+- [ ] Wizard model with lip-sync. Sub-plan: **Milestone 7b** below.
 - [ ] Narrative-design triggers (for example Dolfus finding his forgotten gift).
 - [ ] Pilot test with 1–2 participants. Needs a consent flow for webcam and voice capture, plus a plan for what is logged and stored. Nothing is recorded or sent without consent.
+
+---
+
+## Milestone 7a — Dinner scene and camera (sub-plan, 2026-11-27)
+
+Decisions (Christopher, 2026-11-27): dinner scene first; **art comes from the team** (no Asset Store packs, no Claude-made art beyond temporary placeholders). The scene stays `Assets/Scenes/Convai.unity`, because it already holds the ConvAI, emotion and menu setup.
+
+**Changed 2026-11-30 (Christopher):** the room uses free assets instead of team-made art: the [SOI Medieval Interior Asset Pack](https://soi.itch.io/medieval-interior-asset-pack) (free, "free to use for any purpose" per the author) for furniture and props, and a simple room built by Claude from [Poly Haven](https://polyhaven.com) CC0 textures. Only the props the scene uses are kept in the repo; the full package is in `Documents/EmotionAI_art_source/SOI_Tavern/` on Christopher's PC. The art brief still applies to extra wizard clutter and Dolfus's gift.
+
+Today the scene is a prototype: Dolfus is a capsule at the origin, the floor is a 10 m plane, and the camera stands at 1 m looking past him.
+
+### Step 1 — Layout skeleton (Claude, no art needed)
+- [x] `DinnerRoom` root with named, empty **anchors** that the team's models snap to: `Room`, `Table`, `PlayerSeat`, `DolfusSeat`, `Props`, `Lights`. Anchor positions are the contract with the art (see the brief).
+- [x] Table centre at the origin; player and Dolfus face each other across a ~1.4 m table (eyes ~1.6 m apart).
+- [x] Move `NPC` (Dolfus) to `DolfusSeat`; seated head height ~1.25 m.
+- [x] Camera on `PlayerSeat` at seated eye height (~1.2 m), fixed, framing Dolfus head-and-shoulders with some of the table in view. No mouse look for now.
+- [x] Temporary placeholders under `Placeholders` (box table, two box chairs, capsule Dolfus kept) only so the framing can be checked; deleted when real art arrives.
+- [x] Warm, dim lighting: one warm point light over the table (candle/lamp), low ambient, no skybox visible.
+- [x] Check: start menu, debug panel and push-to-talk still work; screenshot of the framing for the team. Play Mode: 0 errors/warnings, ConvAI connected, menu over the scene, camera at the seat. Push-to-talk not pressed (0 interactions).
+
+### Step 2 — Art brief for the team (Claude writes, team delivers)
+- [x] `docs/ART_BRIEF.md` (written 2026-11-27; open questions for the team: art style, who makes what, Git LFS): scale (1 unit = 1 m, Y-up, FBX), pivot rules (floor-centre for furniture, feet for characters), materials for **URP Lit**, texture sizes, naming, target folder `Assets/_Project/Art/`, and the list of models (room shell, table, 2 chairs, tableware, candles/lamp, Dolfus's forgotten gift for later). Dolfus's own model is part of the wizard sub-plan, not this one.
+
+### Step 3 — Import
+- [x] 2026-11-30: SOI pack imported to `Assets/_Project/Art/SOITavern/` (no scripts in it; metres, floor pivots, so no rescaling). 41 materials converted Standard → URP Lit with URP's `StandardUpgrader` (candle flame → URP Unlit transparent). The pack's own prefabs are used directly. Unused assets deleted (291 → 154 files, 312 → 160 MB).
+- [x] Room shell: `DinnerRoom/Room` with floor, ceiling and four walls (6 × 5 m, 3 m high) from Poly Haven CC0 2K textures in `Art/Room/` (`medieval_blocks_03` walls, `wood_floor_worn` floor, `weathered_brown_planks` ceiling).
+- [x] Replace placeholders (deleted): `TableLong` (2.4 × 1.0 m, scaled to 0.75 m high to match Dolfus's seated pose), `ChairSimple` × 2 (rotated so the back is behind the sitter), table setting under `Props`, fireplace with logs and a warm light behind Dolfus to his right, cupboard, pantry, barrel, bear rug. Chandelier over the table replaces `TableLight` (kept, turned off).
+- [ ] Re-check menus, push-to-talk and emotion system in the new room (Play Mode with menu: 0 errors; push-to-talk not pressed yet).
+- [x] 2026-11-30: wizard touches from Poly Haven CC0 models in `Art/WizardProps/` (bookshelf with books, lantern, brass and clay vases, owl plate; mantel clock, lantern and vase on the fireplace; magnifying glass on the table) plus a glowing crystal ball built from primitives (no free model found).
+- [ ] Dolfus's forgotten gift (later story beat).
+
+**Done when:** sitting at the table in Play Mode, the player sees Dolfus across the table at a natural distance, the room reads as a cosy tower dining room, and menus/push-to-talk/emotion system still work.
+
+---
+
+## Milestone 7b — Dolfus model and lip-sync (sub-plan, 2026-11-27)
+
+Model delivered by Marcus: Character Creator 4 export `Assets/_Project/CharacterModel/Dolfus_Damo.Fbx` (1.98 m, T-pose, CC4 Extended facial blendshapes, which Convai lip-sync supports as profile `cc4_extended`). As imported: Generic rig, no textures on the materials, transparent parts (hair, brows, lashes, eye occlusion) render opaque. 454 MB in total.
+
+Decisions (Christopher, 2026-11-27): **Git LFS** for binary art; the unused `textures/` export folder (277 MB of HDRP/displacement/hair-flow maps, not referenced by anything) leaves the project; seated animation from **Mixamo** (downloaded by Christopher).
+
+- [x] Git LFS: `.gitattributes` at the repo root for `*.fbx`, `*.png`, `*.jpg`, `*.tga`, `*.psd` (case-insensitive). Teammates need Git LFS installed (GitHub Desktop has it built in).
+- [x] Move `CharacterModel/textures/` out of `Assets/` (kept outside the repo as source). Now in `Documents/EmotionAI_art_source/Dolfus_Damo/textures` on Christopher's PC.
+- [x] Import settings: Humanoid rig with its own Avatar; no animation import from the model.
+- [x] Materials: extract to `CharacterModel/Materials/`, assign the `.fbm` textures, set up transparency (hair, brows, lashes, beard, cornea); hide or fade eye occlusion and tear line.
+- [x] Place Dolfus under `NPC` at `DolfusSeat`; placeholder capsule off. (Standing T-pose until the seated animation is in.)
+- [x] Seated animation: Mixamo clip as Humanoid, Animator Controller with a seated idle. `Animations/SittingIdle.fbx` (looping, root baked) → `Animations/Dolfus.controller`. Jaw unmapped from the Humanoid avatar so the mouth rests closed (lip-sync drives it through blendshapes).
+- [x] Lip-sync: `ConvaiLipSyncComponent` with profile `cc4_extended` on the face meshes. First live test 2026-11-27: mouth moved but lips did not part, because CC4 opens the mouth with the jaw bone (2190 face vertices skinned to `CC_Base_JawRoot`) and Convai lip-sync only drives blendshapes. Fix: `JawBoneDriver` on `NPC/Dolfus_Damo` rotates the jaw from the `Jaw_Open` weight (settings `Data/DolfusJawDriver.asset`: local -Z, 20° max, gain 4). 2026-11-30: custom map `Data/DolfusLipSyncMap.asset` on the lip-sync component, because Dolfus's export uses newer CC4 Extended blendshape names than Convai's default map. Live-tested: lips match the speech much better.
+- [x] 2026-11-30: blinking, eye contact and head movement with Convai's Gaze module (`ConvaiGazeController` + Character Rig on `NPC`, `Data/DolfusRigConvention.asset`). Checked without talking; the live check while Dolfus speaks is still open (see "Where we stopped").
+- [ ] Talking gestures (skipped for now).
+- [ ] For Marcus: re-export with Character Creator's hidden-mesh removal, and decide on wizard clothing/hair (current outfit is a modern striped shirt and trousers). File name typo: `Dolfus_Damo` (Damp). Until then the poke-through is hidden in Unity with skin masks (2026-11-30, see Log); after a re-export, point `Std_Skin_Body/Arm/Leg` back at the `.fbm` diffuse maps and delete `CharacterModel/SkinMasks/`.
+
+**Done when:** Dolfus sits across the table, textured and lit, and his mouth moves in sync with his voice.
 
 ---
 
@@ -207,6 +280,28 @@ Break each into its own sub-plan before starting. Ask the user before beginning 
 
 Add newest entries at the top: `YYYY-MM-DD — Milestone N — result / blocker / decision — who`.
 
+- 2026-11-30 — Milestone 7b — **Gaze (eye contact, head movement, blinking).** Convai `ConvaiGazeController` on `NPC` (default tuning, Natural eye contact) plus a Character Rig (`StandardRigBinding`): eye axis calibration on (CC4 eye bones look along local −Y; each eye's forward set from the rest pose, head bone is already +Z), facial meshes = the 11 face meshes with `Eye_Blink_L/R` (auto-detection picked the hair/beard meshes, which have more blendshapes but no eye shapes), and `Data/DolfusRigConvention.asset` = Convai's CC4 Extended table with this export's newer names (52/58 mapped; 6 eyelash-lid shapes missing). Play Mode, no talking: 4 blinks in 20 s, lashes close with the lids, both eyes within 2–4 cm of the player's camera at 1.9 m with natural glances away, 0 errors, no missing-blendshape warning. Not yet seen while Dolfus speaks. Commit `a884e61`. — Christopher + Claude
+
+- 2026-11-30 — Milestone 7b — **Elbow poke-through fixed in Unity.** The CC4 export kept the body skin under the clothes, so the seated pose pushed the elbows through the sleeves. `Std_Skin_Body`, `Std_Skin_Arm` and `Std_Skin_Leg` now use masked copies of their diffuse maps (`CharacterModel/SkinMasks/`, alpha clip 0.5) that hide every skin triangle fully under the shirt, trousers or boots in the rest pose (closest point on the cloth surface, under it and straight below it, so cuff, collar and hem edges stay). Hidden: body 13703/15568, arm 8729/33472, leg 15273/18112 triangles. Mesh and original textures unchanged. Gotchas: CC4 skin UVs are tiled (arm u 2–3), and a JPG loaded in Unity has no alpha channel. Play Mode check (0 interactions): no skin at the elbows, hands, cuffs and collar fine; legs not checked close-up (hidden under the table). — Christopher + Claude
+
+- 2026-11-30 — Milestone 7b — **Convai SDK 4.6.1 → 5.0.0** (branch `convai-sdk-5`). Cause: in 4.6.1 a pause of ~1 s in the character's reply made LiveKit's `AudioStream` report playback stopped (peak < 250 for 0.5 s) and `ConvaiLipSyncBridge`'s completion watchdog then closed the lip-sync for the rest of the reply ("sample clock stopped progressing", `SampleClockStall`); mouth still while Dolfus talked on for ~5 s. 5.0.0 counts silence inside the buffered response as progress. Code changes for the 5.0.0 API: `ConvaiStatus` → `ConvaiManager.IsConnected`, `PushToTalkSignal` → `ConvaiManager.Audio.OnMicMuteChanged`, `EmotionTimingLogger` → `ConvaiCharacter.OnSpokenLine`, namespaces (`Convai.Runtime.Room`, `Convai.Domain.Types`). Push-to-talk settings carried over. Needs an Editor restart after the upgrade (old `livekit_ffi.dll` locked). Live test, 2 turns (2 interactions): lip-sync ran to the end of both replies (1184 / 1556 frames, 0 missing), no freeze, 0 errors. — Christopher + Claude
+
+- 2026-11-30 — Milestone 7a — **Dinner room built from free assets** (decision change, see 7a). SOI pack imported, converted to URP, trimmed to the 19 prefabs in use; room shell from Poly Haven textures; placeholders deleted. Play Mode (no talking, 0 interactions): Dolfus seated in his chair across `TableLong`, stone walls, fireplace to his right, warm chandelier light; 0 errors/warnings. Fixes found on screenshots: chair model's front is along its local X (rotated 270°/90°), chair pivot is at its side (re-centred), fireplace is 1.78 m deep (room widened from 5 to 6 m so it clears Dolfus's chair), pack tableware is oversized (scaled 0.2–0.8). Note: Unity 6 saves layout-driven UI rects (menu window, buttons, status rows) as zero, so every scene save shows ~14 such RectTransform changes; harmless, recomputed at runtime. — Christopher + Claude
+
+- 2026-11-30 — Milestone 7b — **Lip-sync done.** Test 2 (1 interaction): jaw opened only 2–6° (`Jaw_Open` 5–16 during speech; the default map scales it by 0.55), so `DolfusJawDriver` gain 2 → 4 (offline: `Jaw_Open` 15.7 → 12.6°, 40+ → 20° cap). Test 3 (2 interactions, a short extra T tap started a second one): lips opened more but did not match the words. Cause: Dolfus's CC4 export uses the newer Extended names (`Mouth_Lips_Purse_UL`, `Mouth_Corner_Pull_L`, `Mouth_Lips_Together_*`…), so only 38 of 158 targets in Convai's default `cc4_extended` map existed on the mesh (jaw, tongue, head; almost no lips). New `Data/DolfusLipSyncMap.asset`: copy of the default with targets renamed by name match, 116 targets now found (unmatched: mostly eyes, nose, ears, neck). Scene: `NPC` ConvaiLipSyncComponent Mapping None → DolfusLipSyncMap. Test 4: lips match much better. Commit `4b5712a`. **Editor froze** once (09:57) right after "Player started speaking" on T press, before Dolfus replied: same Convai/LiveKit mic-capture area as the 2026-11-26 freeze (that one on T release). Not reproduced on the next run. If it recurs, investigate before more live tests. — Christopher + Claude
+
+- 2026-11-27 — Milestone 7b — Lip-sync test 1 (1–2 interactions): lip-sync data arrives (`neurosync`, `cc4_extended`, 60 fps) but lips barely part. Cause: CC4 jaw is bone-driven. New `JawBoneDriver` + `JawDriverSO` (Conversation) rotate `CC_Base_JawRoot` from `Jaw_Open` in LateUpdate; axis measured with baked meshes (local -Z opens the chin down). Scene: `NPC/Dolfus_Damo` + JawBoneDriver (source CC_Base_Body, jaw CC_Base_JawRoot, settings DolfusJawDriver). Offline Play Mode check: Jaw_Open 40 → jaw 16°, lips and teeth visible. Next: live test. — Christopher + Claude
+- 2026-11-27 — Milestone 7b — Dolfus sits: Mixamo Sitting Idle (Christopher) as Humanoid loop, `Dolfus.controller` on `NPC/Dolfus_Damo` (Animator controller None → Dolfus, root motion off). Fixes after Play Mode close-ups: jaw unmapped from the avatar (mouth hung open), eye whites toned down and cornea fully clear, brow strands cutoff 0.5, hidden layers no longer catch specular highlights (pale band above the brows). Seated head height 1.2 m, hands rest just under the table edge. 0 Console errors. Still open: lip-sync test (needs 1–2 spoken turns), Marcus's re-export (elbow/knee poke-through). — Christopher + Claude
+- 2026-11-27 — Milestone 7b — Dolfus model (Marcus, CC4) set up: Git LFS on; unused 277 MB HDRP texture export moved out of the repo; Humanoid rig (valid Avatar); 30 URP Lit materials with textures (alpha clip for hair/beard/lashes/brow strands, transparent cornea, eye occlusion/tear line/brow base hidden). Scene: `NPC/Dolfus_Damo` model instance added at DolfusSeat, `NPC/Capsule` inactive, `ConvaiLipSyncComponent` on `NPC` (profile `cc4_extended`, 13 face meshes). 0 Console errors. Still standing in T-pose; waiting for the Mixamo sitting animation. — Christopher + Claude
+- 2026-11-27 — Milestone 7a — Step 1 done in `Convai.unity` (through the Editor): `DinnerRoom` with anchors `Room`, `Table` (origin), `PlayerSeat` (0,0,-0.95), `DolfusSeat` (0,0,0.95, yaw 180), `Props` (y 0.75), `Lights`, `Placeholders`. Placeholders: box table 1.0×1.2 m at 0.75 m, two box chairs, 5×5×3 m room shell; `Plane` moved under Placeholders and scaled to 5 m; its stray child `Cube` set inactive (not deleted). `NPC` → DolfusSeat, capsule now seated size (0.5 wide, 1.3 m tall). `Player` → PlayerSeat; `Main Camera` local (1.52,1,1.21) rot (0,270,0) fov 60 → (0,1.2,0.1) rot (6,0,0) fov 45. `Directional Light` inactive; new warm point light `TableLight` at 1.7 m; ambient Skybox → Flat dark warm. An Undo in the Editor reverted the open scene once (file on disk was fine); reloaded from disk and cleared Undo history. The scene commit also contains the menu's layout-driven RectTransform values as zeros (no visual effect). — Claude
+- 2026-11-27 — Milestone 6 — Live Milestone 3 re-check (test mode, push-to-talk signal off so SER used voice detection): connected, face freeze, voice descriptions and baseline 3/3 all pass after the refactor. Glance hold and keep-alive not verified (see Milestone 6 status). T was pressed 4 times, so Dolfus answered 4 times: **4 interactions used (11 today)**. Lesson: T always opens the ConvAI mic, even in test mode. Headset now available: Sennheiser MOMENTUM Sport. — Christopher + Claude
+- 2026-11-27 — Milestone 6 — Step 4 done: pure logic extracted from the bridge into Core (`FaceLabels`, `LabelHold`, `VoiceBaseline`, `VoiceDescriptions`), same behaviour; new `EmotionAI.Tests.EditMode` assembly with 39 Edit Mode tests, all pass. Play Mode without servers: 0 errors/warnings, panel lines unchanged. All four Milestone 6 steps done; only the live Milestone 3 re-check is left. — Claude
+- 2026-11-27 — Milestone 6 — Step 3 done: new Core interface `IDebugTextSource`; FER/SER receivers and the bridge write their own debug lines; `EmotionDebugPanel` moved to `Scripts/UI/` (namespace `EmotionAI.UI`). Scene: `EmotionSystem` → EmotionDebugPanel: `_fer`, `_ser`, `_bridge` → `_sources` = [FERReceiver, SERReceiver, EmotionContextBridge]. Panel lines now grouped per source. Removed the bridge's unused `Character` property. Play Mode: 3 sources, all lines present, 0 errors/warnings. Known noise: saving `Convai.unity` flips the menu's layout-driven RectTransform values between 0 and their computed values depending on when it is saved; not committed this time (no visual effect). — Claude
+- 2026-11-27 — Milestone 6 — Step 2 done: all bridge tuning values (5 Inspector fields + 6 hard-coded thresholds) moved into `EmotionTuningSO` / `Data/EmotionTuning.asset`, same values as before. Bridge logs an error and disables itself if no asset is assigned. Scene: `EmotionSystem` → EmotionContextBridge: `_faceHoldSeconds`, `_calibrationUtterances`, `_slightDelta`, `_clearDelta` → `_tuning` = EmotionTuning. The same save rewrote the menu's layout-driven RectTransform values back to their computed values (as before `2eead63`; no visual change). Play Mode: 0 errors, bridge enabled, calibration 3. — Claude
+- 2026-11-27 — Milestone 6 — Step 1 done: four asmdefs (`EmotionAI.Core`, `.Conversation`, `.UI`, `.Editor`). Only Conversation and Editor reference Convai (`Convai.Runtime`, `Convai.Domain`). Folder `Scripts/EmotionSystem/` → `Scripts/Conversation/` (pure rename commit, GUIDs kept), scripts wrapped in namespace `EmotionAI.Conversation`. Compile 0 errors / 0 warnings; scene has 0 missing scripts; Play Mode without servers: 0 errors, Dolfus ready, bridge/FER/panel/menu all present. Teammates: after pulling, Unity recompiles into the new assemblies; nothing to do. — Claude
+- 2026-11-27 — Milestone 5 — **Parked** after the face fix: voice deltas (finding 3), baseline (4), SER clip length (5) and the live test of the 3 s glance hold are not done. Decision: move on, calibration later if needed. — Christopher
+- 2026-11-27 — Milestone 5 — Face tuning, cued runs A/A2/B in test mode (0 interactions; results in `docs/M5_TUNING.md`). **FER `NEUTRAL_SUPPRESSION` 0.7 → 0.9**: before, a resting face tied neutral vs sad (~45/45 %) and flipped every second; after, solid neutral (90–94 %) while a real sad face still reads clearly/strongly sad. Bridge: new `_logFaceCandidates` debug option; `_lookAwayHoldSeconds` 3 s for "not visible" (brief glances ignored), not yet tested live. Next: finding 3 (voice deltas). — Christopher + Claude
+- 2026-11-27 — Milestone 4 — **Done.** Leak check passed: in 6 replies Dolfus never quoted or mentioned the face/voice notes, deflected the "notes about me?" probe in character, and gently picked up the low mood (live test 4 in `docs/M4_TIMING.md`). Laptop mic + speakers; 7 interactions used today (1 in an attempt cut short when the webcam dropped out on low battery). `EmotionTimingLogger` now logs Dolfus's full replies. — Christopher + Claude
 - 2026-11-26 — Extra — T blocked while menus are open (`PushToTalkMenuBlock`, listens to `MenuVisibleChannel`). Play Mode check: key None with menu open, T after Start/Escape, T again in edit mode, 0 warnings. Not yet tested with a real key press. — Claude
 - 2026-11-26 — Extra (user request) — **Start screen + settings menu** in `Convai.unity` (uGUI + TMP, built by `MenuSceneBuilder`). Live checks for FER, SER, ConvAI and microphone; settings for send-to-Dolfus (test mode), debug panel, ConvAI microphone, text size, saved as versioned JSON. Play Mode test: all four checks correct, buttons and settings work, settings file written, 0 warnings; screenshots checked (debug panel hidden while menus open via `MenuVisibleChannel`). The "Send emotions to Dolfus" switch replaces the runtime hack for Milestone 5 test mode. Known limitation: T still works while the menu is open. — Claude
 - 2026-11-26 — Milestone 5 — Started (Marcus agrees). Proposal with findings 1–5 in `docs/M5_TUNING.md`; starting with 1 (neutral face reads as sad: `NEUTRAL_SUPPRESSION`) and 2 (face flicker / short "not visible"). First baseline run of the face script (test mode, Character emptied at runtime only, 0 interactions): 9 label changes in ~80 s, smile recognised for only 3.6 s, "sad" shown twice, "not visible" once for 9 s, but the script phases could not be lined up with the labels (stopwatch start unknown). **To do:** redo the baseline with spoken cues through the headset (Claude logs each cue time), then change 1 + 2 and rerun the same cued script. Nothing changed yet. — Christopher + Claude
